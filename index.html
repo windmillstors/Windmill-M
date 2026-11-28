@@ -555,6 +555,15 @@ html[data-th=d] .mgt{background:linear-gradient(180deg,#1F1B17,#181512);box-shad
 .duty.adm{padding:14px!important}
 .dgate{text-align:center;padding-top:6px}.dgate .dud{margin:6px auto 10px;width:18px;height:18px;background:var(--ln2);box-shadow:0 0 0 6px rgba(127,110,80,.12)}.dgate h3{margin:0 0 4px}.dgate .mu{padding:0 0 14px}
 html[data-th=d] .duty.on{background:radial-gradient(120% 140% at 0 0,rgba(76,195,138,.14),transparent 60%),linear-gradient(180deg,#1F1B17,#181512)!important}
+
+.odl{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.odb{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:14px;border:1px solid var(--sep);background:var(--gl2);color:var(--tx);font:600 15px Inter,system-ui,sans-serif;text-align:left}
+.odb>svg:first-child{color:var(--ac)}.odb span{flex:1;text-transform:capitalize}.odb>svg:last-child{color:var(--mu)}
+.odn{display:flex;align-items:center;gap:8px;margin:2px 0 8px;padding:10px 12px;border-radius:12px;background:var(--wns);color:var(--wn);font-size:13px}.odn span{color:var(--tx)}
+
+.ert{display:grid;gap:8px;margin-bottom:6px}.ert button{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--sep);background:var(--gl2);color:var(--tx);font:inherit}
+.ert button svg{grid-row:1/3;align-self:center;color:var(--mu)}.ert button b{font-size:14.5px}.ert button small{color:var(--mu);font-size:12px;line-height:1.35;margin-top:2px}
+.ert button.on{border-color:var(--gold);background:var(--acs)}.ert button.on svg{color:var(--ac)}
 </style>
 </head>
 <body>
@@ -749,6 +758,7 @@ function adv(){var T=ds(new Date()),D=AD||T,r=rg(),a=r[0],b=r[1],us=offs(),all=s
  var al=[],dm=S.cfg.dm||{},W=ad(T,-7);
  function pa(key,t,c){if(!dm[key])al.push({k:key,t:t,c:c})}
  if(D==T&&new Date().getHours()>=10)us.forEach(function(x){if(!pitems(T,x.id).length&&!onLeave(x.id,T))pa("np_"+x.id+"_"+T,esc(x.n)+" has no work plan for today","var(--warn)")});
+ us.forEach(function(x){var n0=acts(rec(x.id,D)).filter(function(e){return(e.v||e.w).od}).length;if(n0)pa("od_"+x.id+"_"+D,esc(x.n)+" added "+n0+(n0==1?" entry":" entries")+" while off duty or on leave","var(--warn)")});
  if(dayOn()&&D==T&&new Date().getHours()>=10)us.forEach(function(x){var c0=(rec(x.id,T)||{}).ci;if(!(c0&&c0.i)&&!onLeave(x.id,T))pa("ci_"+x.id+"_"+T,esc(x.n)+" has not switched Duty On yet","var(--warn)")});
  if(D==T&&new Date().getHours()>=12)us.forEach(function(x){if(!acts(rec(x.id,T)).length&&!onLeave(x.id,T))pa("nv_"+x.id+"_"+T,esc(x.n)+" has not added any work yet today","var(--warn)")});
  for(k in S.days){q=S.days[k];if(q.d<W||!acts(q).length)continue;u=S.users[q.u];var nm0=esc(u?u.n:"?"),FL=dfl(q),fc=[0,0,0,0],fb=[];
@@ -793,7 +803,7 @@ function delDay(k){cfm("Delete this record?",function(){var r0=S.days[k];if(r0)(
 function sheet(h){$("sh").innerHTML='<div class="bk" onclick="cs()"></div><div class="pn" role="dialog" aria-modal="true"><div class="hdl"></div>'+h+'</div>';$("sh").className="sh open";if(!SHO){SHO=1;try{history.pushState({v:V,sh:1},"")}catch(e){}}swp($("sh").querySelector(".pn"))}
 var RS=["Payment collection","Order taking","Product demo","Complaint / issue","Follow-up","Relationship visit","Other"],PA=["Cash","Card","Bank transfer"];
 function opt(a){return a.map(function(x){return'<option>'+esc(x)+'</option>'}).join("")}
-function vd(v){var a=[];if(v.ph)a.push("Mobile: "+v.ph);if(v.pa)a.push("Payment: "+v.pa);if(v.rs)a.push("Reason: "+v.rs);if(v.n)a.push(v.n);return a.join(" · ")}
+function vd(v){var a=[];if(v.od)a.push((v.od=="leave"?"🌙 On leave":"🌙 Off duty")+(v.odr?" · "+v.odr:""));if(v.ph)a.push("Mobile: "+v.ph);if(v.pa)a.push("Payment: "+v.pa);if(v.rs)a.push("Reason: "+v.rs);if(v.n)a.push(v.n);return a.join(" · ")}
 function delCl(id){cfm("Delete this client?",function(){delete S.cl[id];sv("cl/"+id,null);render()})}
 function ofSheet(id){var u=id?S.users[id]:{n:"",u:""},sec=!!S.cfg.sec,t=u.tg||{};
  sheet('<h3>'+(id?"Edit sales manager":"Add sales manager")+'</h3><label>Full name</label><input id="on" value="'+esc(u.n)+'"><label>Username</label><input id="ou" autocapitalize="none" value="'+esc(u.u)+'">'
@@ -895,15 +905,16 @@ function clByName(n){n=nn(n);for(var i in S.cl)if(nn(S.cl[i].n)==n)return S.cl[i
 function vcl(v){return(v.ci&&S.cl[v.ci])||clByName(v.c)}
 function dtMin(a,b){if(a.ts&&b.ts)return Math.abs(b.ts-a.ts)/60000;if(/^\d\d:\d\d$/.test(a.t||"")&&/^\d\d:\d\d$/.test(b.t||""))return Math.abs(mi(b.t)-mi(a.t));return NaN}
 /* flags for every visit of one day: d = distance to the saved shop pin, far, same (same spot as another client), fast (impossible travel), weak (poor accuracy), pin (this visit saved the shop pin) */
-function dfl(r){var V=(r&&r.v)||[],o=V.map(function(v){if(!okg(v.g))return{nog:1,d:NaN};var f={d:NaN},c=vcl(v);
+function isRem(o){return!!(o&&o.od&&(o.odm==1||(o.odm===undefined&&REMR.indexOf(o.odr)>=0)))}
+function dfl(r){var V=(r&&r.v)||[],o=V.map(function(v){if(isRem(v))return{rem:1,d:NaN};if(!okg(v.g))return{nog:1,d:NaN};var f={d:NaN},c=vcl(v);
   if(v.pin)f.pin=1;else if(c&&okg(c.g)){f.d=hv(v.g,c.g);if(f.d>DR())f.far=1}else f.nos=1;
   if(+v.g.ac>100)f.weak=1;return f});
  function ver(f){return isFinite(f.d)&&!f.far}
- V.forEach(function(v,i){if(o[i].nog)return;V.forEach(function(w,j){if(j<=i||o[j].nog||nn(w.c)==nn(v.c))return;if(hv(v.g,w.g)<=30&&!(ver(o[i])&&ver(o[j]))){o[i].same=1;o[j].same=1}})});
- var ix=V.map(function(v,i){return i}).filter(function(i){return!o[i].nog}).sort(function(a,b){var x=V[a],y=V[b];return String(x.t||"").localeCompare(String(y.t||""))||(x.ts||0)-(y.ts||0)});
+ V.forEach(function(v,i){if(o[i].nog||o[i].rem)return;V.forEach(function(w,j){if(j<=i||o[j].nog||o[j].rem||nn(w.c)==nn(v.c))return;if(hv(v.g,w.g)<=30&&!(ver(o[i])&&ver(o[j]))){o[i].same=1;o[j].same=1}})});
+ var ix=V.map(function(v,i){return i}).filter(function(i){return!o[i].nog&&!o[i].rem}).sort(function(a,b){var x=V[a],y=V[b];return String(x.t||"").localeCompare(String(y.t||""))||(x.ts||0)-(y.ts||0)});
  for(var n=1;n<ix.length;n++){var a=V[ix[n-1]],b=V[ix[n]],d=hv(a.g,b.g),t=dtMin(a,b);if(d>1500&&isFinite(t)&&d/1000/(Math.max(t,1)/60)>90)o[ix[n]].fast=1}
  o.forEach(function(f){f.ok=ver(f)&&!f.same&&!f.fast});return o}
-function vch(f){if(!f)return"";if(f.nog)return'<span class="vr"><span class="vc r">No GPS</span></span>';var h="";
+function vch(f){if(!f)return"";if(f.rem)return'<span class="vr"><span class="vc n">'+I("phone",11)+'Phone / message · not a shop visit</span></span>';if(f.nog)return'<span class="vr"><span class="vc r">No GPS</span></span>';var h="";
  if(f.far)h+='<span class="vc r">'+I("pin",11)+'Far from shop · '+dm(f.d)+'</span>';
  else if(isFinite(f.d))h+='<span class="vc g">'+I("check",11)+'At the shop · '+dm(f.d)+'</span>';
  else if(f.pin)h+='<span class="vc n">'+I("pin",11)+'Shop pin saved</span>';
@@ -929,7 +940,7 @@ function wpl(w){return w.pd&&!w.ps?' <span class="ng">Photo removed</span>':w.ps
 function wrow(w,r,del){var t=wtg(w.ty,w.tn);return ev(t[1],esc(w.c)+(nn(w.c)!=nn(t[0])?'<span class="tag Wk">'+esc(t[0])+'</span>':''),wsub(w),w.t,gl(w.g)+wpl(w)+(isA()?chk(w):"")+(del||""))}
 function evs(r){var A=acts(r);if(!A.length)return'<div class="mu">Nothing added</div>';return A.map(function(x){return x.v?ev("store",esc(x.v.c)+tgk(x.v.k),vd(x.v),x.v.t,gv(x.v,r)):wrow(x.w,r)}).join("")}
 /* branch distance checks (work entries and old plan check-ins) */
-function bdx(o){if(!o||(o.ty!="br"&&!(o.ty=="so"&&o.br))||o.pin||!okg(o.g))return NaN;var b=brByName(o.ty=="so"?o.br:o.c);return b&&okg(b.g)?hv(o.g,b.g):NaN}
+function bdx(o){if(isRem(o)&&o.odr!="Client came to shop")return NaN;if(!o||(o.ty!="br"&&!(o.ty=="so"&&o.br))||o.pin||!okg(o.g))return NaN;var b=brByName(o.ty=="so"?o.br:o.c);return b&&okg(b.g)?hv(o.g,b.g):NaN}
 function chk(o){if(!okg(o.g))return'<span class="vr"><span class="vc r">No GPS</span></span>';var h="",d=bdx(o);if(o.ty=="br"||(o.ty=="so"&&o.br)){if(o.pin)h='<span class="vc n">'+I("pin",11)+'Branch pin saved</span>';else if(isFinite(d))h=d>DR()?'<span class="vc r">'+I("pin",11)+'Far from branch · '+dm(d)+'</span>':'<span class="vc g">'+I("check",11)+'At the branch · '+dm(d)+'</span>'}if(+o.g.ac>100)h+='<span class="vc w">Weak GPS</span>';return h?'<span class="vr">'+h+'</span>':""}
 function ctx(o){if(!o)return"";if(!okg(o.g))return"No GPS";var d=bdx(o),a=[];if(o.ty=="br"||(o.ty=="so"&&o.br)){if(o.pin)a.push("Branch pin saved");else if(isFinite(d))a.push(d>DR()?"Far from branch":"At the branch")}if(+o.g.ac>100)a.push("Weak GPS");return a.join("; ")}
 function ldn(it){return it.dn?{ty:ity(it),c:it.c,g:it.dn.g,pin:it.dn.pin}:null}
@@ -970,13 +981,13 @@ function saveV(){var k=$("vk").value,cli=k=="nc"||k=="oc",Td=ds(new Date()),note
   v={ty:k,tn:tn,c:c2,n:note,t:tm()};if(k=="so"){v.pa=$("vq").value;if($("vsb").value)v.br=$("vsb").value}}
  if(GB)return;GB=1;
  (VG&&Date.now()-VGT<60000?function(f){f(VG)}:function(f){gps(f,1)})(function(g){GB=0;if(!g){toast("Location is required to save. Turn on location and try again");return}
-  v.g=g;v.ts=Date.now();
-  if(cli){if(k=="nc"){var id="c"+Date.now();S.cl[id]={id:id,n:v.c,p:ph,k:"New",pa:v.pa,cm:v.n,g:g,o:U};sv("cl/"+id,S.cl[id]);v.ci=id;v.pin=1}
-   else{var cc=clByName(v.c);if(cc){v.ci=cc.id;if(!okg(cc.g)){cc.g=g;sv("cl/"+cc.id,cc);v.pin=1}}else{var oid="c"+Date.now();S.cl[oid]={id:oid,n:v.c,p:"",k:"Old",g:g,o:U};sv("cl/"+oid,S.cl[oid]);v.ci=oid;v.pin=1}}}
-  else if(k=="so"){var c3=clByName(v.c);if(c3)v.ci=c3.id;else{var sid="c"+Date.now();S.cl[sid]={id:sid,n:v.c,p:"",k:"Old",o:U};sv("cl/"+sid,S.cl[sid]);v.ci=sid}if(v.br){var sb=brByName(v.br);if(sb&&!okg(sb.g)){sb.g=g;v.pin=1;sv("br/"+sb.id,sb)}}}
-  else if(k=="br"){var b=brByName(v.c);if(!b){var bid="b"+Date.now();b=S.br[bid]={id:bid,n:v.c}}if(!okg(b.g)){b.g=g;v.pin=1}sv("br/"+b.id,b)}
+  v.g=g;v.ts=Date.now();var rmt=!!(VOD&&VOD.rm),gp=rmt?null:g;
+  if(cli){if(k=="nc"){var id="c"+Date.now();S.cl[id]={id:id,n:v.c,p:ph,k:"New",pa:v.pa,cm:v.n,o:U};if(gp)S.cl[id].g=gp;else delete v.pin;sv("cl/"+id,S.cl[id]);v.ci=id;if(gp)v.pin=1}
+   else{var cc=clByName(v.c);if(cc){v.ci=cc.id;if(gp&&!okg(cc.g)){cc.g=gp;sv("cl/"+cc.id,cc);v.pin=1}}else{var oid="c"+Date.now();S.cl[oid]={id:oid,n:v.c,p:"",k:"Old",o:U};if(gp){S.cl[oid].g=gp;v.pin=1}sv("cl/"+oid,S.cl[oid]);v.ci=oid}}}
+  else if(k=="so"){var c3=clByName(v.c);if(c3)v.ci=c3.id;else{var sid="c"+Date.now();S.cl[sid]={id:sid,n:v.c,p:"",k:"Old",o:U};sv("cl/"+sid,S.cl[sid]);v.ci=sid}if(v.br&&gp){var sb=brByName(v.br);if(sb&&!okg(sb.g)){sb.g=gp;v.pin=1;sv("br/"+sb.id,sb)}}}
+  else if(k=="br"){var b=brByName(v.c);if(!b){var bid="b"+Date.now();b=S.br[bid]={id:bid,n:v.c}}if(gp&&!okg(b.g)){b.g=gp;v.pin=1}sv("br/"+b.id,b)}
   var ps=savePh();if(ps)v.ps=ps;
-  var dk=U+"_"+Td;cs();upd("days/"+dk,function(r){r=r||{u:U,d:Td,v:[]};var L=cli?(r.v=r.v||[]):(r.w=r.w||[]);if(L.some(function(x){return same(x,v)}))return r;L.push(v);return r},function(){hp(15);toast(cli?"Visit saved ✓":k=="so"?"Shop order saved ✓":"Work saved ✓");render()})})}
+  if(VOD){v.od=VOD.st;v.odr=VOD.why;if(VOD.rm)v.odm=1}VOD=null;var dk=U+"_"+Td;cs();upd("days/"+dk,function(r){r=r||{u:U,d:Td,v:[]};var L=cli?(r.v=r.v||[]):(r.w=r.w||[]);if(L.some(function(x){return same(x,v)}))return r;L.push(v);return r},function(){hp(15);toast(cli?"Visit saved ✓":k=="so"?"Shop order saved ✓":"Work saved ✓");render()})})}
 function delWk(k,i){if(!isA())return;var r0=S.days[k],e=r0&&r0.w&&r0.w[i];if(!e)return;cfm("Delete this work entry?",function(){upd("days/"+k,function(r){if(!r||!r.w)return;var j=r.w.findIndex(function(x){return same(x,e)});if(j<0)return;dropVP(r.w[j]);r.w.splice(j,1);return r},function(ok){toast(ok?"Deleted":"Already removed");render()})})}
 
 /* plan, now using the same work types */
@@ -1184,7 +1195,7 @@ VW.st=function(){var a=me(),A=isA(),sec=!!S.cfg.sec;wtR();
   h+='<div class="sec">Add work options</div>'
    +lcard("wk","Type of work","Shown in Add work and in the work plan. New client visit, Old client visit and Branch visit are always there.",wkList().map(function(x){return{k:x.id,n:x.n,ic:x.ic||"file"}}))
    +lcard("rs","Visit reasons","Shown when adding an Old client visit and in the plan.",rsl().map(function(x,i){return{k:i,n:x,ic:"store"}}))
-   +lcard("pa","1st payment agreements","Shown when adding a New client visit.",pal().map(function(x,i){return{k:i,n:x,ic:"case"}}))
+   +lcard("pa","1st payment agreements","Shown when adding a New client visit.",pal().map(function(x,i){return{k:i,n:x,ic:"case"}}))+erCard()
    +'<div class="sec">Places</div>'+brCard()
    +'<div class="sec">Working Day</div>'+dayCfgCard()+'<div class="sec">Rules</div><div class="cd"><div class="srow" style="margin:0;border:0;padding-top:0" onclick="rulesSheet()">'+I("gear",18)+'<span>Visit rules<small>'+rsum()+'</small></span>'+I("chev2",16)+'</div></div>'
    +'<div class="sec">Backup</div>'+bkCard()+'<div class="sec">Security &amp; sync</div>'+secCard()+'<div class="cd"><div class="sy" style="border:0;padding-top:0">'+sync+'</div>'+secLine()+'</div>'}
@@ -1337,7 +1348,7 @@ function thCard(){var t=thGet();return'<div class="sec">Appearance</div><div cla
 P.bag='<path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>';
 P.cash='<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>';
 function lkr(n,short){n=+n||0;if(short&&n>=100000)return"AED "+(n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+"M":Math.round(n/1000)+"K");return"AED "+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
-function wsub(w){if(w.ty!="so")return w.n||"";return[w.n,w.pa||"",w.br?"At "+w.br:""].filter(Boolean).join(" · ")}
+function wsub(w){var o=w.od?(w.od=="leave"?"🌙 On leave":"🌙 Off duty")+(w.odr?" · "+w.odr:""):"";if(w.ty!="so")return[o,w.n||""].filter(Boolean).join(" · ");return[o,w.n,w.pa||"",w.br?"At "+w.br:""].filter(Boolean).join(" · ")}
 function soLine(s){return s&&s.so?'<div class="sgo">'+I("bag",15)+'<span><b>'+s.so+'</b> shop '+(s.so==1?"order":"orders")+'</span></div>':""}
 
 /* ===== Client owner: each sales manager sees only their own clients ===== */
@@ -1424,7 +1435,7 @@ function mstat(u,a,b){var o={e:0,v:0,n:0,br:0,so:0,ow:0,ok:0,bad:0,d:0};for(var 
   (r.v||[]).forEach(function(v){o.v++;o.e++;if(v.k=="New")o.n++});wl(r).forEach(function(w){o.e++;if(w.ty=="br")o.br++;else if(w.ty=="so")o.so++;else o.ow++});
   dfl(r).forEach(function(f){if(f.ok)o.ok++;if(f.nog||f.far||f.same||f.fast)o.bad++})}
  var p=pst(a,b,u);o.pt=p.t;o.pd=p.d;return o}
-function gpsOf(e,r,F){if(e.v){var i=(r.v||[]).indexOf(e.v),f=F[i];if(!f)return"";if(f.nog)return'<span class="gch r">No GPS</span>';if(f.far||f.same||f.fast)return'<span class="gch r">'+I("bell",11)+(f.far?"Far "+dm(f.d):f.same?"Same spot":"Too fast")+'</span>';if(isFinite(f.d))return'<span class="gch g">'+I("check",11)+dm(f.d)+'</span>';return f.pin?'<span class="gch n">'+I("pin",11)+'New pin</span>':""}
+function gpsOf(e,r,F){if(e.v){var i=(r.v||[]).indexOf(e.v),f=F[i];if(!f)return"";if(f.rem)return'<span class="gch n">'+I("phone",11)+'Phone / message</span>';if(f.nog)return'<span class="gch r">No GPS</span>';if(f.far||f.same||f.fast)return'<span class="gch r">'+I("bell",11)+(f.far?"Far "+dm(f.d):f.same?"Same spot":"Too fast")+'</span>';if(isFinite(f.d))return'<span class="gch g">'+I("check",11)+dm(f.d)+'</span>';return f.pin?'<span class="gch n">'+I("pin",11)+'New pin</span>':""}
  var w=e.w;if(!okg(w.g))return'<span class="gch r">No GPS</span>';var d=bdx(w);if(isFinite(d))return d>DR()?'<span class="gch r">'+I("bell",11)+'Far '+dm(d)+'</span>':'<span class="gch g">'+I("check",11)+dm(d)+'</span>';return""}
 function tlRow(e,r,F){var o=e.v||e.w,t=o.t||"",ic,ti,tg;
  if(e.v){ic=e.v.k=="New"?"plus":"store";ti=e.v.c;tg='<span class="tag '+(e.v.k=="New"?"New":"Old")+'">'+(e.v.k=="New"?"New Client":"Client Visit")+'</span>'}
@@ -1529,15 +1540,25 @@ function dayIn(after){if(DAYB)return;DAYB=1;var b=document.querySelector(".duty 
  gps(function(g){DAYB=0;var T=ds(new Date()),k=U+"_"+T,now=Date.now(),t=tm();if(!g){if(b)b.classList.remove("busy");toast("Turn on location to switch Duty On");return}
  upd("days/"+k,function(r){r=r||{u:U,d:T,v:[]};r.ci=r.ci||{};if(r.ci.i)return r;r.ci.i={t:t,ts:now,g:g};return r},function(){hp(20);toast("You are on duty ✓");cs();render();if(after)setTimeout(function(){visit(after)},250)})},1)}
 function dayOut(){cfm("Switch Duty Off for today? You can't switch it on again today.",function(){if(DAYB)return;DAYB=1;gps(function(g){DAYB=0;var T=ds(new Date()),k=U+"_"+T,now=Date.now(),t=tm();if(!g){toast("Turn on location to switch Duty Off");return}
- upd("days/"+k,function(r){if(!r||!r.ci||!r.ci.i||r.ci.o)return r||undefined;r.ci.o={t:t,ts:now,g:g};return r},function(){hp(20);toast("Duty Off · have a good evening");render()})},1)})}
-function dayGate(pre){if(!dayOn()||isA())return false;var c=dayRec(U,ds(new Date()));if(c&&c.i)return false;VPRE=pre||{};
- sheet('<div class="dgate"><span class="dud"></span><h3>You are off duty</h3><div class="mu">Switch Duty On to start your day, then add your work.</div><button class="btn" onclick="dayIn(VPRE)">'+I("check",17)+'Duty On &amp; Add Work</button><button class="btn s" onclick="cs()">Not now</button></div>');return true}
+ upd("days/"+k,function(r){if(!r||!r.ci||!r.ci.i||r.ci.o)return r||undefined;r.ci.o={t:t,ts:now,g:g};return r},function(){hp(20);toast("Duty Off ✓");render()})},1)})}
+var REMR=["Client called","Client messaged","Client came to shop"],VOD=null,ODR=["Client called","Client messaged","Client came to shop","Emergency"];
+function dayGate(pre){pre=pre||{};if(isA())return false;if(pre._od)return false;VOD=null;var T=ds(new Date()),lv=onLeave(U,T)&&(lvOf(U,T)||{}).st=="ok";
+ if(!dayOn()&&!lv)return false;var c=dayOn()?dayRec(U,T):null;if(!lv&&c&&c.i&&!c.o)return false;VPRE=pre;
+ var st=lv?"leave":(c&&c.o?"ended":"off"),hd2=lv?"You are on leave today":st=="ended"?"Your duty has ended":"You are off duty",
+  msg=lv?"Enjoy your leave. If a client needs you, you can still add it as emergency work.":st=="ended"?"You switched Duty Off at "+fmt(c.o.t)+". If a client contacts you, add it as emergency work.":"Switch Duty On to start your day. If you are off today and a client contacts you, add it as emergency work.";
+ sheet('<div class="dgate"><span class="dud"'+(st=="ended"?' style="background:var(--ok)"':lv?' style="background:var(--wn)"':'')+'></span><h3>'+hd2+'</h3><div class="mu">'+msg+'</div>'
+  +(st=="off"?'<button class="btn" onclick="dayIn(VPRE)">'+I("check",17)+'Duty On &amp; Add Work</button>':'')
+  +'<button class="btn '+(st=="off"?"s":"")+'" onclick="odAsk(\''+st+'\')">'+I("bell",17)+'Add Emergency Work</button><button class="btn s" onclick="cs()">Not now</button></div>');return true}
+function odAsk(st){sheet('<h3>Why are you adding work now?</h3><div class="mu" style="text-align:left;padding:0 0 8px">This will show as <b>'+(st=="leave"?"On Leave":"Off Duty")+'</b> work for the admin.</div><div class="odl">'+erl().map(function(x,i){var r=x.n;return'<button class="odb" onclick="odGo(\''+st+'\','+i+')">'+I(erIc(x),18)+'<span>'+esc(r)+'</span>'+I("chev2",16)+'</button>'}).join("")+'</div><button class="btn s" onclick="cs()">Cancel</button>')}
+function odGo(st,ix){var x=erl()[ix]||{n:"Emergency",r:0},r=x.n;var p2={};for(var k in VPRE)p2[k]=VPRE[k];p2._od=1;cs();setTimeout(function(){visit(p2);VOD={st:st,why:r,rm:x.r?1:0};var h=document.querySelector("#sh h3");if(h)h.insertAdjacentHTML("afterend",'<div class="odn">'+I("bell",15)+'<span><b>'+(st=="leave"?"On Leave":"Off Duty")+'</b> · '+esc(r)+'</span></div>')},220)}
+function odTxt(o){return o&&o.od?(o.od=="leave"?"On leave":"Off duty")+(o.odr?" ("+o.odr+")":"")+" · ":""}
 var VPRE={};
 function dutyChip(n){var c=dayOn()?dayRec(U,ds(new Date())):null;if(c&&c.i)return c.o?'<span class="chip c0">Duty Ended</span>':'<span class="chip c1">On Duty</span>';if(dayOn())return'<span class="chip c0">Off Duty</span>';return n?'<span class="chip c1">Active</span>':'<span class="chip c0">Not Started</span>'}
 function dayShort(u,D,n){var c=dayRec(u,D);if(c&&c.i)return(c.o?"Duty "+fmt(c.i.t)+"–"+fmt(c.o.t):"On duty "+fmt(c.i.t));return n?"Active · no duty on":"Off duty"}
 function dayAdm(u,D){if(!dayOn()&&!dayRec(u,D))return"";var c=dayRec(u,D),T=ds(new Date());
  if(!c||!c.i)return'<div class="cd duty off adm"><div class="dut"><span class="dud"></span><div><b>'+(onLeave(u,D)?"On leave":"Off duty")+'</b><small>'+(D==T?"Duty not switched on yet today":"Duty was not switched on this day")+'</small></div></div></div>';
- return'<div class="cd dyc adm"><div class="dyg"><div><span>Duty On</span><b>'+fmt(c.i.t)+'</b>'+gl(c.i.g)+'</div><div><span>Duty Off</span><b>'+(c.o?fmt(c.o.t):D==T?"On duty":"Not off")+'</b>'+(c.o?gl(c.o.g):"")+'</div><div><span>Hours</span><b>'+(c.o?hm(c.o.ts-c.i.ts):D==T?hm(Date.now()-c.i.ts):"–")+'</b></div></div></div>'}
+ return'<div class="cd dyc adm"><div class="dyg"><div><span>Duty On</span><b>'+fmt(c.i.t)+'</b>'+gl(c.i.g)+'</div><div><span>Duty Off</span><b>'+(c.o?fmt(c.o.t):D==T?"On duty":"Not off")+'</b>'+(c.o?gl(c.o.g):"")+'</div><div><span>Hours</span><b>'+(c.o?hm(c.o.ts-c.i.ts):D==T?hm(Date.now()-c.i.ts):"–")+'</b></div></div>'+(c.o&&D==T?'<button class="btn s" style="margin-top:10px" onclick="dayReopen(\''+jq(u)+'\')">'+I("clock",16)+'Reopen Duty For Today</button>':'')+'</div>'}
+function dayReopen(u){var T=ds(new Date());cfm("Reopen today's duty for "+esc((S.users[u]||{}).n||"")+"? They can add work again until they switch Duty Off.",function(){upd("days/"+u+"_"+T,function(r){if(!r||!r.ci||!r.ci.o)return;r.ci.ro=(r.ci.ro||0)+1;delete r.ci.o;return r},function(){toast("Duty reopened");render()})})}
 
 /* ===== Client history ===== */
 var CHI="",CHF="cl";
@@ -1567,6 +1588,23 @@ VW.ch=function(){var c=S.cl[CHI],A=isA(),T=ds(new Date());if(!c)return"";var E=c
   if(e.v){var v=e.v;return hd2+'<div class="ev"><i>'+I(v.k=="New"?"plus":"store",16)+'</i><div><b>'+(v.k=="New"?"New client visit":"Visit")+(v.rs?' · '+esc(v.rs):'')+'</b><small>'+(A||e.u!=U?esc(un)+' · ':'')+esc(v.n||v.pa||"")+'</small><small>'+gv(v,e.r)+'</small></div><span>'+fmt(v.t)+'</span></div>'}
   return hd2+'<div class="ev"><i>'+I("bag",16)+'</i><div><b>Shop order</b><small>'+(A||e.u!=U?esc(un)+' · ':'')+esc(wsub(e.w))+'</small><small>'+gl(e.w.g)+'</small></div><span>'+fmt(e.w.t)+'</span></div>'}).join(""):'<div class="mu" style="text-align:left;padding:2px 0 6px">No visits yet.</div>')+'</div></div>';
  return h};
+
+/* ===== Emergency work reasons (admin can edit) ===== */
+var DER=[{n:"Client called",r:1},{n:"Client messaged",r:1},{n:"Client came to shop",r:1},{n:"Emergency",r:0}];
+function erIc(x){return!x.r?(/emergenc/i.test(x.n)?"bell":"pin"):/shop/i.test(x.n)?"store":/messag|whatsapp/i.test(x.n)?"wa":"phone"}
+function erl(){var L=S.cfg.er;if(L&&!Array.isArray(L))L=Object.keys(L).map(function(k){return L[k]});L=(L||[]).filter(function(x){return x&&x.n});return L.length?L:DER.slice()}
+function erCard(){var L=erl();return'<div class="cd"><h3>Emergency work reasons<span class="hm">'+L.length+'</span></h3><div class="mu" style="text-align:left;padding:0 0 4px">Shown when a sales manager adds work while off duty or on leave.</div>'
+ +L.map(function(x,i){return'<div class="ev"><i>'+I(erIc(x),16)+'</i><div><b>'+esc(x.n)+'</b><small>'+(x.r?"Not a shop visit · no GPS shop check":"Shop visit · normal GPS check")+'</small></div><button class="sm" aria-label="Edit" onclick="erEdit('+i+')">'+I("edit",15)+'</button><button class="sm dg" aria-label="Delete" onclick="erDel('+i+')">'+I("trash",15)+'</button></div>'}).join("")
+ +'<button class="btn s" onclick="erEdit(-1)">'+I("plus",16)+'Add reason</button></div>'}
+function erEdit(i){var x=i>=0?erl()[i]:{n:"",r:1};
+ sheet('<h3>'+(i<0?"Add reason":"Edit reason")+'</h3><label>Reason</label><input id="ern" autocomplete="off" value="'+esc(x.n)+'" placeholder="e.g. Payment collection">'
+ +'<label>Type</label><div class="ert"><button class="'+(x.r?"on":"")+'" onclick="ERT=1;this.classList.add(\'on\');this.nextSibling.classList.remove(\'on\')">'+I("phone",18)+'<b>Not a shop visit</b><small>Call, message, came to our shop. No GPS shop check and no shop location saved.</small></button><button class="'+(x.r?"":"on")+'" onclick="ERT=0;this.classList.add(\'on\');this.previousSibling.classList.remove(\'on\')">'+I("pin",18)+'<b>Shop visit</b><small>The manager goes to the client. Normal GPS shop check.</small></button></div>'
+ +'<button class="btn" onclick="erSave('+i+')">Save</button><button class="btn s" onclick="cs()">Cancel</button>');ERT=x.r?1:0}
+var ERT=1;
+function erSave(i){var n=$("ern").value.trim().replace(/\s+/g," ");if(!n){toast("Enter the reason");return}var L=erl();
+ if(L.some(function(x,j){return j!=i&&nn(x.n)==nn(n)})){toast("This reason is already in the list");return}
+ var y={n:n,r:ERT?1:0};if(i<0)L.push(y);else L[i]=y;S.cfg.er=L;sv("cfg/er",L);cs();toast("Saved");render()}
+function erDel(i){var L=erl();if(L.length<=1){toast("Keep at least one reason");return}cfm("Delete \u201c"+esc(L[i].n)+"\u201d? Work already saved keeps this reason.",function(){L.splice(i,1);S.cfg.er=L;sv("cfg/er",L);toast("Deleted");render()})}
 
 /* ===== Photo retention (admin choice; default keeps photos forever) ===== */
 var PCL=0;
