@@ -479,7 +479,7 @@ input,select,textarea{font-size:16px!important}
 .mtn{display:flex;align-items:center;gap:10px;text-align:left;min-width:0}.mtn>i.av{position:relative;width:38px!important;height:38px!important;font-size:13px!important;background:var(--mc)!important;color:#fff!important;font-style:normal;flex:none}
 .mtn>i.av em{position:absolute;right:-4px;top:-4px;width:17px;height:17px;border-radius:50%;background:var(--goldg);color:#1A1206;font:800 10px/17px Inter,sans-serif;font-style:normal;text-align:center;border:2px solid var(--sf)}
 .mtn b{display:block;font-size:14.5px;text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtn small{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:11.5px;color:var(--mu);margin-top:2px}.mtn small em{font-style:normal;color:var(--rd);font-weight:700}
-.sd{width:7px;height:7px;border-radius:50%;display:inline-block}.sd.on{background:var(--ok)}.sd.off{background:var(--ln2)}.sd.lv{background:var(--wn)}
+.sdot{width:7px;height:7px;border-radius:50%;display:inline-block}.sdot.on{background:var(--ok)}.sdot.off{background:var(--ln2)}.sdot.lv{background:var(--wn)}
 .mv{font:600 19px var(--serif)}
 .mtf{font-size:11.5px;color:var(--mu);text-align:center;padding:8px 0 6px;border-top:1px solid var(--sep)}
 .trd .gv{fill:var(--tx);font:700 9px Inter,system-ui,sans-serif}
@@ -517,6 +517,26 @@ html[data-th=d] .mgt{background:linear-gradient(180deg,#1F1B17,#181512);box-shad
 .wkl i.pl{background:var(--bl)}.wkl i.dn{background:var(--ok)}.wkl i.ms{background:var(--rd)}.wkl i.off{background:var(--wn)}.wkl i.offp{border:1.5px dashed var(--wn)}
 .wkd{margin-top:6px;border-top:1px solid var(--sep)}
 .upr>i.lvi{background:var(--wns)!important;color:var(--wn)!important;border-color:transparent!important}
+
+/* long names: never cut */
+.wkr{grid-template-columns:78px repeat(7,minmax(0,1fr))!important}
+.wkn{padding:6px 4px 6px 8px!important;font-size:11.5px!important;line-height:1.2;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere;align-items:center}
+.wkn i{align-self:center}
+.hd h1{white-space:normal!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;text-overflow:clip}
+.tc .ti b,.ti b,.mtn b,.mgn b,.mgt-n{white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.2}
+.mtn b{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.dyc{display:flex;flex-direction:column;gap:12px}.dyt{display:flex;align-items:center;gap:12px}
+.dyt>i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--tl);border:1px solid var(--tlb);color:var(--tic)}
+.dyt b{display:block;font-size:16px;font-weight:650}.dyt small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.dyc .btn{margin:0}.dy0{border:1.5px solid var(--gold)!important}.dy1 .dyt>i{background:var(--oks);color:var(--ok);border-color:transparent}.dy2 .dyt>i{background:var(--oks);color:var(--ok);border-color:transparent}
+.dyu{font-size:12.5px;color:var(--ac);font-weight:600}
+.dyc.adm{padding:14px!important}.dyg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dyg>div{background:var(--gl2);border:1px solid var(--sep);border-radius:14px;padding:10px;text-align:center;font-size:11.5px}
+.dyg span{display:block;color:var(--mu);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.dyg b{display:block;font:600 18px/1.2 var(--serif);margin:3px 0 2px}
+.chw{display:flex!important;align-items:center;gap:10px;background:var(--wns)!important;color:var(--wn);font-size:13.5px}.chw span{color:var(--tx)}
+.chi{padding:6px 16px 16px!important}.chr{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--sep);font-size:13.5px}
+.chr span{color:var(--mu);flex:none;text-transform:capitalize}.chr b{text-align:right;font-weight:600;overflow-wrap:anywhere}.chr a{display:inline-flex;align-items:center;gap:4px;color:var(--ac)}
+.cha{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:14px}.cha .btn{margin:0;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
 </style>
 </head>
 <body>
@@ -587,7 +607,7 @@ function hd(t,s){return'<div class="hd"><div class="hr"><div class="ht"><span cl
 function go(v){if(v!=V){try{history.pushState({v:v},"")}catch(e){}hp()}V=v;render();scrollTo(0,0)}
 function tgk(k){var n=k=="New"?"New":"Old";return'<span class="tag '+n+'">'+n+'</span>'}
 function render(){wtR();LRH=snap();var mn=$("main");if(V!=LVW){LVW=V;mn.classList.remove("pg");void mn.offsetWidth;mn.classList.add("pg")}var m=me();if(!m){$("main").innerHTML=lgv();$("nv").innerHTML="";return}
- var A=m.r=="a";if(!V||(A&&(V=="home"||V=="hist"))||(!A&&(V=="ov"||V=="tm"||V=="mg"))||(V=="mg"&&!S.users[MGU]))V=A?"ov":"home";
+ var A=m.r=="a";if(!V||(A&&(V=="home"||V=="hist"))||(!A&&(V=="ov"||V=="tm"||V=="mg"))||(V=="mg"&&!S.users[MGU])||(V=="ch"&&!(S.cl[CHI]&&mine(S.cl[CHI]))))V=A?"ov":"home";
  var it=A?[["ov","chart","Dashboard"],["cl","store","Clients"],["rep","file","Reports"],["tm","users","Team"],["st","gear","Settings"]]:[["home","home","Home"],["pl","cal","Plan"],["pu"],["hist","clock","History"],["cl","store","Clients"]];
  $("nv").style.gridTemplateColumns="repeat("+it.length+",1fr)";
  $("nv").innerHTML=it.map(function(x){return x[0]=="pu"?'<button class="pu" onclick="visit()"><i>'+I("plus",28)+'</i>Add work</button>':'<button class="'+(x[0]==V?"on":"")+'" onclick="go(\''+x[0]+'\')">'+I(x[1],22)+x[2]+'</button>'}).join("");
@@ -620,7 +640,7 @@ function doOut(){U="";V="";LVW="";try{localStorage.removeItem("wm_u");localStora
 var VW={
 home:function(){var D=new Date(),T=ds(D),r=rec(U,T)||{},A=acts(r),nv=(r.v||[]).length,nw=wl(r).filter(function(w){return w.ty!="so"}).length,nso=wl(r).length-nw,h=D.getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",ov="",DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
  for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var q=rec(U,ds(d)),c=q?(q.v||[]).length+wl(q).length:0;ov+='<div class="'+(i?"":"tdy")+'">'+DN[d.getDay()]+'<b>'+d.getDate()+'</b><span class="'+(c?"ok":"no")+'">'+(c||"–")+'</span></div>'}
- return hd(esc(String(me().n).split(" ")[0]),g+" · WINDMILL")+'<div class="bd">'+todayCard(r,T)
+ return hd(esc(String(me().n).split(" ")[0]),g+" · WINDMILL")+'<div class="bd">'+dayCard(r,T)+todayCard(r,T)
  +lvRow(U,ds(new Date()),0)+plCard()
  +'<div class="cd"><h3>Today\'s work <a href="#" onclick="go(\'hist\');return false">History</a></h3>'+(A.length?evs(r):'<div class="mu">Nothing added yet today. Tap “Add work” for every client visit, branch visit or other job you do.</div>')+'</div>'
  +'<div class="cd"><h3>Last 7 days <a href="#" onclick="go(\'hist\');return false">Calendar</a></h3><div class="ov">'+ov+'</div></div>'
@@ -664,7 +684,7 @@ function dmAll(){cfm("Dismiss all alerts?",function(){AK.forEach(dmK);render()})
 function clRows(){var cnt={},k;for(k in S.days)(S.days[k].v||[]).forEach(function(v){var n=String(v.c).toLowerCase();cnt[n]=(cnt[n]||0)+1});for(k in S.days)wl(S.days[k]).forEach(function(w){if(w.ty=="so"){var n=String(w.c).toLowerCase();cnt[n]=(cnt[n]||0)+1}});
  var q=nn(CQ),qd=q.replace(/\D/g,""),all=Object.keys(S.cl).map(function(i){return S.cl[i]}).filter(mine).sort(function(a,b){return a.n.localeCompare(b.n)}),
  L=all.filter(function(c){if(!q)return true;return nn(c.n).indexOf(q)>=0||(qd&&String(c.p||"").replace(/\D/g,"").indexOf(qd)>=0)||nn(c.cm).indexOf(q)>=0||nn(c.pa).indexOf(q)>=0});
- var h=L.map(function(c){var w=wan(c.p),tg=c.k=="New"?"New":"Old";return'<div class="cl"><div class="av">'+esc(String(c.n||"?")[0].toUpperCase())+'</div><div><b>'+esc(c.n)+'</b><br>'+(c.p?'<a href="tel:'+esc(c.p)+'">'+esc(c.p)+'</a> · ':"")+(c.pa?esc(c.pa)+' · ':"")+'<small style="color:var(--mu)">'+(cnt[c.n.toLowerCase()]||0)+' visits</small>'+(isA()?' · <small class="own">'+esc(ownName(c))+'</small>':'')+(isA()?(okg(c.g)?' <a class="gp" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+(+c.g.la)+','+(+c.g.ln)+'">'+I("pin",13)+'Shop pin</a>':' <span class="ng">No shop pin yet</span>'):"")+(c.cm?'<br><small style="color:var(--mu)">'+esc(c.cm)+'</small>':"")
+ var h=L.map(function(c){var w=wan(c.p),tg=c.k=="New"?"New":"Old";return'<div class="cl tap" onclick="chTap(event,\''+jq(c.id)+'\')"><div class="av">'+esc(String(c.n||"?")[0].toUpperCase())+'</div><div><b>'+esc(c.n)+'</b>'+lastTag(c)+'<br>'+(c.p?'<a href="tel:'+esc(c.p)+'">'+esc(c.p)+'</a> · ':"")+(c.pa?esc(c.pa)+' · ':"")+'<small style="color:var(--mu)">'+(cnt[c.n.toLowerCase()]||0)+' visits</small>'+(isA()?' · <small class="own">'+esc(ownName(c))+'</small>':'')+(isA()?(okg(c.g)?' <a class="gp" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+(+c.g.la)+','+(+c.g.ln)+'">'+I("pin",13)+'Shop pin</a>':' <span class="ng">No shop pin yet</span>'):"")+(c.cm?'<br><small style="color:var(--mu)">'+esc(c.cm)+'</small>':"")
  +'<div class="ca">'+(c.p?'<a href="tel:'+esc(c.p)+'">'+I("phone",15)+'Call</a>':"")+(w?'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+w+'">'+I("wa",15)+'WhatsApp</a>':"")+'<button onclick="clEdit(\''+jq(c.id)+'\')">'+I("edit",15)+'Edit</button>'+(isA()?'<button class="dl" onclick="delCl(\''+jq(c.id)+'\')">'+I("trash",15)+'Delete</button>':"")+'</div></div><span class="tag '+tg+'">'+tg+'</span></div>'}).join("");
  return(q?'<div class="mu" style="padding:2px 0 10px">'+L.length+' of '+all.length+' clients</div>':"")+(h||'<div class="mu">'+(all.length?"No client matches your search":"No clients yet. New clients appear here when a visit is added")+'</div>')}
 function clList(){var e=$("cll");if(e)e.innerHTML=clRows()}
@@ -711,6 +731,7 @@ function adv(){var T=ds(new Date()),D=AD||T,r=rg(),a=r[0],b=r[1],us=offs(),all=s
  var al=[],dm=S.cfg.dm||{},W=ad(T,-7);
  function pa(key,t,c){if(!dm[key])al.push({k:key,t:t,c:c})}
  if(D==T&&new Date().getHours()>=10)us.forEach(function(x){if(!pitems(T,x.id).length&&!onLeave(x.id,T))pa("np_"+x.id+"_"+T,esc(x.n)+" has no work plan for today","var(--warn)")});
+ if(dayOn()&&D==T&&new Date().getHours()>=10)us.forEach(function(x){var c0=(rec(x.id,T)||{}).ci;if(!(c0&&c0.i)&&!onLeave(x.id,T))pa("ci_"+x.id+"_"+T,esc(x.n)+" has not started the day yet","var(--warn)")});
  if(D==T&&new Date().getHours()>=12)us.forEach(function(x){if(!acts(rec(x.id,T)).length&&!onLeave(x.id,T))pa("nv_"+x.id+"_"+T,esc(x.n)+" has not added any work yet today","var(--warn)")});
  for(k in S.days){q=S.days[k];if(q.d<W||!acts(q).length)continue;u=S.users[q.u];var nm0=esc(u?u.n:"?"),FL=dfl(q),fc=[0,0,0,0],fb=[];
   FL.forEach(function(f){if(f.far)fc[0]++;if(f.same)fc[1]++;if(f.fast)fc[2]++;if(f.nog)fc[3]++});
@@ -805,13 +826,13 @@ function pst(a,b,u){var o={t:0,d:0};for(var k in S.plans||{}){var p=S.plans[k];i
 function plCard(){var T=ds(new Date()),L=pitems(T),n=0;L.forEach(function(i){if(pdone(T,i))n++});
  return'<div class="cd"><h3>Today\'s work plan <span class="hm">'+n+'/'+L.length+' done</span></h3>'+(L.length?L.map(function(i){return prow(T,i,{act:1})}).join(""):'<div class="mu">Nothing planned yet. Add where you will go today, for example a branch visit or client visits.</div>')
  +'<button class="btn s" style="margin-top:10px" onclick="PW=0;go(\'pl\')">'+I("cal",16)+'Open Work Plan</button></div>'}
-VW.pl=function(){var A=isA(),u=PU(),D=wk(PW),T=ds(new Date()),tot=0,dn=0,us=offs();
+VW.pl=function(){var A=isA(),u=PU(),D=wk(PW),T=ds(new Date()),tot=0,dn=0,us=offs();D=D.filter(function(d){return d>=T});
  if(A&&!u)return hd("Work plan","Sales managers")+'<div class="bd"><div class="mu">Add sales managers in the Team tab first</div></div>';
  var days=D.map(function(d){var L=pitems(d,u);tot+=L.length;L.forEach(function(i){if(pdone(d,i,u))dn++});
-  return'<div class="cd"><h3><span>'+esc(dl(d))+(d==T?'<span class="tag New">Today</span>':'')+'</span><span class="hm">'+(L.length?L.length+" planned":"")+'</span></h3>'+lvRow(u,d,A)
+  return'<div class="cd"><h3><span>'+esc(fdt(d))+(d==T?'<span class="tag New">Today</span>':d==ad(T,1)?'<span class="tag Wk">Tomorrow</span>':'')+'</span><span class="hm">'+(L.length?L.length+" planned":"")+'</span></h3>'+lvRow(u,d,A)
    +(L.length?L.map(function(i){return prow(d,i,{u:u,act:!A,del:d>=T&&(A||i.by!="a")})}).join(""):'<div class="mu tcp" style="padding:4px 0 10px">Nothing planned</div>')
    +(d>=T?'<button class="btn s" onclick="padd(\''+d+'\')">'+I("plus",16)+'Add to plan</button>':"")+'</div>'}).join("");
- return hd(A?"Work plan":"Work plan",dl(D[0])+" – "+dl(D[6]))+'<div class="bd"><div class="cd" style="padding:10px">'
+ return hd("Work plan",D.length>1?fdt(D[0],0)+" – "+fdt(D[D.length-1],0):fdt(D[0],0))+'<div class="bd"><div class="cd" style="padding:10px">'
   +(A?'<label style="margin-top:2px">Sales manager</label><select onchange="PUSR=this.value;render()" style="margin-bottom:10px">'+us.map(function(o){return'<option value="'+esc(o.id)+'"'+(o.id==u?" selected":"")+'>'+esc(o.n)+'</option>'}).join("")+'</select>':'')
   +'<div class="seg" style="grid-template-columns:1fr 1fr"><button class="'+(PW?"":"on")+'" onclick="PW=0;render()">This week</button><button class="'+(PW?"on":"")+'" onclick="PW=1;render()">Next week</button></div><div class="mu tcp" style="padding:10px 0 2px">'+tot+' planned · '+dn+' done</div>'
   +'<button class="btn s" style="margin-top:6px" onclick="lvSheet()">'+I("cal",16)+(A?"Mark leave":"Request leave")+'</button></div>'+days+'</div>'};
@@ -899,7 +920,7 @@ function wch(it){var o=ldn(it);return o?chk(o):""}
 function wtxt(it){return ctx(ldn(it))}
 
 /* the one form: Add work */
-function visit(pre){PHT={};pre=pre||{};wtR();var bs=Object.keys(S.br||{}).length;
+function visit(pre){if(dayGate(pre))return;PHT={};pre=pre||{};wtR();var bs=Object.keys(S.br||{}).length;
  var op=[["nc","New client visit"],["oc","Old client visit"],["br","Branch visit"],["so","Shop order (client came to shop)"]].concat(otypes().map(function(k){return[k,WT[k][0]]}));
  sheet('<h3>Add work</h3><label>Type of work</label><select id="vk" onchange="vform()">'+op.map(function(x){return'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>'}).join("")+'</select><div id="vf"></div><div id="vph"></div><div id="vgs" class="mu" style="text-align:left;padding:10px 0 0;display:flex;gap:6px;align-items:center"></div><button class="btn" onclick="saveV()">Save</button>');
  if(pre.ty&&op.some(function(x){return x[0]==pre.ty}))$("vk").value=pre.ty;else if(pre.ty)$("vk").value="dw";
@@ -1147,7 +1168,7 @@ VW.st=function(){var a=me(),A=isA(),sec=!!S.cfg.sec;wtR();
    +lcard("rs","Visit reasons","Shown when adding an Old client visit and in the plan.",rsl().map(function(x,i){return{k:i,n:x,ic:"store"}}))
    +lcard("pa","1st payment agreements","Shown when adding a New client visit.",pal().map(function(x,i){return{k:i,n:x,ic:"case"}}))
    +'<div class="sec">Places</div>'+brCard()
-   +'<div class="sec">Rules</div><div class="cd"><div class="srow" style="margin:0;border:0;padding-top:0" onclick="rulesSheet()">'+I("gear",18)+'<span>Visit rules<small>'+rsum()+'</small></span>'+I("chev2",16)+'</div></div>'
+   +'<div class="sec">Working Day</div>'+dayCfgCard()+'<div class="sec">Rules</div><div class="cd"><div class="srow" style="margin:0;border:0;padding-top:0" onclick="rulesSheet()">'+I("gear",18)+'<span>Visit rules<small>'+rsum()+'</small></span>'+I("chev2",16)+'</div></div>'
    +'<div class="sec">Backup</div>'+bkCard()+'<div class="sec">Security &amp; sync</div>'+secCard()+'<div class="cd"><div class="sy" style="border:0;padding-top:0">'+sync+'</div>'+secLine()+'</div>'}
  return h+'<div class="mu" style="padding:18px 0 6px">WINDMILL · Marketing Team</div></div>'};
 
@@ -1221,18 +1242,18 @@ function mrCard(){var A=isA(),m=MR||ds(new Date()).slice(0,7);
  return'<div class="cd noprint"><h3>Monthly report (PDF)</h3><div class="two"><div><label>Month</label><input type="month" id="mrm" value="'+esc(m)+'" onchange="MR=this.value"></div>'
  +(A?'<div><label>Sales manager</label><select id="mru"><option value="">Everyone</option>'+offs().map(function(o){return'<option value="'+esc(o.id)+'">'+esc(o.n)+'</option>'}).join("")+'</select></div>':'<div></div>')
  +'</div><button class="btn" onclick="mrMake()">'+I("file",16)+'Create PDF report</button><div class="mu" style="text-align:left;padding:8px 0 0">Opens the report. In the print window choose <b>Save as PDF</b>.</div></div>'}
-function mrData(u,a,b){var s=st(u,a,b),ps=pst(a,b,u),ok=0,bad=0,ty={},cls={},rows=[],lv=0,d;
+function mrData(u,a,b){var s=st(u,a,b),ps=pst(a,b,u),ok=0,bad=0,ty={},cls={},rows=[],lv=0,d,hmn=0,dsn=0;
  for(d=a;d<=b;d=ad(d,1)){var r=rec(u,d),X=acts(r),l=lvOf(u,d);if(l&&l.st!="no")lv++;
-  if(r){dfl(r).forEach(function(f){if(f.ok)ok++;if(f.nog||f.far||f.same||f.fast)bad++});(r.v||[]).forEach(function(v){cls[v.c]=(cls[v.c]||0)+1});wl(r).forEach(function(w){if(w.ty=="so")return;var n=wtg(w.ty,w.tn)[0];ty[n]=(ty[n]||0)+1})}
-  if(X.length||l){var t=X.map(function(e){return(e.v||e.w).t}).filter(Boolean).sort();rows.push([d,X.length,(r&&r.v||[]).length,wl(r).length,t.length?fmt(t[0])+(t.length>1?" – "+fmt(t[t.length-1]):""):"",l&&l.st!="no"?l.t:""])}}
- return{s:s,ps:ps,ok:ok,bad:bad,ty:ty,cls:cls,rows:rows,lv:lv}}
+  if(r&&r.ci&&r.ci.i){dsn++;if(r.ci.o)hmn+=Math.max(0,r.ci.o.ts-r.ci.i.ts)}if(r){dfl(r).forEach(function(f){if(f.ok)ok++;if(f.nog||f.far||f.same||f.fast)bad++});(r.v||[]).forEach(function(v){cls[v.c]=(cls[v.c]||0)+1});wl(r).forEach(function(w){if(w.ty=="so")return;var n=wtg(w.ty,w.tn)[0];ty[n]=(ty[n]||0)+1})}
+  if(X.length||l||(r&&r.ci)){var t=X.map(function(e){return(e.v||e.w).t}).filter(Boolean).sort();rows.push([d,X.length,(r&&r.v||[]).length,wl(r).length,r&&r.ci&&r.ci.i?fmt(r.ci.i.t)+" – "+(r.ci.o?fmt(r.ci.o.t):"no end"):t.length?fmt(t[0])+(t.length>1?" – "+fmt(t[t.length-1]):""):"",l&&l.st!="no"?l.t:""])}}
+ return{s:s,ps:ps,ok:ok,bad:bad,ty:ty,cls:cls,rows:rows,lv:lv,hm:hmn,dsn:dsn}}
 function mrMake(uu,mm){var m=mm||($("mrm")&&$("mrm").value)||ds(new Date()).slice(0,7),A=isA(),one=A?(uu||($("mru")?$("mru").value:"")):U,us=one?[S.users[one]].filter(Boolean):offs(),a=m+"-01",b=ad(ds(new Date(+m.slice(0,4),+m.slice(5,7),0)),0);MR=m;
  if(!us.length){toast("No sales managers");return}
  var logo=(getComputedStyle(document.documentElement).getPropertyValue("--full")||"").trim().replace(/^url\(["']?/,"").replace(/["']?\)$/,""),mn=new Date(a+"T12:00:00").toLocaleDateString("en",{month:"long",year:"numeric"});
  function top(o,n){return Object.keys(o).map(function(k){return[k,o[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,n)}
  var body=us.map(function(u){var x=mrData(u.id,a,b),t=tgOf(u.id);
   return'<section><h2>'+esc(u.n)+' <span>@'+esc(u.u)+'</span></h2><div class="k">'
-   +[["Active days",x.s.d],["Client visits",x.s.v],["New clients",x.s.n],["Old client visits",x.s.o],["Other work",x.s.w],["Shop orders",x.s.so],["Plan done",x.ps.d+" / "+x.ps.t],["Visits at the shop (GPS)",x.ok+" / "+x.s.v],["Flagged visits",x.bad],["Leave days",x.lv]].map(function(k){return'<div><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join("")+'</div>'
+   +[["Active days",x.s.d],["Client visits",x.s.v],["New clients",x.s.n],["Old client visits",x.s.o],["Other work",x.s.w],["Shop orders",x.s.so],["Plan done",x.ps.d+" / "+x.ps.t],["Visits at the shop (GPS)",x.ok+" / "+x.s.v],["Flagged visits",x.bad],["Leave days",x.lv]].concat(dayOn()||x.hm?[["Days started",x.dsn],["Hours worked",hm(x.hm)]]:[]).map(function(k){return'<div><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join("")+'</div>'
    +(t?'<p class="tg">Monthly target: '+(+t.v?x.s.v+" / "+t.v+" client visits ("+Math.round(x.s.v/t.v*100)+"%)":"")+(+t.v&&+t.n?" · ":"")+(+t.n?x.s.n+" / "+t.n+" new clients ("+Math.round(x.s.n/t.n*100)+"%)":"")+'</p>':'')
    +'<div class="two"><div><h3>Other work by type</h3>'+(top(x.ty,8).map(function(r){return'<p>'+esc(r[0])+'<b>'+r[1]+'</b></p>'}).join("")||'<p class="mu">None</p>')+'</div><div><h3>Most visited clients</h3>'+(top(x.cls,8).map(function(r){return'<p>'+esc(r[0])+'<b>'+r[1]+'</b></p>'}).join("")||'<p class="mu">None</p>')+'</div></div>'
    +'<h3>Day by day</h3><table><tr><th>Date</th><th>Entries</th><th>Visits</th><th>Other</th><th>Time</th><th>Leave</th></tr>'+(x.rows.map(function(r){return'<tr><td>'+esc(dl(r[0]))+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+esc(r[4])+'</td><td>'+esc(r[5])+'</td></tr>'}).join("")||'<tr><td colspan="6" class="mu">No work this month</td></tr>')+'</table></section>'}).join("");
@@ -1368,7 +1389,7 @@ VW.mg=function(){var u=S.users[MGU],T=ds(new Date()),D=MGD||T;if(!u)return"";var
  +'<div class="cd"><div class="mn"><button aria-label="Previous day" onclick="mgDay(-1)">'+I("chev")+'</button><b>'+(D==T?"Today · ":"")+esc(fdt(D))+'</b><button aria-label="Next day" onclick="mgDay(1)">'+I("chev2")+'</button></div>'
  +'<div class="mu" style="padding:8px 0 0">'+(tt.length?'Working '+fmt(tt[0])+(tt.length>1?' – '+fmt(tt[tt.length-1]):''):'No work added this day')+(D!=T?' · <a href="#" onclick="mgDay(0);return false">Today</a>':'')+'</div>'
  +'<div class="two" style="margin-top:12px"><button class="btn s" style="margin:0" '+(X.length?'':'disabled ')+'onclick="route(\''+jq(u.id)+'\',\''+jq(D)+'\')">'+I("pin",16)+'Route Map</button><button class="btn s" style="margin:0" onclick="PUSR=\''+jq(u.id)+'\';PW=0;go(\'pl\')">'+I("cal",16)+'Week Plan</button></div></div>'
- +lvRow(u.id,D,1)
+ +lvRow(u.id,D,1)+dayAdm(u.id,D)
  +'<div class="kp">'+kc("case",G,"",X.length,"Work entries")+kc("store",G,"",cv.length,"Client visits")+kc("plus",G,"",nN,"New clients")+kc("home",G,"",bv.length,"Branch visits")+kc("bag",G,"",so.length,"Shop orders")+kc("coffee",G,"",ow.length,"Other work")+kc("cal",G,"",pdn+"/"+P.length,"Plan done")+kc("bell",G,"",bad,"Flagged").replace('class="k"','class="k'+(bad?" bad":"")+'"')+'</div>'
  +(X.length?'':'<div class="cd em"><div class="mu">'+(onLeave(u.id,D)?'On leave this day.':'Nothing added this day.')+'</div></div>')
  +mgSec("Client Visits","store",cv,r)+mgSec("Branch Visits","home",bv,r)+mgSec("Shop Orders","bag",so,r)+mgSec("Other Work","coffee",ow,r)
@@ -1436,7 +1457,7 @@ function execCard(us,a,b,rng){var t={e:0,v:0,n:0,so:0,ok:0,pt:0,pd:0},p={e:0},pr
  +'<div class="exe-f"><span>GPS verified visits</span><b>'+gp+'%</b></div><div class="exe-b"><i style="width:'+gp+'%"></i></div></div>'}
 function mgTable(us,a,b,D){if(!us.length)return'<div class="cd em"><div class="mu">No sales managers yet.</div></div>';var R=us.map(function(u,ix){return{u:u,ix:ix,m:mstat(u.id,a,b)}}).sort(function(x,y){return y.m.e-x.m.e});
  return'<div class="cd mtb"><div class="mtr mth"><span>Manager</span><span>Entries</span><span>Visits</span><span>New</span><span>Plan</span></div>'+R.map(function(r,k){var u=r.u,m=r.m,X=acts(rec(u.id,D)),lv=onLeave(u.id,D)&&(lvOf(u.id,D)||{}).st=="ok",pp=m.pt?Math.round(m.pd/m.pt*100)+"%":"–";
-  return'<button class="mtr" onclick="mgo(\''+jq(u.id)+'\',\''+jq(D)+'\')" style="--mc:'+mcol(r.ix)+'"><span class="mtn"><i class="av mav">'+ini(u.n)+(k==0&&m.e?'<em>1</em>':'')+'</i><span><b>'+esc(u.n)+'</b><small><i class="sd '+(lv?"lv":X.length?"on":"off")+'"></i>'+(lv?"On leave":X.length?"Active":"No work yet")+(m.bad?'<em>· '+m.bad+' flagged</em>':'')+'</small></span></span><span class="mv">'+m.e+'</span><span class="mv">'+m.v+'</span><span class="mv">'+m.n+'</span><span class="mv">'+pp+'</span></button>'}).join("")+'<div class="mtf">Tap a manager to see their full work</div></div>'}
+  return'<button class="mtr" onclick="mgo(\''+jq(u.id)+'\',\''+jq(D)+'\')" style="--mc:'+mcol(r.ix)+'"><span class="mtn"><i class="av mav">'+ini(u.n)+(k==0&&m.e?'<em>1</em>':'')+'</i><span><b>'+esc(u.n)+'</b><small><i class="sdot '+(lv?"lv":X.length?"on":"off")+'"></i>'+(lv?"On leave":dayOn()&&a==b?dayShort(u.id,D,X.length):X.length?"Active":"No work yet")+(m.bad?'<em>· '+m.bad+' flagged</em>':'')+'</small></span></span><span class="mv">'+m.e+'</span><span class="mv">'+m.v+'</span><span class="mv">'+m.n+'</span><span class="mv">'+pp+'</span></button>'}).join("")+'<div class="mtf">Tap a manager to see their full work</div></div>'}
 function gChart(us,a,b,rng){if(!us.length)return"";var M=[["v","Visits"],["n","New"],["br","Branch"],["so","Orders"],["ow","Other"]],S2=us.map(function(u){return mstat(u.id,a,b)}),mx=1;S2.forEach(function(z){M.forEach(function(m){mx=Math.max(mx,z[m[0]])})});
  var W=320,H=170,B=22,gw=(W-B)/M.length,bw=Math.min(18,(gw-14)/us.length),h="";
  for(var g=0;g<=4;g++){var y=12+(H-40)*(g/4);h+='<line x1="'+B+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(B-5)+'" y="'+(y+3)+'" class="ga" text-anchor="end">'+Math.round(mx*(1-g/4))+'</text>'}
@@ -1472,6 +1493,59 @@ function wkPlanList(us,D){var h="";D.forEach(function(d){var R=[];us.forEach(fun
   pitems(d,u.id).forEach(function(it){var w=WT[ity(it)]||["Work","case"];R.push('<div class="upr tap" onclick="mgo(\''+jq(u.id)+'\',\''+jq(d)+'\')"><i>'+I(w[1],16)+'</i><div><b>'+esc(u.n)+'</b><small>'+esc(w[0])+(it.c&&nn(it.c)!=nn(w[0])?' · '+esc(it.c):'')+(it.t?' · '+fmt(it.t):'')+(it.n?' · '+esc(it.n):'')+'</small></div>'+(pdone(d,it,u.id)?'<span class="tag LvOk">Done</span>':it.by=="a"?'<span class="tag Asg">From admin</span>':'')+'</div>')})});
   if(R.length)h+='<div class="upd">'+esc(fdt(d))+'</div>'+R.join("")});
  return h?'<div class="wkd">'+h+'</div>':'<div class="mu" style="padding:10px 0 2px">No plans or leave this week yet.</div>'}
+
+/* ===== Working day: Start Day / End Day ===== */
+function dayOn(){return S.cfg.ci==1}
+function hm(ms){var m=Math.round((+ms||0)/60000);return Math.floor(m/60)+"h "+p(m%60)+"m"}
+function dayRec(u,d){return(rec(u,d)||{}).ci||null}
+function dayCfgCard(){var on=dayOn();return'<div class="cd"><div class="srow" style="margin:0;border:0;padding:0" onclick="daySet('+(on?0:1)+')">'+I("clock",18)+'<span>Start Day / End Day<small>'+(on?"On · sales managers tap Start Day before adding work and End Day when they finish. Location and time are saved.":"Off · tap to turn on. Sales managers will start and end their day with GPS, and you see their working hours.")+'</small></span><span class="tgl'+(on?" on":"")+'"></span></div></div>'}
+function daySet(v){S.cfg.ci=v;sv("cfg/ci",v);hp(10);toast(v?"Start Day / End Day is on":"Start Day / End Day is off");render()}
+function dayCard(r,T){if(!dayOn()||isA())return"";if(onLeave(U,T)&&(lvOf(U,T)||{}).st=="ok")return"";var c=r&&r.ci;
+ if(!c||!c.i)return'<div class="cd dyc dy0"><div class="dyt"><i>'+I("clock",20)+'</i><div><b>Start your day</b><small>Tap when you begin work. Your location and time are saved.</small></div></div><button class="btn" onclick="dayIn()">'+I("check",17)+'Start Day</button></div>';
+ if(!c.o)return'<div class="cd dyc dy1"><div class="dyt"><i>'+I("clock",20)+'</i><div><b>Working since '+fmt(c.i.t)+'</b><small>'+hm(Date.now()-c.i.ts)+' so far · '+gl(c.i.g)+'</small></div></div><button class="btn s" onclick="dayOut()">'+I("x",16)+'End Day</button></div>';
+ return'<div class="cd dyc dy2"><div class="dyt"><i>'+I("check",20)+'</i><div><b>Day finished · '+hm(c.o.ts-c.i.ts)+'</b><small>'+fmt(c.i.t)+' – '+fmt(c.o.t)+'</small></div></div><a href="#" class="dyu" onclick="dayUndo();return false">Still working? Continue the day</a></div>'}
+var DAYB=0;
+function dayIn(after){if(DAYB)return;DAYB=1;gps(function(g){DAYB=0;if(!g){toast("Turn on location to start your day");return}var T=ds(new Date()),k=U+"_"+T,now=Date.now(),t=tm();
+ upd("days/"+k,function(r){r=r||{u:U,d:T,v:[]};r.ci=r.ci||{};if(r.ci.i)return r;r.ci.i={t:t,ts:now,g:g};return r},function(){hp(15);toast("Day started at "+fmt(t)+" ✓");cs();render();if(after)setTimeout(function(){visit(after)},250)})},1)}
+function dayOut(){cfm("End your day now?",function(){if(DAYB)return;DAYB=1;gps(function(g){DAYB=0;if(!g){toast("Turn on location to end your day");return}var T=ds(new Date()),k=U+"_"+T,now=Date.now(),t=tm();
+ upd("days/"+k,function(r){if(!r||!r.ci||!r.ci.i)return;r.ci.o={t:t,ts:now,g:g};return r},function(){hp(15);toast("Day ended at "+fmt(t)+" ✓");render()})},1)})}
+function dayUndo(){cfm("Continue working today?",function(){var T=ds(new Date());upd("days/"+U+"_"+T,function(r){if(!r||!r.ci)return;delete r.ci.o;return r},function(){toast("Your day is open again");render()})})}
+function dayGate(pre){if(!dayOn()||isA())return false;var c=dayRec(U,ds(new Date()));if(c&&c.i)return false;
+ sheet('<h3>Start your day first</h3><div class="mu" style="text-align:left;padding:0 0 6px">Tap Start Day to begin. Your time and location are saved, then you can add your work.</div><button class="btn" onclick="dayIn(VPRE)">'+I("check",17)+'Start Day &amp; Add Work</button><button class="btn s" onclick="cs()">Not now</button>');VPRE=pre||{};return true}
+var VPRE={};
+function dayShort(u,D,n){var c=dayRec(u,D);if(c&&c.i)return(c.o?"Day "+fmt(c.i.t)+"–"+fmt(c.o.t):"In "+fmt(c.i.t));return n?"Active · no start":"Not started"}
+function dayAdm(u,D){if(!dayOn()&&!dayRec(u,D))return"";var c=dayRec(u,D),T=ds(new Date());
+ if(!c||!c.i)return'<div class="cd dyc dy0 adm"><div class="dyt"><i>'+I("clock",18)+'</i><div><b>'+(onLeave(u,D)?"On leave":"Day not started")+'</b><small>'+(D==T?"No Start Day yet today":"No Start Day this day")+'</small></div></div></div>';
+ return'<div class="cd dyc '+(c.o?"dy2":"dy1")+' adm"><div class="dyg"><div><span>Started</span><b>'+fmt(c.i.t)+'</b>'+gl(c.i.g)+'</div><div><span>Ended</span><b>'+(c.o?fmt(c.o.t):D==T?"Working":"Not ended")+'</b>'+(c.o?gl(c.o.g):"")+'</div><div><span>Hours</span><b>'+(c.o?hm(c.o.ts-c.i.ts):D==T?hm(Date.now()-c.i.ts):"–")+'</b></div></div></div>'}
+
+/* ===== Client history ===== */
+var CHI="",CHF="cl";
+function chTap(e,id){if(e.target.closest&&e.target.closest("a,button"))return;chOpen(id)}
+function chOpen(id){if(!S.cl[id])return;CHI=id;if(V!="ch")CHF=V||"cl";go("ch")}
+function chEv(c){var n=nn(c.n),E=[];for(var k in S.days){var r=S.days[k];if(!r)continue;
+ (r.v||[]).forEach(function(v){if(v.ci==c.id||nn(v.c)==n)E.push({d:r.d,u:r.u,r:r,v:v})});
+ wl(r).forEach(function(w){if(w.ty=="so"&&(w.ci==c.id||nn(w.c)==n))E.push({d:r.d,u:r.u,r:r,w:w})})}
+ return E.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:((b.v||b.w).t||"")<((a.v||a.w).t||"")?-1:1})}
+function lastTag(c){var E=chEv(c);if(!E.length)return"";var dd=Math.round((pd(ds(new Date()))-pd(E[0].d))/864e5);return dd>=30?' <span class="tag LvP">'+dd+' days ago</span>':""}
+function chAdd(n){visit({c:n});setTimeout(function(){if(!$("vk"))return;$("vk").value="oc";vform();if($("vc")){$("vc").value=n;acn()}},60)}
+VW.ch=function(){var c=S.cl[CHI],A=isA(),T=ds(new Date());if(!c)return"";var E=chEv(c),vs=E.filter(function(e){return e.v}),so=E.filter(function(e){return e.w}),last=E[0],dd=last?Math.round((pd(T)-pd(last.d))/864e5):null,
+  first=E.length?E[E.length-1].d:null,who={};E.forEach(function(e){who[e.u]=1});var w=wan(c.p);
+ var up=[];for(var k in S.plans||{}){var x=S.plans[k];if(!x||x.d<T)continue;pitems(x.d,x.u).forEach(function(it){if(nn(it.c)==nn(c.n))up.push({d:x.d,u:x.u,it:it})})}up.sort(function(a,b){return a.d<b.d?-1:1});
+ var h=hd(c.n,(c.k=="New"?"New client":"Client")+(A?" · "+ownName(c).split(" ")[0]:""))+'<div class="bd"><button class="bkl" onclick="go(CHF||\'cl\')">'+I("chev",16)+'Back</button>'
+ +(dd!=null&&dd>=30?'<div class="cd chw">'+I("bell",18)+'<span>Not visited for <b>'+dd+' days</b>. Last visit '+esc(fdt(last.d))+'.</span></div>':'')
+ +'<div class="cd chi">'+(c.p?'<div class="chr"><span>Mobile</span><b>'+esc(c.p)+'</b></div>':'')+(c.pa?'<div class="chr"><span>1st payment</span><b>'+esc(c.pa)+'</b></div>':'')
+ +(A?'<div class="chr"><span>Sales manager</span><b>'+esc(ownName(c))+'</b></div>':'')
+ +'<div class="chr"><span>First visit</span><b>'+(first?esc(fdt(first)):"–")+'</b></div><div class="chr"><span>Last visit</span><b>'+(last?esc(fdt(last.d))+(dd===0?" · today":dd==1?" · yesterday":" · "+dd+" days ago"):"Never")+'</b></div>'
+ +'<div class="chr"><span>Shop location</span><b>'+(okg(c.g)?'<a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+(+c.g.la)+','+(+c.g.ln)+'">'+I("pin",14)+'Open map</a>':"Not saved yet")+'</b></div>'
+ +(c.cm?'<div class="chr"><span>Comments</span><b>'+esc(c.cm)+'</b></div>':'')
+ +'<div class="cha">'+(c.p?'<a class="btn s" href="tel:'+esc(c.p)+'">'+I("phone",16)+'Call</a>':'')+(w?'<a class="btn s" target="_blank" rel="noopener" href="https://wa.me/'+w+'">'+I("wa",16)+'WhatsApp</a>':'')+'<button class="btn s" onclick="clEdit(\''+jq(c.id)+'\')">'+I("edit",16)+'Edit</button></div>'
+ +(!A?'<button class="btn" style="margin-top:10px" onclick="chAdd(\''+jq(c.n)+'\')">'+I("plus",17)+'Add Visit For This Client</button>':'')+'</div>'
+ +'<div class="kp">'+kc("store","var(--g)","",vs.length,"Visits")+kc("bag","var(--g)","",so.length,"Shop orders")+kc("clock","var(--g)","",dd==null?"–":dd,"Days since visit")+kc("users","var(--g)","",Object.keys(who).length,"Managers visited")+'</div>';
+ if(up.length)h+='<div class="cd"><h3><span>'+I("cal",18)+' Planned</span><span class="hm">'+up.length+'</span></h3>'+up.map(function(x){return'<div class="upr"><i>'+I("cal",16)+'</i><div><b>'+esc(fdt(x.d))+(x.it.t?' · '+fmt(x.it.t):'')+'</b><small>'+esc((S.users[x.u]||{}).n||"")+(x.it.r?' · '+esc(x.it.r):'')+(x.it.n?' · '+esc(x.it.n):'')+'</small></div></div>'}).join("")+'</div>';
+ var last2="";h+='<div class="cd"><h3><span>'+I("clock",18)+' History</span><span class="hm">'+E.length+'</span></h3>'+(E.length?E.map(function(e){var hd2=e.d!=last2?'<div class="upd">'+esc(fdt(e.d))+'</div>':'';last2=e.d;var un=(S.users[e.u]||{}).n||"";
+  if(e.v){var v=e.v;return hd2+'<div class="ev"><i>'+I(v.k=="New"?"plus":"store",16)+'</i><div><b>'+(v.k=="New"?"New client visit":"Visit")+(v.rs?' · '+esc(v.rs):'')+'</b><small>'+(A||e.u!=U?esc(un)+' · ':'')+esc(v.n||v.pa||"")+'</small><small>'+gv(v,e.r)+'</small></div><span>'+fmt(v.t)+'</span></div>'}
+  return hd2+'<div class="ev"><i>'+I("bag",16)+'</i><div><b>Shop order</b><small>'+(A||e.u!=U?esc(un)+' · ':'')+esc(wsub(e.w))+'</small><small>'+gl(e.w.g)+'</small></div><span>'+fmt(e.w.t)+'</span></div>'}).join(""):'<div class="mu" style="text-align:left;padding:2px 0 6px">No visits yet.</div>')+'</div></div>';
+ return h};
 
 /* ===== Photo retention (admin choice; default keeps photos forever) ===== */
 var PCL=0;
