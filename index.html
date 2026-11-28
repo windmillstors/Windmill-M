@@ -537,6 +537,24 @@ html[data-th=d] .mgt{background:linear-gradient(180deg,#1F1B17,#181512);box-shad
 .chi{padding:6px 16px 16px!important}.chr{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--sep);font-size:13.5px}
 .chr span{color:var(--mu);flex:none;text-transform:capitalize}.chr b{text-align:right;font-weight:600;overflow-wrap:anywhere}.chr a{display:inline-flex;align-items:center;gap:4px;color:var(--ac)}
 .cha{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:14px}.cha .btn{margin:0;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+
+.duty{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:16px!important;position:relative;overflow:hidden}
+.dut{display:flex;align-items:center;gap:12px;min-width:0}.dut b{display:block;font:600 22px/1.1 var(--serif);text-transform:capitalize}.dut small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px}
+.dud{width:14px;height:14px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff}
+.duty.off .dud{background:var(--ln2);box-shadow:0 0 0 4px rgba(127,110,80,.12)}
+.duty.on{background:radial-gradient(120% 140% at 0 0,rgba(76,195,138,.16),transparent 60%),var(--sf)!important}
+.duty.on .dud{background:var(--ok);box-shadow:0 0 0 0 rgba(46,160,100,.5);animation:dpl 2s infinite}
+@keyframes dpl{0%{box-shadow:0 0 0 0 rgba(46,160,100,.45)}70%{box-shadow:0 0 0 10px rgba(46,160,100,0)}100%{box-shadow:0 0 0 0 rgba(46,160,100,0)}}
+.duty.done .dud{width:22px;height:22px;background:var(--ok)}
+.dsw{flex:none;position:relative;width:128px;white-space:nowrap;height:46px;border-radius:99px;border:0;padding:0 14px 0 50px;display:flex;align-items:center;justify-content:center;font:700 13px Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;transition:background .3s}
+.dsw i{position:absolute;top:4px;left:4px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.duty.off .dsw{background:var(--btbg);color:var(--btc)}.duty.off .dsw i{background:var(--goldg)}
+.duty.on .dsw{background:var(--oks);color:var(--ok);padding:0 50px 0 14px;border:1px solid rgba(46,160,100,.3)}.duty.on .dsw i{transform:translateX(82px);background:var(--ok)}
+.dsw.busy{opacity:.6;pointer-events:none}.dsw.busy i{animation:dbz .8s infinite alternate}@keyframes dbz{to{transform:translateX(82px)}}
+.duh{text-align:right}.duh b{display:block;font:600 24px/1 var(--serif);color:var(--ok)}.duh span{font-size:11px;color:var(--mu)}
+.duty.adm{padding:14px!important}
+.dgate{text-align:center;padding-top:6px}.dgate .dud{margin:6px auto 10px;width:18px;height:18px;background:var(--ln2);box-shadow:0 0 0 6px rgba(127,110,80,.12)}.dgate h3{margin:0 0 4px}.dgate .mu{padding:0 0 14px}
+html[data-th=d] .duty.on{background:radial-gradient(120% 140% at 0 0,rgba(76,195,138,.14),transparent 60%),linear-gradient(180deg,#1F1B17,#181512)!important}
 </style>
 </head>
 <body>
@@ -731,7 +749,7 @@ function adv(){var T=ds(new Date()),D=AD||T,r=rg(),a=r[0],b=r[1],us=offs(),all=s
  var al=[],dm=S.cfg.dm||{},W=ad(T,-7);
  function pa(key,t,c){if(!dm[key])al.push({k:key,t:t,c:c})}
  if(D==T&&new Date().getHours()>=10)us.forEach(function(x){if(!pitems(T,x.id).length&&!onLeave(x.id,T))pa("np_"+x.id+"_"+T,esc(x.n)+" has no work plan for today","var(--warn)")});
- if(dayOn()&&D==T&&new Date().getHours()>=10)us.forEach(function(x){var c0=(rec(x.id,T)||{}).ci;if(!(c0&&c0.i)&&!onLeave(x.id,T))pa("ci_"+x.id+"_"+T,esc(x.n)+" has not started the day yet","var(--warn)")});
+ if(dayOn()&&D==T&&new Date().getHours()>=10)us.forEach(function(x){var c0=(rec(x.id,T)||{}).ci;if(!(c0&&c0.i)&&!onLeave(x.id,T))pa("ci_"+x.id+"_"+T,esc(x.n)+" has not switched Duty On yet","var(--warn)")});
  if(D==T&&new Date().getHours()>=12)us.forEach(function(x){if(!acts(rec(x.id,T)).length&&!onLeave(x.id,T))pa("nv_"+x.id+"_"+T,esc(x.n)+" has not added any work yet today","var(--warn)")});
  for(k in S.days){q=S.days[k];if(q.d<W||!acts(q).length)continue;u=S.users[q.u];var nm0=esc(u?u.n:"?"),FL=dfl(q),fc=[0,0,0,0],fb=[];
   FL.forEach(function(f){if(f.far)fc[0]++;if(f.same)fc[1]++;if(f.fast)fc[2]++;if(f.nog)fc[3]++});
@@ -1253,7 +1271,7 @@ function mrMake(uu,mm){var m=mm||($("mrm")&&$("mrm").value)||ds(new Date()).slic
  function top(o,n){return Object.keys(o).map(function(k){return[k,o[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,n)}
  var body=us.map(function(u){var x=mrData(u.id,a,b),t=tgOf(u.id);
   return'<section><h2>'+esc(u.n)+' <span>@'+esc(u.u)+'</span></h2><div class="k">'
-   +[["Active days",x.s.d],["Client visits",x.s.v],["New clients",x.s.n],["Old client visits",x.s.o],["Other work",x.s.w],["Shop orders",x.s.so],["Plan done",x.ps.d+" / "+x.ps.t],["Visits at the shop (GPS)",x.ok+" / "+x.s.v],["Flagged visits",x.bad],["Leave days",x.lv]].concat(dayOn()||x.hm?[["Days started",x.dsn],["Hours worked",hm(x.hm)]]:[]).map(function(k){return'<div><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join("")+'</div>'
+   +[["Active days",x.s.d],["Client visits",x.s.v],["New clients",x.s.n],["Old client visits",x.s.o],["Other work",x.s.w],["Shop orders",x.s.so],["Plan done",x.ps.d+" / "+x.ps.t],["Visits at the shop (GPS)",x.ok+" / "+x.s.v],["Flagged visits",x.bad],["Leave days",x.lv]].concat(dayOn()||x.hm?[["Duty days",x.dsn],["Hours on duty",hm(x.hm)]]:[]).map(function(k){return'<div><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join("")+'</div>'
    +(t?'<p class="tg">Monthly target: '+(+t.v?x.s.v+" / "+t.v+" client visits ("+Math.round(x.s.v/t.v*100)+"%)":"")+(+t.v&&+t.n?" · ":"")+(+t.n?x.s.n+" / "+t.n+" new clients ("+Math.round(x.s.n/t.n*100)+"%)":"")+'</p>':'')
    +'<div class="two"><div><h3>Other work by type</h3>'+(top(x.ty,8).map(function(r){return'<p>'+esc(r[0])+'<b>'+r[1]+'</b></p>'}).join("")||'<p class="mu">None</p>')+'</div><div><h3>Most visited clients</h3>'+(top(x.cls,8).map(function(r){return'<p>'+esc(r[0])+'<b>'+r[1]+'</b></p>'}).join("")||'<p class="mu">None</p>')+'</div></div>'
    +'<h3>Day by day</h3><table><tr><th>Date</th><th>Entries</th><th>Visits</th><th>Other</th><th>Time</th><th>Leave</th></tr>'+(x.rows.map(function(r){return'<tr><td>'+esc(dl(r[0]))+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+esc(r[4])+'</td><td>'+esc(r[5])+'</td></tr>'}).join("")||'<tr><td colspan="6" class="mu">No work this month</td></tr>')+'</table></section>'}).join("");
@@ -1442,7 +1460,7 @@ function trendCard(us,D){if(!us.length)return"";var W=300,H=130,P=26,days=[],i;f
 
 /* ===== Manager home: Today card ===== */
 function todayCard(r,T){var X=acts(r),m=mstat(U,T,T),tt=X.map(function(e){return(e.v||e.w).t}).filter(Boolean).sort(),P=pitems(T),pn=0;P.forEach(function(i){if(pdone(T,i))pn++});
- return'<div class="hero tdc"><div class="tdh"><div><span class="tdk">Today</span><b>'+esc(fdt(T))+'</b></div>'+(X.length?'<span class="chip c1">Active</span>':'<span class="chip c0">Not Started</span>')+'</div>'
+ return'<div class="hero tdc"><div class="tdh"><div><span class="tdk">Today</span><b>'+esc(fdt(T))+'</b></div>'+dutyChip(X.length)+'</div>'
  +'<div class="tdm"><div class="lv">'+X.length+'</div><div class="tdl"><b>Work Entries</b><small>'+(tt.length?'Since '+fmt(tt[0])+(tt.length>1?' · last at '+fmt(tt[tt.length-1]):''):'Tap ＋ Add Work below to start')+'</small></div></div>'
  +'<div class="mgs tds">'+[["store",m.v,"Client Visits"],["plus",m.n,"New Clients"],["home",m.br,"Branch Visits"],["bag",m.so,"Shop Orders"],["coffee",m.ow,"Other Work"],["cal",pn+"/"+P.length,"Plan Done"]].map(function(q){return'<div><i>'+I(q[0],15)+'</i><b>'+q[1]+'</b><span>'+q[2]+'</span></div>'}).join("")+'</div></div>'}
 
@@ -1494,29 +1512,32 @@ function wkPlanList(us,D){var h="";D.forEach(function(d){var R=[];us.forEach(fun
   if(R.length)h+='<div class="upd">'+esc(fdt(d))+'</div>'+R.join("")});
  return h?'<div class="wkd">'+h+'</div>':'<div class="mu" style="padding:10px 0 2px">No plans or leave this week yet.</div>'}
 
-/* ===== Working day: Start Day / End Day ===== */
+/* ===== Duty On / Duty Off ===== */
 function dayOn(){return S.cfg.ci==1}
-function hm(ms){var m=Math.round((+ms||0)/60000);return Math.floor(m/60)+"h "+p(m%60)+"m"}
+function hm(ms){var m=Math.max(0,Math.round((+ms||0)/60000));return Math.floor(m/60)+"h "+p(m%60)+"m"}
 function dayRec(u,d){return(rec(u,d)||{}).ci||null}
-function dayCfgCard(){var on=dayOn();return'<div class="cd"><div class="srow" style="margin:0;border:0;padding:0" onclick="daySet('+(on?0:1)+')">'+I("clock",18)+'<span>Start Day / End Day<small>'+(on?"On · sales managers tap Start Day before adding work and End Day when they finish. Location and time are saved.":"Off · tap to turn on. Sales managers will start and end their day with GPS, and you see their working hours.")+'</small></span><span class="tgl'+(on?" on":"")+'"></span></div></div>'}
-function daySet(v){S.cfg.ci=v;sv("cfg/ci",v);hp(10);toast(v?"Start Day / End Day is on":"Start Day / End Day is off");render()}
+function dayCfgCard(){var on=dayOn();return'<div class="cd"><div class="srow" style="margin:0;border:0;padding:0" onclick="daySet('+(on?0:1)+')">'+I("clock",18)+'<span>Duty On / Duty Off<small>'+(on?"On · sales managers switch Duty On before adding work and Duty Off when they finish. You see their hours and where they started and finished.":"Off · tap to turn on. Sales managers will switch Duty On and Duty Off, and you see their working hours.")+'</small></span><span class="tgl'+(on?" on":"")+'"></span></div></div>'}
+function daySet(v){S.cfg.ci=v;sv("cfg/ci",v);hp(10);toast(v?"Duty On / Duty Off is on":"Duty On / Duty Off is off");render()}
+function dutyEl(){var e=document.getElementById("dtt");if(!e)return;var c=dayRec(U,ds(new Date()));if(c&&c.i&&!c.o)e.textContent=hm(Date.now()-c.i.ts)}
+setInterval(dutyEl,30000);
 function dayCard(r,T){if(!dayOn()||isA())return"";if(onLeave(U,T)&&(lvOf(U,T)||{}).st=="ok")return"";var c=r&&r.ci;
- if(!c||!c.i)return'<div class="cd dyc dy0"><div class="dyt"><i>'+I("clock",20)+'</i><div><b>Start your day</b><small>Tap when you begin work. Your location and time are saved.</small></div></div><button class="btn" onclick="dayIn()">'+I("check",17)+'Start Day</button></div>';
- if(!c.o)return'<div class="cd dyc dy1"><div class="dyt"><i>'+I("clock",20)+'</i><div><b>Working since '+fmt(c.i.t)+'</b><small>'+hm(Date.now()-c.i.ts)+' so far · '+gl(c.i.g)+'</small></div></div><button class="btn s" onclick="dayOut()">'+I("x",16)+'End Day</button></div>';
- return'<div class="cd dyc dy2"><div class="dyt"><i>'+I("check",20)+'</i><div><b>Day finished · '+hm(c.o.ts-c.i.ts)+'</b><small>'+fmt(c.i.t)+' – '+fmt(c.o.t)+'</small></div></div><a href="#" class="dyu" onclick="dayUndo();return false">Still working? Continue the day</a></div>'}
+ if(!c||!c.i)return'<div class="cd duty off"><div class="dut"><span class="dud"></span><div><b>Off Duty</b><small>Switch on when you start work today</small></div></div><button class="dsw" role="switch" aria-checked="false" aria-label="Duty On" onclick="dayIn()"><i></i><span>Duty On</span></button></div>';
+ if(!c.o)return'<div class="cd duty on"><div class="dut"><span class="dud"></span><div><b>On Duty</b><small>Since '+fmt(c.i.t)+' · <span id="dtt">'+hm(Date.now()-c.i.ts)+'</span></small></div></div><button class="dsw" role="switch" aria-checked="true" aria-label="Duty Off" onclick="dayOut()"><i></i><span>Duty Off</span></button></div>';
+ return'<div class="cd duty done"><div class="dut"><span class="dud">'+I("check",13)+'</span><div><b>Duty Ended</b><small>'+fmt(c.i.t)+' – '+fmt(c.o.t)+'</small></div></div><div class="duh"><b>'+hm(c.o.ts-c.i.ts)+'</b><span>Today</span></div></div>'}
 var DAYB=0;
-function dayIn(after){if(DAYB)return;DAYB=1;gps(function(g){DAYB=0;if(!g){toast("Turn on location to start your day");return}var T=ds(new Date()),k=U+"_"+T,now=Date.now(),t=tm();
- upd("days/"+k,function(r){r=r||{u:U,d:T,v:[]};r.ci=r.ci||{};if(r.ci.i)return r;r.ci.i={t:t,ts:now,g:g};return r},function(){hp(15);toast("Day started at "+fmt(t)+" ✓");cs();render();if(after)setTimeout(function(){visit(after)},250)})},1)}
-function dayOut(){cfm("End your day now?",function(){if(DAYB)return;DAYB=1;gps(function(g){DAYB=0;if(!g){toast("Turn on location to end your day");return}var T=ds(new Date()),k=U+"_"+T,now=Date.now(),t=tm();
- upd("days/"+k,function(r){if(!r||!r.ci||!r.ci.i)return;r.ci.o={t:t,ts:now,g:g};return r},function(){hp(15);toast("Day ended at "+fmt(t)+" ✓");render()})},1)})}
-function dayUndo(){cfm("Continue working today?",function(){var T=ds(new Date());upd("days/"+U+"_"+T,function(r){if(!r||!r.ci)return;delete r.ci.o;return r},function(){toast("Your day is open again");render()})})}
-function dayGate(pre){if(!dayOn()||isA())return false;var c=dayRec(U,ds(new Date()));if(c&&c.i)return false;
- sheet('<h3>Start your day first</h3><div class="mu" style="text-align:left;padding:0 0 6px">Tap Start Day to begin. Your time and location are saved, then you can add your work.</div><button class="btn" onclick="dayIn(VPRE)">'+I("check",17)+'Start Day &amp; Add Work</button><button class="btn s" onclick="cs()">Not now</button>');VPRE=pre||{};return true}
+function dayIn(after){if(DAYB)return;DAYB=1;var b=document.querySelector(".duty .dsw");if(b)b.classList.add("busy");
+ gps(function(g){DAYB=0;var T=ds(new Date()),k=U+"_"+T,now=Date.now(),t=tm();if(!g){if(b)b.classList.remove("busy");toast("Turn on location to switch Duty On");return}
+ upd("days/"+k,function(r){r=r||{u:U,d:T,v:[]};r.ci=r.ci||{};if(r.ci.i)return r;r.ci.i={t:t,ts:now,g:g};return r},function(){hp(20);toast("You are on duty ✓");cs();render();if(after)setTimeout(function(){visit(after)},250)})},1)}
+function dayOut(){cfm("Switch Duty Off for today? You can't switch it on again today.",function(){if(DAYB)return;DAYB=1;gps(function(g){DAYB=0;var T=ds(new Date()),k=U+"_"+T,now=Date.now(),t=tm();if(!g){toast("Turn on location to switch Duty Off");return}
+ upd("days/"+k,function(r){if(!r||!r.ci||!r.ci.i||r.ci.o)return r||undefined;r.ci.o={t:t,ts:now,g:g};return r},function(){hp(20);toast("Duty Off · have a good evening");render()})},1)})}
+function dayGate(pre){if(!dayOn()||isA())return false;var c=dayRec(U,ds(new Date()));if(c&&c.i)return false;VPRE=pre||{};
+ sheet('<div class="dgate"><span class="dud"></span><h3>You are off duty</h3><div class="mu">Switch Duty On to start your day, then add your work.</div><button class="btn" onclick="dayIn(VPRE)">'+I("check",17)+'Duty On &amp; Add Work</button><button class="btn s" onclick="cs()">Not now</button></div>');return true}
 var VPRE={};
-function dayShort(u,D,n){var c=dayRec(u,D);if(c&&c.i)return(c.o?"Day "+fmt(c.i.t)+"–"+fmt(c.o.t):"In "+fmt(c.i.t));return n?"Active · no start":"Not started"}
+function dutyChip(n){var c=dayOn()?dayRec(U,ds(new Date())):null;if(c&&c.i)return c.o?'<span class="chip c0">Duty Ended</span>':'<span class="chip c1">On Duty</span>';if(dayOn())return'<span class="chip c0">Off Duty</span>';return n?'<span class="chip c1">Active</span>':'<span class="chip c0">Not Started</span>'}
+function dayShort(u,D,n){var c=dayRec(u,D);if(c&&c.i)return(c.o?"Duty "+fmt(c.i.t)+"–"+fmt(c.o.t):"On duty "+fmt(c.i.t));return n?"Active · no duty on":"Off duty"}
 function dayAdm(u,D){if(!dayOn()&&!dayRec(u,D))return"";var c=dayRec(u,D),T=ds(new Date());
- if(!c||!c.i)return'<div class="cd dyc dy0 adm"><div class="dyt"><i>'+I("clock",18)+'</i><div><b>'+(onLeave(u,D)?"On leave":"Day not started")+'</b><small>'+(D==T?"No Start Day yet today":"No Start Day this day")+'</small></div></div></div>';
- return'<div class="cd dyc '+(c.o?"dy2":"dy1")+' adm"><div class="dyg"><div><span>Started</span><b>'+fmt(c.i.t)+'</b>'+gl(c.i.g)+'</div><div><span>Ended</span><b>'+(c.o?fmt(c.o.t):D==T?"Working":"Not ended")+'</b>'+(c.o?gl(c.o.g):"")+'</div><div><span>Hours</span><b>'+(c.o?hm(c.o.ts-c.i.ts):D==T?hm(Date.now()-c.i.ts):"–")+'</b></div></div></div>'}
+ if(!c||!c.i)return'<div class="cd duty off adm"><div class="dut"><span class="dud"></span><div><b>'+(onLeave(u,D)?"On leave":"Off duty")+'</b><small>'+(D==T?"Duty not switched on yet today":"Duty was not switched on this day")+'</small></div></div></div>';
+ return'<div class="cd dyc adm"><div class="dyg"><div><span>Duty On</span><b>'+fmt(c.i.t)+'</b>'+gl(c.i.g)+'</div><div><span>Duty Off</span><b>'+(c.o?fmt(c.o.t):D==T?"On duty":"Not off")+'</b>'+(c.o?gl(c.o.g):"")+'</div><div><span>Hours</span><b>'+(c.o?hm(c.o.ts-c.i.ts):D==T?hm(Date.now()-c.i.ts):"–")+'</b></div></div></div>'}
 
 /* ===== Client history ===== */
 var CHI="",CHF="cl";
