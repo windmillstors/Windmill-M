@@ -564,6 +564,11 @@ html[data-th=d] .duty.on{background:radial-gradient(120% 140% at 0 0,rgba(76,195
 .ert{display:grid;gap:8px;margin-bottom:6px}.ert button{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--sep);background:var(--gl2);color:var(--tx);font:inherit}
 .ert button svg{grid-row:1/3;align-self:center;color:var(--mu)}.ert button b{font-size:14.5px}.ert button small{color:var(--mu);font-size:12px;line-height:1.35;margin-top:2px}
 .ert button.on{border-color:var(--gold);background:var(--acs)}.ert button.on svg{color:var(--ac)}
+
+.mtn small{display:block!important;white-space:normal!important;line-height:1.35}.mtn small .sdot{margin-right:6px;vertical-align:1px}.mtn small em{display:block}
+.mtn>span{min-width:0;overflow:hidden}
+.tops{display:inline-flex;align-items:center;gap:3px;margin:3px 0 1px;width:max-content;padding:2px 7px;border-radius:99px;background:var(--goldg);color:#1A1206;font:800 10px/1.2 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.03em}
+.tops svg{width:10px;height:10px}
 </style>
 </head>
 <body>
@@ -1345,6 +1350,7 @@ function thCard(){var t=thGet();return'<div class="sec">Appearance</div><div cla
  +'</div><div class="mu" style="text-align:left;padding:10px 2px 0">Auto follows your phone\'s light or dark setting.</div></div>'}
 
 /* ===== Shop orders (client came to our shop) ===== */
+P.star='<path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 16.95 6.75 19.7l1-5.85L3.5 9.7l5.9-.9z"/>';
 P.bag='<path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>';
 P.cash='<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>';
 function lkr(n,short){n=+n||0;if(short&&n>=100000)return"AED "+(n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+"M":Math.round(n/1000)+"K");return"AED "+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
@@ -1486,7 +1492,7 @@ function execCard(us,a,b,rng){var t={e:0,v:0,n:0,so:0,ok:0,pt:0,pd:0},p={e:0},pr
  +'<div class="exe-f"><span>GPS verified visits</span><b>'+gp+'%</b></div><div class="exe-b"><i style="width:'+gp+'%"></i></div></div>'}
 function mgTable(us,a,b,D){if(!us.length)return'<div class="cd em"><div class="mu">No sales managers yet.</div></div>';var R=us.map(function(u,ix){return{u:u,ix:ix,m:mstat(u.id,a,b)}}).sort(function(x,y){return y.m.e-x.m.e});
  return'<div class="cd mtb"><div class="mtr mth"><span>Manager</span><span>Entries</span><span>Visits</span><span>New</span><span>Plan</span></div>'+R.map(function(r,k){var u=r.u,m=r.m,X=acts(rec(u.id,D)),lv=onLeave(u.id,D)&&(lvOf(u.id,D)||{}).st=="ok",pp=m.pt?Math.round(m.pd/m.pt*100)+"%":"–";
-  return'<button class="mtr" onclick="mgo(\''+jq(u.id)+'\',\''+jq(D)+'\')" style="--mc:'+mcol(r.ix)+'"><span class="mtn"><i class="av mav">'+ini(u.n)+(k==0&&m.e?'<em>1</em>':'')+'</i><span><b>'+esc(u.n)+'</b><small><i class="sdot '+(lv?"lv":X.length?"on":"off")+'"></i>'+(lv?"On leave":dayOn()&&a==b?dayShort(u.id,D,X.length):X.length?"Active":"No work yet")+(m.bad?'<em>· '+m.bad+' flagged</em>':'')+'</small></span></span><span class="mv">'+m.e+'</span><span class="mv">'+m.v+'</span><span class="mv">'+m.n+'</span><span class="mv">'+pp+'</span></button>'}).join("")+'<div class="mtf">Tap a manager to see their full work</div></div>'}
+  return'<button class="mtr" onclick="mgo(\''+jq(u.id)+'\',\''+jq(D)+'\')" style="--mc:'+mcol(r.ix)+'"><span class="mtn"><i class="av mav">'+ini(u.n)+'</i><span><b>'+esc(u.n)+'</b>'+(k==0&&m.e&&R.length>1&&m.e>R[1].m.e?'<em class="tops">'+I("star",11)+'Top</em>':'')+'<small><i class="sdot '+(lv?"lv":X.length?"on":"off")+'"></i>'+(lv?"On leave":dayOn()&&a==b?dayShort(u.id,D,X.length):X.length?"Active":"No work yet")+(m.bad?'<em>· '+m.bad+' flagged</em>':'')+'</small></span></span><span class="mv">'+m.e+'</span><span class="mv">'+m.v+'</span><span class="mv">'+m.n+'</span><span class="mv">'+pp+'</span></button>'}).join("")+'<div class="mtf">Tap a manager to see their full work</div></div>'}
 function gChart(us,a,b,rng){if(!us.length)return"";var M=[["v","Visits"],["n","New"],["br","Branch"],["so","Orders"],["ow","Other"]],S2=us.map(function(u){return mstat(u.id,a,b)}),mx=1;S2.forEach(function(z){M.forEach(function(m){mx=Math.max(mx,z[m[0]])})});
  var W=320,H=170,B=22,gw=(W-B)/M.length,bw=Math.min(18,(gw-14)/us.length),h="";
  for(var g=0;g<=4;g++){var y=12+(H-40)*(g/4);h+='<line x1="'+B+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(B-5)+'" y="'+(y+3)+'" class="ga" text-anchor="end">'+Math.round(mx*(1-g/4))+'</text>'}
@@ -1554,7 +1560,8 @@ function odGo(st,ix){var x=erl()[ix]||{n:"Emergency",r:0},r=x.n;var p2={};for(va
 function odTxt(o){return o&&o.od?(o.od=="leave"?"On leave":"Off duty")+(o.odr?" ("+o.odr+")":"")+" · ":""}
 var VPRE={};
 function dutyChip(n){var c=dayOn()?dayRec(U,ds(new Date())):null;if(c&&c.i)return c.o?'<span class="chip c0">Duty Ended</span>':'<span class="chip c1">On Duty</span>';if(dayOn())return'<span class="chip c0">Off Duty</span>';return n?'<span class="chip c1">Active</span>':'<span class="chip c0">Not Started</span>'}
-function dayShort(u,D,n){var c=dayRec(u,D);if(c&&c.i)return(c.o?"Duty "+fmt(c.i.t)+"–"+fmt(c.o.t):"On duty "+fmt(c.i.t));return n?"Active · no duty on":"Off duty"}
+function tsh(a,b){var x=fmt(a),y=fmt(b),sa=x.slice(-2),sb=y.slice(-2);return(sa==sb?x.slice(0,-3):x)+"–"+y}
+function dayShort(u,D,n){var c=dayRec(u,D);if(c&&c.i)return(c.o?tsh(c.i.t,c.o.t):"On duty "+fmt(c.i.t));return n?"Active · no duty on":"Off duty"}
 function dayAdm(u,D){if(!dayOn()&&!dayRec(u,D))return"";var c=dayRec(u,D),T=ds(new Date());
  if(!c||!c.i)return'<div class="cd duty off adm"><div class="dut"><span class="dud"></span><div><b>'+(onLeave(u,D)?"On leave":"Off duty")+'</b><small>'+(D==T?"Duty not switched on yet today":"Duty was not switched on this day")+'</small></div></div></div>';
  return'<div class="cd dyc adm"><div class="dyg"><div><span>Duty On</span><b>'+fmt(c.i.t)+'</b>'+gl(c.i.g)+'</div><div><span>Duty Off</span><b>'+(c.o?fmt(c.o.t):D==T?"On duty":"Not off")+'</b>'+(c.o?gl(c.o.g):"")+'</div><div><span>Hours</span><b>'+(c.o?hm(c.o.ts-c.i.ts):D==T?hm(Date.now()-c.i.ts):"–")+'</b></div></div>'+(c.o&&D==T?'<button class="btn s" style="margin-top:10px" onclick="dayReopen(\''+jq(u)+'\')">'+I("clock",16)+'Reopen Duty For Today</button>':'')+'</div>'}
