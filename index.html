@@ -28,6 +28,25 @@ html[data-th=d] #spl .wm{background:linear-gradient(160deg,#F1D79C 0%,#D4A863 50
 html[data-th=d] #spl .wr{filter:drop-shadow(0 14px 26px rgba(212,168,99,.25))}
 html[data-th=d] #spl em{color:#D4A863}html[data-th=d] #spl small{color:#7F7668}html[data-th=d] #spl .bar{background:rgba(212,168,99,.18)}
 @media (prefers-reduced-motion:reduce){#spl *,#spl .bar::after{animation:none!important}}
+
+.fuh{text-align:center;padding:2px 0 6px}.fuh h3{margin:4px 0 2px;font-family:var(--serif);font-size:26px;font-weight:600}
+.fuit{border:1px solid var(--sep);background:var(--gl3);border-radius:16px;padding:12px;margin:10px 0}
+.fuit .fut b{display:block;font-size:15px}.fuit .fut small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.fuo{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.fuo button{min-height:42px;border-radius:12px;border:1px solid var(--ln2);background:transparent;font-weight:600;font-size:13px;color:var(--tx);display:flex;align-items:center;justify-content:center;gap:6px}
+.fuo button.on{background:var(--acg);color:var(--on);border-color:transparent}
+.fuo button.on.no{background:var(--rd);color:#fff}
+.fuit label{margin-top:10px}
+.fuok{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--ok);font-weight:600;background:var(--oks);border-radius:12px;padding:10px;margin:10px 0}
+.fuc{border-color:color-mix(in srgb,var(--wn) 45%,transparent)}
+.fuc .ev>i{color:var(--wn);background:var(--wns)}
+.btn.off{opacity:.55}
+.fux{display:block;margin-top:3px;font-size:12px;color:var(--mu)}
+
+.nxo{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.nxo button{padding:8px 12px;border-radius:11px;border:1px solid var(--ln2);background:transparent;font-size:13px;font-weight:600;color:var(--tx)}
+.nxo button.on{background:var(--acg);color:var(--on);border-color:transparent}
+.nxd{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--ac);font-weight:600}
 </style><style>
 :root{--bg:#ECE7DE;--sf:#F8F5EF;--gl:rgba(255,255,255,.56);--gl2:rgba(255,255,255,.42);--gl3:rgba(255,253,249,.84);--gb:rgba(255,255,255,.78);--sep:rgba(70,50,20,.09);--ln2:rgba(70,50,20,.16);
 --hl:inset 0 1px 0 rgba(255,255,255,.9);--blur:saturate(180%) blur(20px);
@@ -690,7 +709,7 @@ function doOut(){U="";V="";LVW="";try{localStorage.removeItem("wm_u");localStora
 var VW={
 home:function(){var D=new Date(),T=ds(D),r=rec(U,T)||{},A=acts(r),nv=(r.v||[]).length,nw=wl(r).filter(function(w){return w.ty!="so"}).length,nso=wl(r).length-nw,h=D.getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",ov="",DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
  for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var q=rec(U,ds(d)),c=q?(q.v||[]).length+wl(q).length:0;ov+='<div class="'+(i?"":"tdy")+'">'+DN[d.getDay()]+'<b>'+d.getDate()+'</b><span class="'+(c?"ok":"no")+'">'+(c||"–")+'</span></div>'}
- return hd(esc(String(me().n).split(" ")[0]),g+" · WINDMILL")+'<div class="bd">'+dayCard(r,T)+todayCard(r,T)
+ return hd(esc(String(me().n).split(" ")[0]),g+" · WINDMILL")+'<div class="bd">'+fuCard()+dayCard(r,T)+todayCard(r,T)
  +lvRow(U,ds(new Date()),0)+plCard()
  +'<div class="cd"><h3>Today\'s work <a href="#" onclick="go(\'hist\');return false">History</a></h3>'+(A.length?evs(r):'<div class="mu">Nothing added yet today. Tap “Add work” for every client visit, branch visit or other job you do.</div>')+'</div>'
  +'<div class="cd"><h3>Last 7 days <a href="#" onclick="go(\'hist\');return false">Calendar</a></h3><div class="ov">'+ov+'</div></div>'
@@ -701,7 +720,7 @@ hist:function(){var y=HM.getFullYear(),mo=HM.getMonth(),f=new Date(y,mo,1).getDa
  var r=rec(U,sel),nv=acts(r).length;
  return hd("Work history","Your work by day")+'<div class="bd"><div class="cd"><div class="mn"><button aria-label="Previous month" onclick="HM=new Date(HM.getFullYear(),HM.getMonth()-1,1);render()">'+I("chev")+'</button>'+HM.toLocaleString("en",{month:"long",year:"numeric"})+'<button aria-label="Next month" onclick="HM=new Date(HM.getFullYear(),HM.getMonth()+1,1);render()">'+I("chev2")+'</button></div><div class="cal">'+c+'</div></div><div class="cd">'+sg(st(U,y+"-"+p(mo+1)+"-01",y+"-"+p(mo+1)+"-31"))+'</div><div class="cd"><h3>'+esc(dl(sel))+'<span class="hm">'+nv+(nv==1?" entry":" entries")+'</span></h3>'+evs(r)+'</div><button class="btn s" style="margin-top:0" onclick="go(\'rep\')">'+I("file",16)+'Reports &amp; CSV download</button></div>'},
 cl:function(){var ks=Object.keys(S.cl).filter(function(i){return mine(S.cl[i])}),nw=0,tv=0,k;for(k in S.days)if(isA()||S.days[k].u==U)tv+=(S.days[k].v||[]).length;ks.forEach(function(i){if(S.cl[i].k=="New")nw++});
- return hd("Clients","WINDMILL · Marketing Team")+'<div class="bd"><div class="cd"><h3>Client Summary</h3><div class="sg"><div><b>'+ks.length+'</b><span>Total</span></div><div><b style="color:var(--bl)">'+nw+'</b><span>New</span></div><div><b style="color:var(--g)">'+(ks.length-nw)+'</b><span>Old</span></div><div><b style="color:var(--or)">'+tv+'</b><span>Visits</span></div></div></div><div class="cd" style="padding:10px"><div class="srch">'+I("search",18)+'<input id="cq" type="search" autocomplete="off" placeholder="Search by name or phone" value="'+esc(CQ)+'" oninput="CQ=this.value;clList()"></div></div><div id="cll">'+clRows()+'</div></div>'},
+ return hd("Clients","WINDMILL · Marketing Team")+'<div class="bd"><div class="cd"><h3>Client Summary</h3><div class="sg"><div><b>'+ks.length+'</b><span>Total</span></div><div><b style="color:var(--bl)">'+nw+'</b><span>New</span></div><div><b style="color:var(--g)">'+(ks.length-nw)+'</b><span>Old</span></div><div><b style="color:var(--or)">'+tv+'</b><span>Visits</span></div></div></div><div class="cd" style="padding:10px"><div class="srch">'+I("search",18)+'<input id="cq" type="search" autocomplete="off" placeholder="Search by name or phone" value="'+esc(CQ)+'" oninput="CQ=this.value;CLN=80;clearTimeout(window.CQT);CQT=setTimeout(clList,200)"></div></div><div id="cll">'+clRows()+'</div></div>'},
 rep:function(){var T=ds(new Date()),A=isA();if(!RF.a)RF.a=T.slice(0,8)+"01";if(!RF.b)RF.b=T;var L=lst().filter(function(q){return acts(q).length}),s=st(A?RF.o:U,RF.a,RF.b);
  return hd("Reports",A?"All sales managers":"Your work summary")+'<div class="bd"><div class="cd noprint"><div class="two"><div><label>From</label><input type="date" value="'+esc(RF.a)+'" onchange="RF.a=this.value;render()"></div><div><label>To</label><input type="date" value="'+esc(RF.b)+'" onchange="RF.b=this.value;render()"></div></div>'
  +(A?'<label>Sales manager</label><select onchange="RF.o=this.value;render()"><option value="">All sales managers</option>'+offs().map(function(o){return'<option value="'+esc(o.id)+'"'+(o.id==RF.o?" selected":"")+'>'+esc(o.n)+'</option>'}).join("")+'</select>':"")
@@ -731,11 +750,12 @@ function dmK(k){S.cfg.dm=S.cfg.dm||{};S.cfg.dm[k]=1;sv("cfg/dm/"+k,1)}
 function dmA(k){dmK(k);render()}
 function dmAll(){cfm("Dismiss all alerts?",function(){AK.forEach(dmK);render()})}
 /* clients */
-function clRows(){var cnt={},k;for(k in S.days)(S.days[k].v||[]).forEach(function(v){var n=String(v.c).toLowerCase();cnt[n]=(cnt[n]||0)+1});for(k in S.days)wl(S.days[k]).forEach(function(w){if(w.ty=="so"){var n=String(w.c).toLowerCase();cnt[n]=(cnt[n]||0)+1}});
+function clRows(){LVC=lvMap();var cnt={},k;for(k in S.days)(S.days[k].v||[]).forEach(function(v){var n=String(v.c).toLowerCase();cnt[n]=(cnt[n]||0)+1});for(k in S.days)wl(S.days[k]).forEach(function(w){if(w.ty=="so"){var n=String(w.c).toLowerCase();cnt[n]=(cnt[n]||0)+1}});
  var q=nn(CQ),qd=q.replace(/\D/g,""),all=Object.keys(S.cl).map(function(i){return S.cl[i]}).filter(mine).sort(function(a,b){return a.n.localeCompare(b.n)}),
  L=all.filter(function(c){if(!q)return true;return nn(c.n).indexOf(q)>=0||(qd&&String(c.p||"").replace(/\D/g,"").indexOf(qd)>=0)||nn(c.cm).indexOf(q)>=0||nn(c.pa).indexOf(q)>=0});
- var h=L.map(function(c){var w=wan(c.p),tg=c.k=="New"?"New":"Old";return'<div class="cl tap" onclick="chTap(event,\''+jq(c.id)+'\')"><div class="av">'+esc(String(c.n||"?")[0].toUpperCase())+'</div><div><b>'+esc(c.n)+'</b>'+lastTag(c)+'<br>'+(c.p?'<a href="tel:'+esc(c.p)+'">'+esc(c.p)+'</a> · ':"")+(c.pa?esc(c.pa)+' · ':"")+'<small style="color:var(--mu)">'+(cnt[c.n.toLowerCase()]||0)+' visits</small>'+(isA()?' · <small class="own">'+esc(ownName(c))+'</small>':'')+(isA()?(okg(c.g)?' <a class="gp" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+(+c.g.la)+','+(+c.g.ln)+'">'+I("pin",13)+'Shop pin</a>':' <span class="ng">No shop pin yet</span>'):"")+(c.cm?'<br><small style="color:var(--mu)">'+esc(c.cm)+'</small>':"")
+ var more=L.length>CLN?L.length-CLN:0;var h=L.slice(0,CLN).map(function(c){var w=wan(c.p),tg=c.k=="New"?"New":"Old";return'<div class="cl tap" onclick="chTap(event,\''+jq(c.id)+'\')"><div class="av">'+esc(String(c.n||"?")[0].toUpperCase())+'</div><div><b>'+esc(c.n)+'</b>'+lastTag(c)+'<br>'+(c.p?'<a href="tel:'+esc(c.p)+'">'+esc(c.p)+'</a> · ':"")+(c.pa?esc(c.pa)+' · ':"")+'<small style="color:var(--mu)">'+(cnt[c.n.toLowerCase()]||0)+' visits</small>'+(isA()?' · <small class="own">'+esc(ownName(c))+'</small>':'')+(isA()?(okg(c.g)?' <a class="gp" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+(+c.g.la)+','+(+c.g.ln)+'">'+I("pin",13)+'Shop pin</a>':' <span class="ng">No shop pin yet</span>'):"")+(c.cm?'<br><small style="color:var(--mu)">'+esc(c.cm)+'</small>':"")
  +'<div class="ca">'+(c.p?'<a href="tel:'+esc(c.p)+'">'+I("phone",15)+'Call</a>':"")+(w?'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+w+'">'+I("wa",15)+'WhatsApp</a>':"")+'<button onclick="clEdit(\''+jq(c.id)+'\')">'+I("edit",15)+'Edit</button>'+(isA()?'<button class="dl" onclick="delCl(\''+jq(c.id)+'\')">'+I("trash",15)+'Delete</button>':"")+'</div></div><span class="tag '+tg+'">'+tg+'</span></div>'}).join("");
+ LVC=null;if(more)h+='<button class="btn s" style="width:100%" onclick="CLN+=80;clList()">Show More · '+more+' More Clients</button>';
  return(q?'<div class="mu" style="padding:2px 0 10px">'+L.length+' of '+all.length+' clients</div>':"")+(h||'<div class="mu">'+(all.length?"No client matches your search":"No clients yet. New clients appear here when a visit is added")+'</div>')}
 function clList(){var e=$("cll");if(e)e.innerHTML=clRows()}
 function clEdit(id){var c=S.cl[id];if(!c)return;sheet('<h3>Edit client</h3><label>Client name</label><input id="ce_n" value="'+esc(c.n)+'"><label>Mobile number</label><input id="ce_p" type="tel" inputmode="tel" value="'+esc(c.p||"")+'"><label>Client type</label><select id="ce_k"><option value="New"'+(c.k=="New"?" selected":"")+'>New client</option><option value="Old"'+(c.k=="New"?"":" selected")+'>Old client</option></select><label>1st payment agreement</label><select id="ce_a"><option value="">Not set</option>'+pal().map(function(x){return'<option'+(x==c.pa?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select>'+(isA()&&okg(c.g)?'<label>Shop location</label><select id="ce_g"><option value="k">Keep the saved shop pin</option><option value="r">Reset (save again on the next visit)</option></select>':"")+(isA()?'<label>Sales manager (owner)</label><select id="ce_o"><option value="">Not assigned (everyone sees)</option>'+offs().map(function(o){return'<option value="'+esc(o.id)+'"'+(o.id==cOwn(c)?" selected":"")+'>'+esc(o.n)+'</option>'}).join("")+'</select>':'')+'<label>Comments</label><textarea id="ce_m" rows="3">'+esc(c.cm||"")+'</textarea><button class="btn" onclick="saveCl(\''+jq(id)+'\')">Save changes</button>')}
@@ -817,7 +837,7 @@ function adv(){var T=ds(new Date()),D=AD||T,r=rg(),a=r[0],b=r[1],us=offs(),all=s
  var ps=pst(a,b),vs2=vstat(a,b),G="var(--g)",rng=a==b?sl(a):sl(a)+' – '+sl(b);
  return hd("Admin Dashboard",fdt(T))+'<div class="bd">'+ctlCard(D,T)+execCard(us,a,b,rng)+lvBoard()
  +'<div class="sec">Sales Managers · '+rng+'</div>'+mgTable(us,a,b,D)
- +'<div class="sec">Plans &amp; Leave</div>'+weekBoard(us)
+ +'<div class="sec">Plans &amp; Leave</div>'+weekBoard(us)+fuAdm(us)
  +'<div class="sec">Charts</div>'+gChart(us,a,b,rng)+trendCard(us,D)+alh
  +'<div class="cd"><h3>Other work by type</h3>'+bars(tally(tw))+'</div><div class="cd"><h3>Visit reasons</h3>'+bars(tally(rs))+'</div><div class="cd"><h3>1st payment agreements (new clients)</h3>'+bars(tally(pay))+'</div>'
  +'<div class="cd"><h3>Latest clients <a href="#" onclick="go(\'cl\');return false">View all</a></h3>'+nc+'</div><div class="cd"><h3>Recent activity <a href="#" onclick="go(\'rep\');return false">Reports</a></h3>'+feed+'</div></div>'}
@@ -873,7 +893,7 @@ function psave(d,L,u){u=u||U;var k=u+"_"+d;if(!S.plans)S.plans={};var lv=S.plans
 function ity(it){return it.ty||"cv"}
 function pvis(d,it,u){var r=rec(u||U,d),i;if(!r)return null;i=(r.v||[]).findIndex(function(v){return nn(v.c)==nn(it.c)});return i<0?null:{r:r,i:i}}
 function brByName(n){n=nn(n);for(var i in S.br||{})if(S.br[i]&&nn(S.br[i].n)==n)return S.br[i];return null}
-function pst(a,b,u){var o={t:0,d:0};for(var k in S.plans||{}){var p=S.plans[k];if(!p||p.d<a||p.d>b||(u&&p.u!=u))continue;pitems(p.d,p.u).forEach(function(i){o.t++;if(pdone(p.d,i,p.u))o.d++})}return o}
+function pst(a,b,u){var o={t:0,d:0};for(var k in S.plans||{}){var p=S.plans[k];if(!p||p.d<a||p.d>b||(u&&p.u!=u))continue;pitems(p.d,p.u).forEach(function(i){o.t++;if(pdone(p.d,i,p.u)||(i.fu&&i.fu.s=="dn"))o.d++})}return o}
 function plCard(){var T=ds(new Date()),L=pitems(T),n=0;L.forEach(function(i){if(pdone(T,i))n++});
  return'<div class="cd"><h3>Today\'s work plan <span class="hm">'+n+'/'+L.length+' done</span></h3>'+(L.length?L.map(function(i){return prow(T,i,{act:1})}).join(""):'<div class="mu">Nothing planned yet. Add where you will go today, for example a branch visit or client visits.</div>')
  +'<button class="btn s" style="margin-top:10px" onclick="PW=0;go(\'pl\')">'+I("cal",16)+'Open Work Plan</button></div>'}
@@ -916,7 +936,7 @@ function jq(t){return esc(String(t==null?"":t).replace(/\\/g,"\\\\").replace(/'/
 function ini(n){return esc(String(n||"?").split(" ").map(function(w){return w[0]||""}).join("").slice(0,2).toUpperCase())}
 function fmt(t){if(!/^\d\d:\d\d$/.test(t||""))return"--:--";var h=+t.slice(0,2);return p(h%12||12)+":"+t.slice(3)+(h<12?" AM":" PM")}
 function okg(g){return!!(g&&g.la!=null&&g.ln!=null&&isFinite(+g.la)&&isFinite(+g.ln))}
-function gl(g){return okg(g)?' <a class="gp" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+(+g.la)+','+(+g.ln)+'">'+I("pin",13)+'Map</a>':' <span class="ng">No GPS</span>'}
+function gl(g){if(!isA())return"";return okg(g)?' <a class="gp" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+(+g.la)+','+(+g.ln)+'">'+I("pin",13)+'Map</a>':' <span class="ng">No GPS</span>'}
 var RP=0;
 function cs(){$("sh").className="sh";if(SHO){SHO=0;try{history.replaceState({v:V},"")}catch(e){}}if(RP){RP=0;setTimeout(render,30)}}
 
@@ -972,7 +992,7 @@ function wch(it){var o=ldn(it);return o?chk(o):""}
 function wtxt(it){return ctx(ldn(it))}
 
 /* the one form: Add work */
-function visit(pre){if(dayGate(pre))return;PHT={};pre=pre||{};wtR();var bs=Object.keys(S.br||{}).length;
+function visit(pre){if(fuGate(pre))return;if(dayGate(pre))return;PHT={};pre=pre||{};wtR();var bs=Object.keys(S.br||{}).length;
  var op=[["nc","New client visit"],["oc","Old client visit"],["br","Branch visit"],["so","Shop order (client came to shop)"]].concat(otypes().map(function(k){return[k,WT[k][0]]}));
  sheet('<h3>Add work</h3><label>Type of work</label><select id="vk" onchange="vform()">'+op.map(function(x){return'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>'}).join("")+'</select><div id="vf"></div><div id="vph"></div><div id="vgs" class="mu" style="text-align:left;padding:10px 0 0;display:flex;gap:6px;align-items:center"></div><button class="btn" onclick="saveV()">Save</button>');
  if(pre.ty&&op.some(function(x){return x[0]==pre.ty}))$("vk").value=pre.ty;else if(pre.ty)$("vk").value="dw";
@@ -985,7 +1005,7 @@ function vform(pre){pre=pre||{};var k=$("vk").value,h="",cli=k=="nc"||k=="oc",tn
   +'<label>At which shop / branch</label><select id="vsb"><option value="">Not in the list</option>'+Object.keys(S.br||{}).map(function(i){return S.br[i]}).filter(Boolean).sort(function(a,b){return String(a.n).localeCompare(b.n)}).map(function(b){return'<option value="'+esc(b.n)+'">'+esc(b.n)+'</option>'}).join("")+'</select>'
   +'<label>Payment</label><select id="vq">'+opt(pal())+'</select>';
  else h='<label>Title / place (optional)</label><input id="vt" placeholder="e.g. '+(k=="rh"?"Main roastery":k=="ws"?"Helping at Jimi Branch":"Head office")+'" value="'+esc(pre.c&&nn(pre.c)!=nn(tn)?pre.c:"")+'">';
- $("vf").innerHTML=h+'<label>'+(cli?"Comments":k=="so"?"Order details *":"What did you do? *")+'</label><textarea id="vn" rows="3" placeholder="'+(cli?"Any other notes...":k=="so"?"e.g. 5 kg coffee beans, 2 boxes of cups":"Describe the work you did")+'"></textarea>';
+ $("vf").innerHTML=h+'<label>'+(cli?"Comments":k=="so"?"Order details *":"What did you do? *")+'</label><textarea id="vn" rows="3" placeholder="'+(cli?"Any other notes...":k=="so"?"e.g. 5 kg coffee beans, 2 boxes of cups":"Describe the work you did")+'"></textarea>'+(cli||k=="so"?nxH():"");
  if((k=="oc"||k=="so")&&pre.c&&$("vc")){$("vc").value=pre.c;acn()}
  if(k=="br"&&pre.c){var b=brByName(pre.c);if(b){$("vb").value=b.n;$("vb0").style.display="none"}else $("vbn").value=pre.c}
  phUI()}
@@ -1002,6 +1022,7 @@ function saveV(){var k=$("vk").value,cli=k=="nc"||k=="oc",Td=ds(new Date()),note
  else{if(k=="so"&&!$("vc").value.trim()){toast("Type the client name");return}if(note.length<3){toast(k=="so"?"Write the order details":"Write what you did");return}var tn=wtg(k)[0],c2;
   if(k=="so"){c2=$("vc").value.trim().replace(/\s+/g," ");if(!c2){toast("Type the client name");return}var cm2=acMatch(c2);if(cm2&&!mine(cm2)){toast(othMsg(cm2));return}if(cm2)c2=cm2.n}else if(k=="br"){c2=($("vb")?$("vb").value:"").trim();if(!c2){toast(brList().length?"Select the branch":"No branches yet. Ask the admin to add them");return}}else c2=$("vt").value.trim().replace(/\s+/g," ")||tn;
   v={ty:k,tn:tn,c:c2,n:note,t:tm()};if(k=="so"){v.pa=$("vq").value;if($("vsb").value)v.br=$("vsb").value}}
+ var NX=nxGet();if(NX===false)return;
  if(GB)return;GB=1;
  (VG&&Date.now()-VGT<60000?function(f){f(VG)}:function(f){gps(f,1)})(function(g){GB=0;if(!g){toast("Location is required to save. Turn on location and try again");return}
   v.g=g;v.ts=Date.now();var rmt=!!(VOD&&VOD.rm),gp=rmt?null:g;
@@ -1010,20 +1031,23 @@ function saveV(){var k=$("vk").value,cli=k=="nc"||k=="oc",Td=ds(new Date()),note
   else if(k=="so"){var c3=clByName(v.c);if(c3)v.ci=c3.id;else{var sid="c"+Date.now();S.cl[sid]={id:sid,n:v.c,p:"",k:"Old",o:U};sv("cl/"+sid,S.cl[sid]);v.ci=sid}if(v.br&&gp){var sb=brByName(v.br);if(sb&&!okg(sb.g)){sb.g=gp;v.pin=1;sv("br/"+sb.id,sb)}}}
   else if(k=="br"){var b=brByName(v.c);if(!b){var bid="b"+Date.now();b=S.br[bid]={id:bid,n:v.c}}if(gp&&!okg(b.g)){b.g=gp;v.pin=1}sv("br/"+b.id,b)}
   var ps=savePh();if(ps)v.ps=ps;
-  if(VOD){v.od=VOD.st;v.odr=VOD.why;if(VOD.rm)v.odm=1}VOD=null;var dk=U+"_"+Td;cs();upd("days/"+dk,function(r){r=r||{u:U,d:Td,v:[]};var L=cli?(r.v=r.v||[]):(r.w=r.w||[]);if(L.some(function(x){return same(x,v)}))return r;L.push(v);return r},function(){hp(15);toast(cli?"Visit saved ✓":k=="so"?"Shop order saved ✓":"Work saved ✓");render()})})}
+  if(VOD){v.od=VOD.st;v.odr=VOD.why;if(VOD.rm)v.odm=1}VOD=null;var dk=U+"_"+Td;cs();upd("days/"+dk,function(r){r=r||{u:U,d:Td,v:[]};var L=cli?(r.v=r.v||[]):(r.w=r.w||[]);if(L.some(function(x){return same(x,v)}))return r;L.push(v);return r},function(){hp(15);var fm=NX?nxAdd(NX,v.c):"";toast((cli?"Visit saved ✓":k=="so"?"Shop order saved ✓":"Work saved ✓")+fm);render()})})}
 function delWk(k,i){if(!isA())return;var r0=S.days[k],e=r0&&r0.w&&r0.w[i];if(!e)return;cfm("Delete this work entry?",function(){upd("days/"+k,function(r){if(!r||!r.w)return;var j=r.w.findIndex(function(x){return same(x,e)});if(j<0)return;dropVP(r.w[j]);r.w.splice(j,1);return r},function(ok){toast(ok?"Deleted":"Already removed");render()})})}
 
 /* plan, now using the same work types */
 function pwork(d,it,u){var r=rec(u||U,d),tn=nn(wtg(it.ty,it.tn)[0]);return wl(r).filter(function(e){return e.ty==it.ty&&(nn(e.c)==nn(it.c)||nn(it.c)==tn)})[0]||null}
 function pdone(d,it,u){return ity(it)=="cv"?!!pvis(d,it,u):!!(it.dn||pwork(d,it,u))}
-function prow(d,it,o){o=o||{};var u=o.u||U,ty=ity(it),w=wtg(ty,it.tn),dn=pdone(d,it,u),T=ds(new Date()),ms=d<T&&!dn,x="",st2,acts2="";
+function prow(d,it,o){o=o||{};var u=o.u||U,ty=ity(it),w=wtg(ty,it.tn),dn=pdone(d,it,u),T=ds(new Date()),ms=d<T&&!dn,x="",st2,acts2="",fs=!dn&&it.fu?it.fu.s:"";
  var title=esc(it.c)+(ty=="cv"?tgk(it.k):(nn(it.c)!=nn(w[0])?'<span class="tag Wk">'+esc(w[0])+'</span>':''))+(it.by=="a"?'<span class="tag Asg">From admin</span>':''),sub=[ty=="cv"?it.r:"",it.n].filter(Boolean).map(esc).join(" · ");
  if(dn){if(ty=="cv"){var pv=pvis(d,it,u),v=pv.r.v[pv.i];st2="Done"+(v.t?" · "+fmt(v.t):"");x=gl(v.g)+(isA()?vch(dfl(pv.r)[pv.i]):"")}
   else{var e=pwork(d,it,u)||{t:it.dn.t,g:it.dn.g,n:it.dn.n,ty:ty,c:it.c,pin:it.dn.pin};st2="Done · "+fmt(e.t);x=gl(e.g)+(isA()?chk(e):"")+(e.n?'<span class="pn2">“'+esc(e.n)+'”</span>':"")}}
+ else if(fs){st2=FUN[fs]+(fs=="mv"&&it.fu.to?" · "+dl(it.fu.to):"");x=fuTxt(it.fu)}
  else st2=ms?"Missed":(it.t?fmt(it.t):"Planned");
- if(o.act&&!dn&&d==T)acts2='<button class="mini" onclick="pgo(\''+jq(it.id)+'\')">'+I("plus",14)+(ty=="cv"?"Log visit":"Log this work")+'</button>';
+ if(it.mv)x=(x?x+" · ":"")+"Moved from "+esc(dl(it.mv));
+ if(o.act&&!dn&&d==T)acts2='<button class="mini" onclick="pgo(\''+jq(it.id)+'\')">'+I("plus",14)+(ty=="cv"?"Log Visit":"Log This Work")+'</button>';
+ if(o.act&&!dn&&!it.fu&&d==T&&!isA())acts2+='<button class="mini" onclick="fuOne(\''+jq(d)+'\',\''+jq(it.id)+'\')">'+I("check",14)+'Update Result</button>';
  if(o.del&&!dn)acts2+='<button class="mini dg" onclick="pdel(\''+jq(d)+'\',\''+jq(it.id)+'\')">'+I("trash",14)+'Remove</button>';
- return'<div class="ev"><i class="'+(dn?"okc":ms?"msc":"")+'">'+I(dn?"check":w[1],17)+'</i><div><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':"")+(x?'<small>'+x+'</small>':"")+(acts2?'<div class="pa2">'+acts2+'</div>':"")+'</div><span class="'+(dn?"sd":ms?"sx":"")+'">'+st2+'</span></div>'}
+ return'<div class="ev"><i class="'+(dn||fs=="dn"?"okc":(ms&&!fs)||fs=="no"?"msc":"")+'">'+I(dn||fs=="dn"?"check":w[1],17)+'</i><div><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':"")+(x?'<small>'+x+'</small>':"")+(acts2?'<div class="pa2">'+acts2+'</div>':"")+'</div><span class="'+(dn||fs=="dn"?"sd":(ms&&!fs)||fs=="no"?"sx":"")+'">'+st2+'</span></div>'}
 function padd(d){wtR();sheet('<h3>Add to plan · '+esc(dl(d))+'</h3>'+(isA()?'<div class="mu" style="text-align:left;padding:0">For <b>'+esc((S.users[PU()]||{}).n||"")+'</b></div>':'')+'<label>Type of work</label><select id="pty" onchange="pform()">'+["cv","br"].concat(otypes()).map(function(k){return'<option value="'+esc(k)+'">'+esc(WT[k][0])+'</option>'}).join("")+'</select><div id="pf"></div><label>Time (optional)</label><input id="pt" type="time"><label>Note</label><textarea id="pno" rows="2" placeholder="Anything to remember..."></textarea><button class="btn" onclick="padd2(\''+jq(d)+'\')">Add to plan</button>');pform()}
 function pform(){var t=$("pty").value,h="",srt=function(a,b){return String(a.n).localeCompare(b.n)},vals=function(o){return Object.keys(o||{}).map(function(k){return o[k]}).filter(Boolean).sort(srt)},op=function(x){return'<option value="'+esc(x.n)+'">'+esc(x.n)+'</option>'};
  if(t=="cv")h='<label>Client</label><select id="pc" onchange="pcs()"><option value="">New prospect (type the name)</option>'+vals(S.cl).filter(function(c){return ownBy(c,PU())}).map(op).join("")+'</select><div id="pn0"><input id="pnm" placeholder="Shop / prospect name" style="margin-top:8px"></div><label>Purpose</label><select id="pr">'+opt(rsl())+'</select>';
@@ -1543,7 +1567,7 @@ function weekBoard(us){if(!us.length)return"";var D=wk(WB),T=ds(new Date()),tot=
  +'<div class="wkl"><span><i class="pl"></i>Planned</span><span><i class="dn"></i>Done</span><span><i class="ms"></i>Missed</span><span><i class="off"></i>Day off</span><span><i class="offp"></i>Off request</span></div>'
  +'<div class="mu" style="padding:8px 0 0">Tap a day to see the full plan</div>'+wkPlanList(us,D)+'</div>'}
 function wkPlanList(us,D){var h="";D.forEach(function(d){var R=[];us.forEach(function(u){var l=lvOf(u.id,d);if(l&&l.st!="no")R.push('<div class="upr tap" onclick="mgo(\''+jq(u.id)+'\',\''+jq(d)+'\')"><i class="lvi">'+I("cal",16)+'</i><div><b>'+esc(u.n)+'</b><small>'+esc(l.t||"Leave")+(l.n?' · '+esc(l.n):'')+'</small></div>'+lvTag(l)+'</div>');
-  pitems(d,u.id).forEach(function(it){var w=WT[ity(it)]||["Work","case"];R.push('<div class="upr tap" onclick="mgo(\''+jq(u.id)+'\',\''+jq(d)+'\')"><i>'+I(w[1],16)+'</i><div><b>'+esc(u.n)+'</b><small>'+esc(w[0])+(it.c&&nn(it.c)!=nn(w[0])?' · '+esc(it.c):'')+(it.t?' · '+fmt(it.t):'')+(it.n?' · '+esc(it.n):'')+'</small></div>'+(pdone(d,it,u.id)?'<span class="tag LvOk">Done</span>':it.by=="a"?'<span class="tag Asg">From admin</span>':'')+'</div>')})});
+  pitems(d,u.id).forEach(function(it){var w=WT[ity(it)]||["Work","case"];R.push('<div class="upr tap" onclick="mgo(\''+jq(u.id)+'\',\''+jq(d)+'\')"><i>'+I(w[1],16)+'</i><div><b>'+esc(u.n)+'</b><small>'+esc(w[0])+(it.c&&nn(it.c)!=nn(w[0])?' · '+esc(it.c):'')+(it.t?' · '+fmt(it.t):'')+(it.n?' · '+esc(it.n):'')+(it.fu&&it.fu.n?' · “'+esc(it.fu.n)+'”':'')+'</small></div>'+(pdone(d,it,u.id)?'<span class="tag LvOk">Done</span>':it.fu?fuTag(it.fu):it.by=="a"?'<span class="tag Asg">From admin</span>':'')+'</div>')})});
   if(R.length)h+='<div class="upd">'+esc(fdt(d))+'</div>'+R.join("")});
  return h?'<div class="wkd">'+h+'</div>':'<div class="mu" style="padding:10px 0 2px">No plans or leave this week yet.</div>'}
 
@@ -1593,7 +1617,7 @@ function chEv(c){var n=nn(c.n),E=[];for(var k in S.days){var r=S.days[k];if(!r)c
  (r.v||[]).forEach(function(v){if(v.ci==c.id||nn(v.c)==n)E.push({d:r.d,u:r.u,r:r,v:v})});
  wl(r).forEach(function(w){if(w.ty=="so"&&(w.ci==c.id||nn(w.c)==n))E.push({d:r.d,u:r.u,r:r,w:w})})}
  return E.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:((b.v||b.w).t||"")<((a.v||a.w).t||"")?-1:1})}
-function lastTag(c){var E=chEv(c);if(!E.length)return"";var dd=Math.round((pd(ds(new Date()))-pd(E[0].d))/864e5);return dd>=30?' <span class="tag LvP">'+dd+' days ago</span>':""}
+function lastTag(c){var ld=LVC?(LVC.i[c.id]||"")>(LVC.n[nn(c.n)]||"")?LVC.i[c.id]:(LVC.n[nn(c.n)]||""):(function(){var E=chEv(c);return E.length?E[0].d:""})();if(!ld)return"";var dd=Math.round((pd(ds(new Date()))-pd(ld))/864e5);return dd>=30?' <span class="tag LvP">'+dd+' days ago</span>':""}
 function chAdd(n){visit({c:n});setTimeout(function(){if(!$("vk"))return;$("vk").value="oc";vform();if($("vc")){$("vc").value=n;acn()}},60)}
 VW.ch=function(){var c=S.cl[CHI],A=isA(),T=ds(new Date());if(!c)return"";var E=chEv(c),vs=E.filter(function(e){return e.v}),so=E.filter(function(e){return e.w}),last=E[0],dd=last?Math.round((pd(T)-pd(last.d))/864e5):null,
   first=E.length?E[E.length-1].d:null,who={};E.forEach(function(e){who[e.u]=1});var w=wan(c.p);
@@ -1648,6 +1672,73 @@ function saveRules(){var c=S.cfg,pk=+$("rk").value,dr=+$("rd").value,ph=+$("rp")
  function go2(){c.dr=dr;c.ph=ph;c.pk=pk;sv("cfg/dr",dr);sv("cfg/ph",ph);sv("cfg/pk",pk);cs();toast("Rules saved");PCL=0;render()}
  if(pk&&pk!=(+c.pk||0))cfm("Visit photos older than "+(pk>=365?"1 year":pk/30+" months")+" will be deleted permanently. Continue?",go2);else go2()}
 render();live();
+
+
+
+/* ===== speed: one pass for last visit dates, client list in pages ===== */
+var LVC=null,CLN=80;
+function lvMap(){var o={i:{},n:{}};for(var k in S.days){var r=S.days[k];if(!r)continue;var d=r.d;
+ (r.v||[]).forEach(function(v){if(v.ci&&(o.i[v.ci]||"")<d)o.i[v.ci]=d;var n=nn(v.c);if((o.n[n]||"")<d)o.n[n]=d});
+ wl(r).forEach(function(w){if(w.ty!="so")return;if(w.ci&&(o.i[w.ci]||"")<d)o.i[w.ci]=d;var n=nn(w.c);if((o.n[n]||"")<d)o.n[n]=d})}return o}
+/* ===== Next follow-up from a visit: goes straight into the plan ===== */
+var NXS="";
+function nxDate(n){var d=new Date();d.setDate(d.getDate()+n);return ds(d)}
+function nxH(){NXS="";return'<label>Next Follow-Up</label><div class="nxo" id="nxo">'+nxB()+'</div><div id="nxx"></div>'}
+function nxB(){return[["","None"],["1","Tomorrow"],["3","In 3 Days"],["7","In 1 Week"],["14","In 2 Weeks"],["p","Pick Date"]].map(function(x){return'<button type="button" class="'+(NXS==x[0]?"on":"")+'" onclick="nxP(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")}
+function nxP(v){var keep=$("nxn")?$("nxn").value:"";NXS=v;$("nxo").innerHTML=nxB();var T=ds(new Date());
+ $("nxx").innerHTML=v?(v=="p"?'<label>Follow-Up Date</label><input id="nxd" type="date" min="'+nxDate(1)+'" value="'+nxDate(1)+'">':'<div class="nxd">'+I("cal",15)+'Plan for '+esc(dl(nxDate(+v)))+'</div>')+'<label>Follow Up For</label><input id="nxn" placeholder="e.g. Collect cash payment" value="'+esc(keep)+'">':""}
+function nxGet(){if(!NXS||!$("nxo"))return null;var d=NXS=="p"?($("nxd")?$("nxd").value:""):nxDate(+NXS);if(!d||d<=ds(new Date())){toast("Choose a follow-up date after today");return false}return{d:d,n:($("nxn")?$("nxn").value:"").trim()}}
+function nxAdd(x,c){var d=x.d,T=ds(new Date()),it={id:"p"+Date.now(),ty:"cv",tn:WT.cv?WT.cv[0]:"Client visit",c:c,t:"",n:x.n||"Follow-up",k:"Old",r:"Follow-up",fr:T};
+ if(pitems(d).some(function(i){return ity(i)=="cv"&&nn(i.c)==nn(c)}))return" · Already in "+dl(d)+" plan";
+ upd("plans/"+U+"_"+d,function(p){p=pnorm(p)||{u:U,d:d,i:[]};if(p.i.some(function(i){return ity(i)=="cv"&&nn(i.c)==nn(c)}))return p;p.i.push(it);return p},function(){render()});NXS="";return" · Follow-up added for "+dl(d)}
+/* ===== Plan follow-up: what happened with the plan ===== */
+var FU0="2026-12-04",FUN={dn:"Done",pt:"Partly Done",no:"Not Done",mv:"Moved"},FUS={},FUC=0,FUPRE=null,FUM="day",FUSO=null;
+function fuPend(){if(!me()||isA())return[];var out=[],i,d;for(i=7;i>=1;i--){d=ds(new Date(Date.now()-i*864e5));if(d<FU0)continue;pitems(d).forEach(function(it){if(it&&!pdone(d,it)&&!it.fu)out.push({d:d,it:it})})}return out}
+function fuTag(f){return'<span class="tag '+(f.s=="dn"?"LvOk":f.s=="no"?"LvNo":"LvP")+'">'+FUN[f.s]+(f.s=="mv"&&f.to?" · "+esc(dl(f.to)):"")+'</span>'}
+function fuTxt(f){return[f.a?"AED "+esc(f.a)+" collected":"",f.n?"“"+esc(f.n)+"”":""].filter(Boolean).join(" · ")}
+function fuTy(it){var w=wtg(ity(it),it.tn);return w[0]}
+function fuCard(){if(!me()||isA())return"";var T=ds(new Date()),P=fuPend(),k="wm_fu_"+U+"_"+T,tl=pitems(T);
+ setTimeout(function(){var e=$("fus"),f=document.activeElement;if(e&&!(f&&e.contains(f)&&/INPUT|TEXTAREA/.test(f.tagName)))fuR()},0);
+ try{if(!localStorage.getItem(k)&&(P.length||tl.length)){localStorage.setItem(k,"1");setTimeout(function(){if(!/open/.test($("sh").className))fuSheet(0)},700)}}catch(e){}
+ if(!P.length)return"";
+ return'<div class="cd fuc"><h3>Update Your Plan <span class="hm">'+P.length+' to update</span></h3><div class="mu" style="text-align:left;padding:0 0 4px">Tell what happened with your plan before you add today\'s work.</div>'
+ +P.slice(0,3).map(function(p){return'<div class="ev"><i>'+I("cal",17)+'</i><div><b>'+esc(p.it.c||fuTy(p.it))+'</b><small>'+esc(dl(p.d))+' · '+esc(fuTy(p.it))+(p.it.n?' · '+esc(p.it.n):'')+'</small></div><span class="sx">Update</span></div>'}).join("")
+ +'<button class="btn" onclick="fuSheet(0)">'+I("check",18)+'Update Now</button></div>'}
+function fuSheet(cont){FUM="day";if(cont)FUC=1;sheet('<div id="fus">'+fuH()+'</div>')}
+function fuOne(d,id){FUM="solo";FUSO={d:d,id:id};sheet('<div id="fus">'+fuH()+'</div>')}
+function fuR(){var e=$("fus");if(!e)return;Object.keys(FUS).forEach(fuKeep);e.innerHTML=fuH()}
+function fuH(){var T=ds(new Date());
+ if(FUM=="solo"){var it=pitems(FUSO.d).filter(function(x){return x.id==FUSO.id})[0];if(!it)return'<h3>Plan Result</h3><div class="mu">This plan was removed.</div>';return'<h3>Plan Result</h3><div class="mu" style="text-align:left;padding:0">What happened with this plan?</div>'+fuItem({d:FUSO.d,it:it})}
+ var P=fuPend(),tl=pitems(T),nm=String(me().n||"").split(" ")[0],h=new Date().getHours(),g=h<12?"Good Morning":h<17?"Good Afternoon":"Good Evening";
+ var o='<div class="fuh"><span class="tdk">'+esc(fdt(T))+'</span><h3>Today Your Work Starts</h3><div class="mu" style="padding:0">'+g+', '+esc(nm)+'.</div></div>';
+ if(P.length)o+='<div class="sub">Update Your Plan · '+P.length+'</div><div class="mu" style="text-align:left;padding:4px 0 0">What happened with these plans? Update them before adding today\'s work.</div>'+P.map(fuItem).join("");
+ else o+='<div class="fuok">'+I("check",17)+'Your past plans are all updated</div>';
+ o+='<div class="sub">Today\'s Plan · '+tl.length+'</div>'+(tl.length?tl.map(function(it){return'<div class="ev"><i>'+I((WT[ity(it)]||["","case"])[1],17)+'</i><div><b>'+esc(it.c||fuTy(it))+'</b><small>'+esc(fuTy(it))+(it.t?' · '+fmt(it.t):'')+(it.n?' · '+esc(it.n):'')+(it.mv?' · Moved from '+esc(dl(it.mv)):'')+'</small></div>'+(pdone(T,it)?'<span class="sd">Done</span>':it.fu?fuTag(it.fu):'')+'</div>'}).join(""):'<div class="mu" style="text-align:left;padding:6px 0">No plan for today. You can add one in Work Plan.</div>');
+ o+=P.length?'<button class="btn off" onclick="toast(\'Update your plan first\')">Update Your Plan To Continue</button>':'<button class="btn" onclick="fuStart()">'+I("check",18)+(FUC?"Continue To Add Work":"Start My Day")+'</button>';
+ return o}
+function fuItem(p){var it=p.it,id=it.id,st=FUS[id]||{},T=ds(new Date());
+ var h='<div class="fuit"><div class="fut"><b>'+esc(it.c||fuTy(it))+'</b><small>'+esc(dl(p.d))+' · '+esc(fuTy(it))+(it.t?' · '+fmt(it.t):'')+(it.n?'</small><small>Plan: '+esc(it.n):'')+'</small></div>'
+ +'<div class="fuo">'+[["dn","Done","check"],["pt","Partly Done","clock"],["no","Not Done","x"],["mv","Reschedule","cal"]].map(function(b){return'<button class="'+(st.s==b[0]?"on"+(b[0]=="no"?" no":""):"")+'" onclick="fuPick(\''+jq(p.d)+'\',\''+jq(id)+'\',\''+b[0]+'\')">'+I(b[2],15)+b[1]+'</button>'}).join("")+'</div>';
+ if(st.s){h+='<label>What Happened?'+(st.s=="dn"?' · Optional':'')+'</label><textarea id="fun_'+id+'" rows="2" placeholder="'+(st.s=="dn"?"e.g. Collected the cash payment":st.s=="no"?"e.g. Client was closed":st.s=="mv"?"e.g. Client asked to come next week":"e.g. Got half the payment")+'">'+esc(st.n||"")+'</textarea>'
+  +'<label>Amount Collected (AED) · Optional</label><input id="fua_'+id+'" inputmode="decimal" placeholder="0" value="'+esc(st.a||"")+'">'
+  +(st.s=="mv"?'<label>Move To</label><input id="fud_'+id+'" type="date" min="'+T+'" value="'+esc(st.to||T)+'">':"")
+  +'<button class="btn" style="margin-top:12px" onclick="fuSave(\''+jq(p.d)+'\',\''+jq(id)+'\')">'+I("check",18)+'Save Update</button>'}
+ return h+'</div>'}
+function fuKeep(id){var st=FUS[id]=FUS[id]||{},a=$("fun_"+id),b=$("fua_"+id),c=$("fud_"+id);if(a)st.n=a.value;if(b)st.a=b.value;if(c)st.to=c.value;return st}
+function fuPick(d,id,s2){var st=fuKeep(id);st.s=s2;fuR();var e=$("fun_"+id);if(e)e.focus()}
+function fuSave(d,id){var st=fuKeep(id),n=String(st.n||"").trim(),a=String(st.a||"").replace(/[^0-9.]/g,""),to=st.to||"",T=ds(new Date());
+ if(!st.s){toast("Choose what happened");return}if(st.s!="dn"&&!n){toast("Write what happened");var e=$("fun_"+id);if(e)e.focus();return}if(st.s=="mv"&&(!to||to<T)){toast("Choose the new day");return}
+ var L=pitems(d).map(function(x){return JSON.parse(JSON.stringify(x))}),i=L.findIndex(function(x){return x.id==id});if(i<0){toast("This plan was removed");fuR();return}
+ var f={s:st.s,ts:Date.now()};if(n)f.n=n;if(a)f.a=a;if(st.s=="mv")f.to=to;L[i].fu=f;psave(d,L);
+ if(st.s=="mv"){var c=JSON.parse(JSON.stringify(L[i]));delete c.fu;delete c.dn;c.id=Math.random().toString(36).slice(2,10);c.mv=d;var L2=pitems(to).map(function(x){return JSON.parse(JSON.stringify(x))});L2.push(c);psave(to,L2)}
+ delete FUS[id];hp(15);toast(st.s=="mv"?"Moved to "+dl(to):"Plan updated");
+ if(FUM=="solo"){cs();render();return}
+ if(!fuPend().length&&FUC){fuStart();return}fuR();render()}
+function fuStart(){var c=FUC,p=FUPRE;FUC=0;FUPRE=null;cs();if(c)setTimeout(function(){visit(p||{_fu:1})},360)}
+function fuGate(pre){pre=pre||{};if(isA()||pre._fu)return false;if(!fuPend().length)return false;FUPRE=pre;FUPRE._fu=1;fuSheet(1);return true}
+function fuAdm(us){var T=ds(new Date()),R=[],i,d;for(i=0;i<3;i++){d=ds(new Date(Date.now()-i*864e5));us.forEach(function(u){pitems(d,u.id).forEach(function(it){var dn=pdone(d,it,u.id);if(dn||(!it.fu&&d==T))return;R.push({u:u,d:d,it:it})})})}
+ if(!R.length)return"";
+ return'<div class="cd"><h3><span>'+I("check",18)+' Plan Follow-Ups</span><span class="hm">Last 3 days</span></h3>'+R.map(function(r){var it=r.it;return'<div class="upr tap" onclick="mgo(\''+jq(r.u.id)+'\',\''+jq(r.d)+'\')"><i>'+I("cal",16)+'</i><div><b>'+esc(r.u.n)+' · '+esc(it.c||fuTy(it))+'</b><small>'+esc(dl(r.d))+' · '+esc(fuTy(it))+(it.n?' · '+esc(it.n):'')+'</small>'+(it.fu&&(it.fu.n||it.fu.a)?'<small class="fux">'+fuTxt(it.fu)+'</small>':'')+'</div>'+(it.fu?fuTag(it.fu):'<span class="tag LvNo">Not Updated</span>')+'</div>'}).join("")+'</div>'}
 </script>
 </body>
 </html>
