@@ -1,5 +1,5 @@
 /* WINDMILL Marketing Team app: opens offline, loads the newest version when the internet is good */
-const C = "windmill-v33";
+const C = "windmill-v36";
 const F = "windmill-fonts-1";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE))); });
