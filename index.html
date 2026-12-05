@@ -47,6 +47,11 @@ html[data-th=d] #spl em{color:#D4A863}html[data-th=d] #spl small{color:#7F7668}h
 .nxo button{padding:8px 12px;border-radius:11px;border:1px solid var(--ln2);background:transparent;font-size:13px;font-weight:600;color:var(--tx)}
 .nxo button.on{background:var(--acg);color:var(--on);border-color:transparent}
 .nxd{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--ac);font-weight:600}
+
+body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.errb{border:1px solid color-mix(in srgb,var(--rd) 40%,transparent);background:color-mix(in srgb,var(--rd) 7%,transparent);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:13px;color:var(--tx)}
+.errb b{display:block;color:var(--rd);margin-bottom:3px}.errb code{display:block;font-size:11px;color:var(--mu);margin-top:6px;word-break:break-word}
+.errb button{margin-top:8px}
 </style><style>
 :root{--bg:#ECE7DE;--sf:#F8F5EF;--gl:rgba(255,255,255,.56);--gl2:rgba(255,255,255,.42);--gl3:rgba(255,253,249,.84);--gb:rgba(255,255,255,.78);--sep:rgba(70,50,20,.09);--ln2:rgba(70,50,20,.16);
 --hl:inset 0 1px 0 rgba(255,255,255,.9);--blur:saturate(180%) blur(20px);
@@ -629,7 +634,7 @@ e.addEventListener("put",function(x){ev2(x,0)});e.addEventListener("patch",funct
 e.addEventListener("auth_revoked",function(){TK="";TX=0;live()});
 e.addEventListener("cancel",function(){try{e.close()}catch(x){}ES=null;CNL=1;if(U&&secOn())recheck()});
 e.onerror=function(){if(e.readyState===2){ES=null;setTimeout(live,6000)}}})}
-function ev2(x,m){var j;try{j=JSON.parse(x.data)}catch(e){return}if(!j)return;GOT=1;
+function ev2(x,m){var j;try{j=JSON.parse(x.data)}catch(e){return}if(!j)return;GOT=1;setTimeout(function(){try{normS()}catch(e){}},0);
 var ks=(j.path||"/").split("/").filter(Boolean),d=j.data,o,k,i;if(ks[0]=="zph")return;
 if(!ks.length){if(m){if(d)for(k in d){if(k!="zph")S[k]=d[k]===null?{}:d[k]}}else{if(!d||!d.users){var ad0=me()&&me().r=="a"&&Object.keys(S.users).length;if(ad0){sv("users",S.users);if(!d){sv("cl",S.cl);sv("days",S.days)}}if(!d||!ad0)return;d.users=S.users}S.users=d.users;S.cl=d.cl||{};S.days=d.days||{};S.cfg=d.cfg||{};S.plans=d.plans||{};S.br=d.br||{};S.rp=d.rp||{};qapply();qflush()}}
 else{o=S;for(i=0;i<ks.length-1;i++){o=o[ks[i]]=o[ks[i]]||{}}var l=ks[ks.length-1];if(m){var c=o[l]=o[l]||{};for(k in d){if(d[k]===null)delete c[k];else c[k]=d[k]}}else if(d===null)delete o[l];else o[l]=d}
@@ -675,13 +680,13 @@ function ev(ic,a,b,t,g){return'<div class="ev"><i>'+I(ic,18)+'</i><div><b>'+a+'<
 function hd(t,s){return'<div class="hd"><div class="hr"><div class="ht"><span class="mk"></span><div><p>'+s+'</p><h1>'+t+'</h1></div></div><div class="hb"><span id="sbd" class="sbd" role="status"></span><button class="avt" aria-label="My account" onclick="accSheet()">'+ini(me().n)+'</button></div></div></div>'}
 function go(v){if(v!=V){try{history.pushState({v:v},"")}catch(e){}hp()}V=v;render();scrollTo(0,0)}
 function tgk(k){var n=k=="New"?"New":"Old";return'<span class="tag '+n+'">'+n+'</span>'}
-function render(){wtR();LRH=snap();var mn=$("main");if(V!=LVW){LVW=V;mn.classList.remove("pg");void mn.offsetWidth;mn.classList.add("pg")}var m=me();if(!m){$("main").innerHTML=lgv();$("nv").innerHTML="";return}
+function render(){try{normS()}catch(e){}wtR();LRH=snap();var mn=$("main");if(V!=LVW){LVW=V;mn.classList.remove("pg");void mn.offsetWidth;mn.classList.add("pg")}var m=me();if(!m){$("main").innerHTML=lgv();$("nv").innerHTML="";return}
  var A=m.r=="a";if(!V||(A&&(V=="home"||V=="hist"))||(!A&&(V=="ov"||V=="tm"||V=="mg"))||(V=="mg"&&!S.users[MGU])||(V=="ch"&&!(S.cl[CHI]&&mine(S.cl[CHI]))))V=A?"ov":"home";
  var it=A?[["ov","chart","Dashboard"],["cl","store","Clients"],["rep","file","Reports"],["tm","users","Team"],["st","gear","Settings"]]:[["home","home","Home"],["pl","cal","Plan"],["pu"],["hist","clock","History"],["cl","store","Clients"]];
  $("nv").style.gridTemplateColumns="repeat("+it.length+",1fr)";
  $("nv").innerHTML=it.map(function(x){return x[0]=="pu"?'<button class="pu" onclick="visit()"><i>'+I("plus",28)+'</i>Add work</button>':'<button class="'+(x[0]==V?"on":"")+'" onclick="go(\''+x[0]+'\')">'+I(x[1],22)+x[2]+'</button>'}).join("");
  $("nv").insertAdjacentHTML("beforeend",'<div class="nf"><div class="av">'+ini(m.n)+'</div><div><b>'+esc(m.n)+'</b><small>'+(A?"Administrator":"Sales manager")+'</small></div><button onclick="logout()" aria-label="Log out">'+I("out",18)+'</button></div>');
- $("main").innerHTML=VW[V]();syncBadge()}
+ var _h;try{_h=VW[V]()}catch(e){_h=errBox(e,"page");}$("main").innerHTML=_h;try{syncBadge()}catch(e){}}
 function lgv(){return'<div class="lg"><div class="lp"><div class="fl"></div></div><h1 class="brand">WINDMILL</h1><div class="brl"></div><p class="brt">Marketing Team</p><p class="brs">Sign in to continue</p><div class="cd"><label>Username</label><input id="lu" autocapitalize="none" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==\'Enter\')doLogin()"><button class="btn" id="lgb" onclick="doLogin()">Sign in</button>'+fpBtn()+'<div id="lerr" class="lerr" role="alert">'+esc(LMSG)+'</div></div>'+'<div class="lgc"><span>Designed &amp; developed by</span><i class="sig">Dinesh Hemachandra</i></div></div>'}
 var LMSG="";function lmsg(t){LMSG=t||"";if(t)toast(t);var e=$("lerr");if(e)e.textContent=LMSG}
 function doLogin(){try{
@@ -1739,6 +1744,22 @@ function fuGate(pre){pre=pre||{};if(isA()||pre._fu)return false;if(!fuPend().len
 function fuAdm(us){var T=ds(new Date()),R=[],i,d;for(i=0;i<3;i++){d=ds(new Date(Date.now()-i*864e5));us.forEach(function(u){pitems(d,u.id).forEach(function(it){var dn=pdone(d,it,u.id);if(dn||(!it.fu&&d==T))return;R.push({u:u,d:d,it:it})})})}
  if(!R.length)return"";
  return'<div class="cd"><h3><span>'+I("check",18)+' Plan Follow-Ups</span><span class="hm">Last 3 days</span></h3>'+R.map(function(r){var it=r.it;return'<div class="upr tap" onclick="mgo(\''+jq(r.u.id)+'\',\''+jq(r.d)+'\')"><i>'+I("cal",16)+'</i><div><b>'+esc(r.u.n)+' · '+esc(it.c||fuTy(it))+'</b><small>'+esc(dl(r.d))+' · '+esc(fuTy(it))+(it.n?' · '+esc(it.n):'')+'</small>'+(it.fu&&(it.fu.n||it.fu.a)?'<small class="fux">'+fuTxt(it.fu)+'</small>':'')+'</div>'+(it.fu?fuTag(it.fu):'<span class="tag LvNo">Not Updated</span>')+'</div>'}).join("")+'</div>'}
+
+
+/* ===== data repair: Firebase can turn lists into objects (after a delete) ===== */
+var NSIG="";
+function arrFix(o){if(!o||typeof o!="object"||Array.isArray(o))return o;var ks=Object.keys(o);if(!ks.length||!ks.every(function(k){return/^\d+$/.test(k)}))return o;return ks.sort(function(a,b){return a-b}).map(function(k){return o[k]}).filter(function(x){return x!=null})}
+function normS(){var k,r,f;
+ for(k in S.days){r=S.days[k];if(!r||typeof r!="object"){delete S.days[k];continue}for(f in r){if(r[f]&&typeof r[f]=="object"&&!Array.isArray(r[f])){var a=arrFix(r[f]);if(a!==r[f])r[f]=a}}['v','w'].forEach(function(f2){var x=r[f2];if(x&&typeof x=='object'&&!Array.isArray(x))r[f2]=Object.keys(x).sort().map(function(q){return x[q]});if(Array.isArray(r[f2]))r[f2]=r[f2].filter(function(e){return e&&typeof e=='object'})})}
+ for(k in S.plans){r=S.plans[k];if(!r||typeof r!="object"){delete S.plans[k];continue}if(r.i&&!Array.isArray(r.i))r.i=arrFix(r.i);if(Array.isArray(r.i))r.i=r.i.filter(Boolean)}
+ for(k in S.cl){r=S.cl[k];if(!r||typeof r!="object"){delete S.cl[k];continue}if(typeof r.n!="string"||!r.n)r.n=String(r.n||r.p||"No Name")}
+ for(k in S.users){r=S.users[k];if(!r||typeof r!="object"){delete S.users[k];continue}if(typeof r.n!="string"||!r.n)r.n=String(r.u||"Manager");if(typeof r.u!="string")r.u=String(r.u||r.n)}
+ if(S.cfg&&S.cfg.er&&!Array.isArray(S.cfg.er)){var e=arrFix(S.cfg.er);if(Array.isArray(e))S.cfg.er=e;else S.cfg.er=Object.keys(S.cfg.er).map(function(x){return S.cfg.er[x]}).filter(Boolean)}}
+/* ===== safety: one broken section never blocks the whole page ===== */
+var ERRL=[];
+function errBox(e,w){var m=(e&&e.message)||String(e);ERRL.push(w+": "+m);try{console.error(e)}catch(x){}
+ return'<div class="errb"><b>'+(w=="page"?"This page could not open":"This section could not load")+'</b>Please send a screenshot of this to the developer.<code>'+esc(w+" · "+m+(e&&e.stack?" · "+String(e.stack).split("\n").slice(1,3).join(" "):""))+'</code>'+(w=="page"?'<button class="mini" onclick="location.reload()">Reload App</button>':'')+'</div>'}
+["ctlCard","execCard","mgTable","weekBoard","fuAdm","gChart","trendCard","lvBoard","upPlans","fuCard","dayCard","todayCard","plCard","lvRow","perfCard","mgCard","tally","wkPlanList"].forEach(function(n){var f=window[n];if(typeof f!="function")return;window[n]=function(){try{return f.apply(this,arguments)}catch(e){return errBox(e,n)}}});
 </script>
 </body>
 </html>
