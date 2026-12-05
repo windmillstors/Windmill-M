@@ -785,7 +785,7 @@ function clRows(){LVC=lvMap();var cnt={},k;for(k in S.days)(S.days[k].v||[]).for
  LVC=null;if(more)h+='<button class="btn s" style="width:100%" onclick="CLN+=80;clList()">Show More · '+more+' More Clients</button>';
  return(q?'<div class="mu" style="padding:2px 0 10px">'+L.length+' of '+all.length+' clients</div>':"")+(h||'<div class="mu">'+(all.length?"No client matches your search":"No clients yet. New clients appear here when a visit is added")+'</div>')}
 function clList(){var e=$("cll");if(e)e.innerHTML=clRows()}
-function clEdit(id){var c=S.cl[id];if(!c)return;sheet('<h3>Edit client</h3><label>Client name</label><input id="ce_n" value="'+esc(c.n)+'"><label>Mobile number</label><input id="ce_p" type="tel" inputmode="tel" value="'+esc(c.p||"")+'"><label>Client type</label><select id="ce_k"><option value="New"'+(c.k=="New"?" selected":"")+'>New client</option><option value="Old"'+(c.k=="New"?"":" selected")+'>Old client</option></select><label>1st payment agreement</label><select id="ce_a"><option value="">Not set</option>'+pal().concat(c.pa&&pal().indexOf(c.pa)<0?[c.pa]:[]).map(function(x){return'<option'+(x==c.pa?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select>'+adrF("ce",c.em,c.ad)+(isA()&&okg(c.g)?'<label>Shop location</label><select id="ce_g"><option value="k">Keep the saved shop pin</option><option value="r">Reset (save again on the next visit)</option></select>':"")+(isA()?'<label>Sales manager (owner)</label><select id="ce_o"><option value="">Not assigned (everyone sees)</option>'+offs().map(function(o){return'<option value="'+esc(o.id)+'"'+(o.id==cOwn(c)?" selected":"")+'>'+esc(o.n)+'</option>'}).join("")+'</select>':'')+'<label>Comments</label><textarea id="ce_m" rows="3">'+esc(c.cm||"")+'</textarea><button class="btn" onclick="saveCl(\''+jq(id)+'\')">Save changes</button>')}
+function clEdit(id){var c=S.cl[id];if(!c)return;sheet('<h3>Edit client</h3><label>Client name</label><input id="ce_n" value="'+esc(c.n)+'"><label>Mobile number</label><input id="ce_p" type="tel" inputmode="tel" value="'+esc(c.p||"")+'"><label>Client type</label><select id="ce_k"><option value="New"'+(c.k=="New"?" selected":"")+'>New client</option><option value="Old"'+(c.k=="New"?"":" selected")+'>Old client</option></select><label>Preference</label><select id="ce_a"><option value="">Not set</option>'+pal().concat(c.pa&&pal().indexOf(c.pa)<0?[c.pa]:[]).map(function(x){return'<option'+(x==c.pa?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select>'+adrF("ce",c.em,c.ad)+(isA()&&okg(c.g)?'<label>Shop location</label><select id="ce_g"><option value="k">Keep the saved shop pin</option><option value="r">Reset (save again on the next visit)</option></select>':"")+(isA()?'<label>Sales manager (owner)</label><select id="ce_o"><option value="">Not assigned (everyone sees)</option>'+offs().map(function(o){return'<option value="'+esc(o.id)+'"'+(o.id==cOwn(c)?" selected":"")+'>'+esc(o.n)+'</option>'}).join("")+'</select>':'')+'<label>Comments</label><textarea id="ce_m" rows="3">'+esc(c.cm||"")+'</textarea><button class="btn" onclick="saveCl(\''+jq(id)+'\')">Save changes</button>')}
 function saveCl(id){var c=S.cl[id];if(!c)return;var n=$("ce_n").value.trim().replace(/\s+/g," "),p=$("ce_p").value.trim();if(!n){toast("Enter the client name");return}
  var d=dupC(n,p,id);if(d){toast(d.w=="phone"?"This phone number is already in the list ("+d.c.n+")":"This client is already in the list");return}if($("ce_o")){c.o=$("ce_o").value||"-";COWK=""}
  var o=c.n,k;c.n=n;c.p=p;c.k=$("ce_k").value;c.pa=$("ce_a").value;c.cm=$("ce_m").value.trim();var ae2=adrGet("ce");if(ae2.em)c.em=ae2.em;else delete c.em;if(ae2.ad)c.ad=ae2.ad;else delete c.ad;if($("ce_g")&&$("ce_g").value=="r")delete c.g;
@@ -865,14 +865,14 @@ function adv(){var T=ds(new Date()),D=AD||T,r=rg(),a=r[0],b=r[1],us=offs(),all=s
  +'<div class="sec">Sales Managers · '+rng+'</div>'+mgTable(us,a,b,D)
  +'<div class="sec">Plans &amp; Leave</div>'+weekBoard(us)+fuAdm(us)
  +'<div class="sec">Charts</div>'+gChart(us,a,b,rng)+trendCard(us,D)+alh
- +'<div class="cd"><h3>Other work by type</h3>'+bars(tally(tw))+'</div><div class="cd"><h3>Visit reasons</h3>'+bars(tally(rs))+'</div><div class="cd"><h3>1st payment agreements (new clients)</h3>'+bars(tally(pay))+'</div>'
+ +'<div class="cd"><h3>Other work by type</h3>'+bars(tally(tw))+'</div><div class="cd"><h3>Visit reasons</h3>'+bars(tally(rs))+'</div><div class="cd"><h3>Preference (new clients)</h3>'+bars(tally(pay))+'</div>'
  +'<div class="cd"><h3>Latest clients <a href="#" onclick="go(\'cl\');return false">View all</a></h3>'+nc+'</div><div class="cd"><h3>Recent activity <a href="#" onclick="go(\'rep\');return false">Reports</a></h3>'+feed+'</div></div>'}
 function lst(){var L=[],o=isA()?RF.o:U;for(var k in S.days){var r=S.days[k];if(o&&r.u!=o)continue;if(r.d<RF.a||r.d>RF.b)continue;L.push(r)}return L.sort(function(a,b){return a.d<b.d?1:-1})}
 function delDay(k){cfm("Delete this record?",function(){var r0=S.days[k];if(r0)(r0.v||[]).concat(wl(r0)).forEach(function(v){if(v.ps)for(var t in v.ps)phDrop(v.ps[t])});delete S.days[k];sv("days/"+k,null);render()})}
 function sheet(h){$("sh").innerHTML='<div class="bk" onclick="cs()"></div><div class="pn" role="dialog" aria-modal="true"><div class="hdl"></div>'+h+'</div>';$("sh").className="sh open";if(!SHO){SHO=1;try{history.pushState({v:V,sh:1},"")}catch(e){}}swp($("sh").querySelector(".pn"))}
 var RS=["Payment collection","Order taking","Product demo","Complaint / issue","Follow-up","Relationship visit","Other"],PA=["Cash","Card","Bank transfer"];
 function opt(a){return a.map(function(x){return'<option>'+esc(x)+'</option>'}).join("")}
-function vd(v){var a=[];if(v.od)a.push((v.od=="leave"?"🌙 On leave":"🌙 Off duty")+(v.odr?" · "+v.odr:""));if(v.ph)a.push("Mobile: "+v.ph);if(v.pa)a.push("Payment: "+v.pa);if(v.rs)a.push("Reason: "+v.rs);if(v.n)a.push(v.n);return a.join(" · ")}
+function vd(v){var a=[];if(v.od)a.push((v.od=="leave"?"🌙 On leave":"🌙 Off duty")+(v.odr?" · "+v.odr:""));if(v.ph)a.push("Mobile: "+v.ph);if(v.pa)a.push((v.ty=="so"?"Payment: ":"Preference: ")+v.pa);if(v.rs)a.push("Reason: "+v.rs);if(v.n)a.push(v.n);return a.join(" · ")}
 function delCl(id){cfm("Delete this client?",function(){delete S.cl[id];sv("cl/"+id,null);render()})}
 function ofSheet(id){var u=id?S.users[id]:{n:"",u:""},sec=!!S.cfg.sec,t=u.tg||{};
  sheet('<h3>'+(id?"Edit sales manager":"Add sales manager")+'</h3><label>Full name</label><input id="on" value="'+esc(u.n)+'"><label>Username</label><input id="ou" autocapitalize="none" value="'+esc(u.u)+'">'
@@ -1115,7 +1115,7 @@ function route(u,d){var r=rec(u,d)||{v:[]},us=S.users[u],V=r.v||[],F=dfl(r),P=pi
 function cp(){var t="WINDMILL – MARKETING TEAM WORK REPORT\n"+RF.a+" to "+RF.b+"\n";lst().forEach(function(x){var X=acts(x);if(!X.length)return;var u=S.users[x.u];t+="\n"+x.d+" | "+(u?u.n:"?")+" | "+X.length+(X.length==1?" entry":" entries")+"\n";
  X.forEach(function(e){if(e.v)t+="  - "+e.v.c+" ("+e.v.k+" client) "+(e.v.t||"")+": "+vd(e.v)+"\n";else{var tn=wtg(e.w.ty,e.w.tn)[0];t+="  - "+tn+(nn(e.w.c)!=nn(tn)?" · "+e.w.c:"")+" "+(e.w.t||"")+": "+(e.w.n||"")+"\n"}})});
  try{navigator.clipboard.writeText(t).then(function(){toast("Copied")},function(){prompt("Copy:",t)})}catch(e){prompt("Copy:",t)}}
-function csvDl(){var A=isA(),R=[["Date","Sales manager","Type of work","Client / place","Time","Mobile","Payment","Reason","What was done / notes","Shop / branch","Latitude","Longitude","GPS accuracy (m)"].concat(A?["Distance (m)","GPS check"]:[])];
+function csvDl(){var A=isA(),R=[["Date","Sales manager","Type of work","Client / place","Time","Mobile","Preference / payment","Reason","What was done / notes","Shop / branch","Latitude","Longitude","GPS accuracy (m)"].concat(A?["Distance (m)","GPS check"]:[])];
  lst().slice().reverse().forEach(function(r){var u=S.users[r.u],F=A?dfl(r):[];acts(r).forEach(function(e){var x=e.v||e.w,g=x.g||{},row,dd,ck;
   if(e.v){var f=F[e.i]||{};row=[r.d,u?u.n:"?",x.k=="New"?"New client visit":"Old client visit",x.c,x.t||"",x.ph||"",x.pa||"",x.rs||"",x.n||"",""];dd=f.d;ck=ckt(f)}
   else{row=[r.d,u?u.n:"?",wtg(x.ty,x.tn)[0],x.c,x.t||"","",x.pa||"","",x.n||"",x.br||""];dd=bdx(x);ck=ctx(x)}
@@ -1232,7 +1232,7 @@ function recheck(){TK="";TX=0;TF=0;var uid="";try{uid=localStorage.getItem("wm_u
 try{history.replaceState({v:V},"")}catch(e){}
 
 /* ===== Settings page ===== */
-var DWT=[{id:"dw",n:"Daily work",ic:"case"},{id:"rh",n:"Roasting help",ic:"coffee"},{id:"ws",n:"Work support",ic:"users"},{id:"sp",n:"Special work",ic:"edit"}],LET={wk:"type of work",rs:"visit reason",pa:"payment agreement"};
+var DWT=[{id:"dw",n:"Daily work",ic:"case"},{id:"rh",n:"Roasting help",ic:"coffee"},{id:"ws",n:"Work support",ic:"users"},{id:"sp",n:"Special work",ic:"edit"}],LET={wk:"type of work",rs:"visit reason",pa:"preference"};
 function arr(a){return Array.isArray(a)?a.filter(function(x){return x!=null&&x!==""}):a&&typeof a=="object"?Object.keys(a).map(function(k){return a[k]}).filter(function(x){return x!=null&&x!==""}):null}
 function wkList(){var a=arr(S.cfg.wk);if(a)return a.filter(function(x){return x&&x.id&&x.n});return DWT.concat((arr(S.cfg.wt)||[]).filter(function(x){return x&&x.id}).map(function(x){return{id:x.id,n:x.n,ic:"file"}}))}
 function rsl(){var a=arr(S.cfg.rs);return a&&a.length?a:RS}
@@ -1268,11 +1268,11 @@ VW.st=function(){var a=me(),A=isA(),sec=!!S.cfg.sec;wtR();
   h+='<div class="sec">Add work options</div>'
    +lcard("wk","Type of work","Shown in Add work and in the work plan. New client visit, Old client visit and Branch visit are always there.",wkList().map(function(x){return{k:x.id,n:x.n,ic:x.ic||"file"}}))
    +lcard("rs","Visit reasons","Shown when adding an Old client visit and in the plan.",rsl().map(function(x,i){return{k:i,n:x,ic:"store"}}))
-   +lcard("pa","1st payment agreements","Shown when adding a New client visit.",pal().map(function(x,i){return{k:i,n:x,ic:"case"}}))+erCard()
+   +lcard("pa","Preference","Options shown when adding a New client visit.",pal().map(function(x,i){return{k:i,n:x,ic:"case"}}))+erCard()
    +'<div class="sec">Places</div>'+brCard()
    +'<div class="sec">Working Day</div>'+dayCfgCard()+'<div class="sec">Rules</div><div class="cd"><div class="srow" style="margin:0;border:0;padding-top:0" onclick="rulesSheet()">'+I("gear",18)+'<span>Visit rules<small>'+rsum()+'</small></span>'+I("chev2",16)+'</div></div>'
    +'<div class="sec">Backup</div>'+bkCard()+'<div class="sec">Security &amp; sync</div>'+secCard()+'<div class="cd"><div class="sy" style="border:0;padding-top:0">'+sync+'</div>'+secLine()+'</div>'}
- return h+'<div class="sec">About</div><div class="cd abt"><div class="abl"></div><b class="abn">WINDMILL</b><div class="abs">Marketing Team App · Version 38</div><div class="abr"></div><div class="abd">Designed &amp; developed by</div><i class="sig big">Dinesh Hemachandra</i><div class="abc">© '+new Date().getFullYear()+' WINDMILL · All rights reserved</div></div></div>'};
+ return h+'<div class="sec">About</div><div class="cd abt"><div class="abl"></div><b class="abn">WINDMILL</b><div class="abs">Marketing Team App · Version 39</div><div class="abr"></div><div class="abd">Designed &amp; developed by</div><i class="sig big">Dinesh Hemachandra</i><div class="abc">© '+new Date().getFullYear()+' WINDMILL · All rights reserved</div></div></div>'};
 
 /* ===== Old client: type-ahead client search ===== */
 function acMatch(t){var q=nn(t),qd=String(t||"").replace(/\D/g,"");if(!q)return null;var c=clByName(t);if(c)return c;if(qd.length>=7)for(var i in S.cl){var x=S.cl[i];if(x&&npn(x.p)&&npn(x.p)==npn(qd))return x}return null}
@@ -1651,7 +1651,7 @@ VW.ch=function(){var c=S.cl[CHI],A=isA(),T=ds(new Date());if(!c)return"";var E=c
  var up=[];for(var k in S.plans||{}){var x=S.plans[k];if(!x||x.d<T)continue;pitems(x.d,x.u).forEach(function(it){if(nn(it.c)==nn(c.n))up.push({d:x.d,u:x.u,it:it})})}up.sort(function(a,b){return a.d<b.d?-1:1});
  var h=hd(c.n,(c.k=="New"?"New client":"Client")+(A?" · "+ownName(c).split(" ")[0]:""))+'<div class="bd"><button class="bkl" onclick="go(CHF||\'cl\')">'+I("chev",16)+'Back</button>'
  +(dd!=null&&dd>=30?'<div class="cd chw">'+I("bell",18)+'<span>Not visited for <b>'+dd+' days</b>. Last visit '+esc(fdt(last.d))+'.</span></div>':'')
- +'<div class="cd chi">'+(c.p?'<div class="chr"><span>Mobile</span><b>'+esc(c.p)+'</b></div>':'')+(c.pa?'<div class="chr"><span>1st payment</span><b>'+esc(c.pa)+'</b></div>':'')
+ +'<div class="cd chi">'+(c.p?'<div class="chr"><span>Mobile</span><b>'+esc(c.p)+'</b></div>':'')+(c.pa?'<div class="chr"><span>Preference</span><b>'+esc(c.pa)+'</b></div>':'')
  +(A?'<div class="chr"><span>Sales manager</span><b>'+esc(ownName(c))+'</b></div>':'')
  +'<div class="chr"><span>First visit</span><b>'+(first?esc(fdt(first)):"–")+'</b></div><div class="chr"><span>Last visit</span><b>'+(last?esc(fdt(last.d))+(dd===0?" · today":dd==1?" · yesterday":" · "+dd+" days ago"):"Never")+'</b></div>'
  +'<div class="chr"><span>Shop location</span><b>'+(okg(c.g)?'<a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+(+c.g.la)+','+(+c.g.ln)+'">'+I("pin",14)+'Open map</a>':"Not saved yet")+'</b></div>'
