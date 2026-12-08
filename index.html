@@ -71,6 +71,29 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 #spl .cred{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 html body #spl small{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 html body #spl .bar{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+
+#camv{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column}
+#camv video{flex:1;width:100%;height:100%;object-fit:cover;background:#000}
+#camv .cmsg{position:absolute;left:24px;right:24px;top:40%;text-align:center;color:#eee;font:500 15px/1.5 Inter,system-ui,sans-serif}
+#camv .cbar{position:absolute;left:0;right:0;bottom:0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
+#camv .cx{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:11px 14px;font:600 13px Inter,system-ui,sans-serif;min-width:96px}
+#camv .csh{width:74px;height:74px;border-radius:50%;border:4px solid #fff;background:transparent;padding:5px}
+#camv .csh i{display:block;width:100%;height:100%;border-radius:50%;background:#fff}
+#camv .csh:disabled{opacity:.4}
+/* phones: no blur effects (smoother scrolling, less memory) */
+@media (pointer:coarse),(max-width:899px){
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pn,.acl{background:var(--sf)!important}
+.hd{background:var(--sf)!important}
+.nav{background:var(--sf)!important}
+}
+
+@media (pointer:coarse),(max-width:899px){
+.cd,.hero,.k,.cl,.ev,.seg,.ib,.sm,.mini,.btn,.btn.s,.nav,.hd,.pn,.acl,.toast,#obar{box-shadow:none!important}
+.cd,.k,.cl{border:1px solid rgba(160,130,80,.16)}
+#main .cl,#main .ev{content-visibility:auto;contain-intrinsic-size:auto 78px}
+#spl *{animation-duration:.25s!important;animation-delay:0s!important}
+}
 </style><style>
 :root{--bg:#ECE7DE;--sf:#F8F5EF;--gl:rgba(255,255,255,.56);--gl2:rgba(255,255,255,.42);--gl3:rgba(255,253,249,.84);--gb:rgba(255,255,255,.78);--sep:rgba(70,50,20,.09);--ln2:rgba(70,50,20,.16);
 --hl:inset 0 1px 0 rgba(255,255,255,.9);--blur:saturate(180%) blur(20px);
@@ -682,7 +705,7 @@ function isA(){return me()&&me().r=="a"}
 function rec(u,d){return S.days[u+"_"+d]}
 function toast(m){var t=$("ts");if(!m)return;t.textContent=m;t.className="toast on";clearTimeout(TST);TST=setTimeout(function(){t.className="toast"},2600)}
 var Q={};try{Q=JSON.parse(localStorage.getItem("wm_q"))||{}}catch(e){}
-function qs(){try{localStorage.setItem("wm_q",JSON.stringify(Q))}catch(e){}setTimeout(function(){syncBadge()},0)}
+function qs(){try{localStorage.setItem("wm_q",JSON.stringify(Q));if(window.STF){STF=0;try{obar()}catch(x){}}}catch(e){stFull()}setTimeout(function(){syncBadge()},0)}
 function qapply(){for(var p in Q){var ks=p.split("/"),o=S,i;for(i=0;i<ks.length-1;i++){o=o[ks[i]]=o[ks[i]]||{}}if(Q[p]===null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=Q[p]}}
 try{qapply()}catch(e){}
 var QF=0,QE={},QT=0;
@@ -802,10 +825,17 @@ function phUp(o){if(!CLOUD)return Promise.resolve();return cf("zph/"+o.id,{metho
 function phSync(){idbAll().then(function(a){PHP=a.filter(function(o){return!o.up}).length;syncBadge();a.forEach(function(o){if(!o.up)phUp(o)})})}
 function phGet(id){return idbGet(id).then(function(o){if(o&&o.d)return o.d;if(!CLOUD)return null;return cf("zph/"+id).then(function(r){return r.json()}).then(function(d){if(typeof d=="string"&&d.indexOf("data:image/")==0){idbPut({id:id,d:d,up:1});return d}return null})}).catch(function(){return null})}
 function phDrop(id){if(CLOUD)cf("zph/"+id,{method:"DELETE"}).catch(function(){});idb().then(function(d){if(d)try{d.transaction("p","readwrite").objectStore("p").delete(id)}catch(e){}})}
-function cmp(f,cb,stx){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));var cx=c.getContext("2d");cx.drawImage(im,0,0,c.width,c.height);if(stx){var bh=Math.max(22,Math.round(c.width*.045));cx.fillStyle="rgba(0,0,0,.55)";cx.fillRect(0,c.height-bh,c.width,bh);cx.fillStyle="#fff";cx.font="600 "+Math.round(bh*.48)+"px system-ui,-apple-system,sans-serif";cx.textBaseline="middle";cx.fillText(stx,Math.round(bh*.35),c.height-bh/2,c.width-bh*.7)}cb(c.toDataURL("image/jpeg",.6))};im.onerror=function(){cb(null)};im.src=r.result};r.onerror=function(){cb(null)};r.readAsDataURL(f)}
+function cmp(f,cb,stx){var M=900,done=0;
+ function draw(src,w,h,fin){try{var k=Math.min(1,M/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var cx=c.getContext("2d");cx.drawImage(src,0,0,c.width,c.height);fin&&fin();
+  if(stx){var bh=Math.max(22,Math.round(c.width*.045));cx.fillStyle="rgba(0,0,0,.55)";cx.fillRect(0,c.height-bh,c.width,bh);cx.fillStyle="#fff";cx.font="600 "+Math.round(bh*.48)+"px system-ui,-apple-system,sans-serif";cx.textBaseline="middle";cx.fillText(stx,Math.round(bh*.35),c.height-bh/2,c.width-bh*.7)}
+  var d=c.toDataURL("image/jpeg",.6);c.width=c.height=1;return d}catch(e){fin&&fin();return null}}
+ function viaImg(){var u;try{u=URL.createObjectURL(f)}catch(e){cb(null);return}var im=new Image();im.decoding="async";
+  im.onload=function(){var d=draw(im,im.naturalWidth||im.width,im.naturalHeight||im.height);try{URL.revokeObjectURL(u)}catch(e){}im.src="";cb(d)};
+  im.onerror=function(){try{URL.revokeObjectURL(u)}catch(e){}cb(null)};im.src=u}
+ viaImg()}
 function phPick(inp,t,gal){var f=inp.files&&inp.files[0];inp.value="";if(!f)return;if(gal&&!galOn()){toast("Gallery photos are turned off. Use the camera");return}if(!gal&&f.lastModified&&Date.now()-f.lastModified>15*60000){toast("Please take a new photo with the camera");return}toast("Processing photo…");var gdt=gal?(f.lastModified||1):0;
- var g=VG,stx=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})+" "+fmt(tm())+(okg(g)?" · "+(+g.la).toFixed(5)+", "+(+g.ln).toFixed(5):"")+(me()?" · "+me().n:"");if(gal)stx="Gallery"+(gdt>1?" (photo date "+new Date(gdt).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})+")":"")+" · added "+stx;  cmp(f,function(d){if(!d){toast("Could not read this photo");return}PHT[t]=d;if(gal)PHG[t]=gdt;else delete PHG[t];phUI()},stx)}
-function phDel(t){delete PHT[t];delete PHG[t];phUI()}
+ var g=VG,stx=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})+" "+fmt(tm())+(okg(g)?" · "+(+g.la).toFixed(5)+", "+(+g.ln).toFixed(5):"")+(me()?" · "+me().n:"");if(gal)stx="Gallery"+(gdt>1?" (photo date "+new Date(gdt).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})+")":"")+" · added "+stx;  cmp(f,function(d){if(!d){toast("Could not read this photo");return}PHT[t]=d;if(gal)PHG[t]=gdt;else delete PHG[t];phUI();vdSaveT()},stx)}
+function phDel(t){delete PHT[t];delete PHG[t];phUI();vdSaveT()}
 function savePh(){var ps={},n=0;for(var t in PHT){var id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),o={id:id,d:PHT[t],up:0};ps[t]=id;n++;PHP++;(function(o){idbPut(o).then(function(){return phUp(o)})})(o)}LPG=null;for(var g in PHG)if(ps[g]){LPG=LPG||{};LPG[g]=PHG[g]}PHT={};PHG={};return n?ps:null}
 function pl(v){if(v&&v.pd&&!v.ps)return' <span class="ng">Photo removed</span>';if(!v||!v.ps)return"";var h="";[["s","Shop"],["i","Invoice"]].forEach(function(x){if(v.ps[x[0]])h+=' <a class="gp" href="#" onclick="showPh(\''+jq(v.ps[x[0]])+'\');return false">'+I("cam",13)+x[1]+'</a>'+gTag(v,x[0])});return h}
 function showPh(id){sheet('<h3>Visit photo</h3><div id="pim" class="mu">Loading…</div><button class="btn s" onclick="cs()">Close</button>');phGet(id).then(function(d){var e=$("pim");if(!e)return;if(d){e.className="";e.innerHTML='<img src="'+d+'" alt="Visit photo" style="width:100%;border-radius:14px;display:block">'}else e.textContent="Photo not available yet. It may still be uploading from the phone."})}
@@ -868,7 +898,7 @@ function adv(){var T=ds(new Date()),D=AD||T,r=rg(),a=r[0],b=r[1],us=offs(),all=s
  +'<div class="cd"><h3>Latest clients <a href="#" onclick="go(\'cl\');return false">View all</a></h3>'+nc+'</div><div class="cd"><h3>Recent activity <a href="#" onclick="go(\'rep\');return false">Reports</a></h3>'+feed+'</div></div>'}
 function lst(){var L=[],o=isA()?RF.o:U;for(var k in S.days){var r=S.days[k];if(o&&r.u!=o)continue;if(r.d<RF.a||r.d>RF.b)continue;L.push(r)}return L.sort(function(a,b){return a.d<b.d?1:-1})}
 function delDay(k){cfm("Delete this record?",function(){var r0=S.days[k];if(r0)(r0.v||[]).concat(wl(r0)).forEach(function(v){if(v.ps)for(var t in v.ps)phDrop(v.ps[t])});delete S.days[k];sv("days/"+k,null);render()})}
-function sheet(h){$("sh").innerHTML='<div class="bk" onclick="cs()"></div><div class="pn" role="dialog" aria-modal="true"><div class="hdl"></div>'+h+'</div>';$("sh").className="sh open";if(!SHO){SHO=1;try{history.pushState({v:V,sh:1},"")}catch(e){}}swp($("sh").querySelector(".pn"))}
+function sheet(h){if(window.VDR){try{vdSave()}catch(e){}VDR=0}$("sh").innerHTML='<div class="bk" onclick="cs()"></div><div class="pn" role="dialog" aria-modal="true"><div class="hdl"></div>'+h+'</div>';$("sh").className="sh open";if(!SHO){SHO=1;try{history.pushState({v:V,sh:1},"")}catch(e){}}swp($("sh").querySelector(".pn"))}
 var RS=["Payment collection","Order taking","Product demo","Complaint / issue","Follow-up","Relationship visit","Other"],PA=["Cash","Card","Bank transfer"];
 function opt(a){return a.map(function(x){return'<option>'+esc(x)+'</option>'}).join("")}
 function vd(v){var a=[];if(v.od)a.push((v.od=="leave"?"🌙 On leave":"🌙 Off duty")+(v.odr?" · "+v.odr:""));if(v.ph)a.push("Mobile: "+v.ph);if(v.pa)a.push((v.ty=="so"?"Payment: ":"Preference: ")+v.pa);if(v.rs)a.push("Reason: "+v.rs);if(v.n)a.push(v.n);return a.join(" · ")}
@@ -899,11 +929,11 @@ function savePin(){var u=$("au").value.trim(),q=$("ap").value.trim();if(!u||!q){
  me().u=u;me().pin=q;sv("users/"+U,me());cs();toast("Updated");render()}
 
 var SPT=Date.now(),SPI=setInterval(function(){var e=document.getElementById("spl"),t=Date.now()-SPT;if(!e){clearInterval(SPI);return}
-var cached=!!(U&&S.users[U]),ready=t>900&&(GOT||CNL||!CLOUD||(!U&&secOn())||(cached&&t>1400)||t>3500),b=document.getElementById("splb"),m=document.getElementById("spls"),
+var cached=!!(U&&S.users[U]),ready=t>350&&(GOT||CNL||!CLOUD||(!U&&secOn())||cached||t>2500),b=document.getElementById("splb"),m=document.getElementById("spls"),
 pr=ready?100:Math.min(92,Math.round(92*(1-Math.exp(-t/1300))));if(GOT&&!ready)pr=Math.max(pr,85);
 if(b)b.style.width=pr+"%";
 if(m)m.textContent=ready?"Ready":!navigator.onLine?"Offline · using saved data":t<700?"Starting up…":!GOT&&t<1800?"Connecting…":GOT?"Almost ready…":"Syncing your data…";
-if(ready){e.className="out";clearInterval(SPI);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},700)}},120);
+if(ready){e.className="out";clearInterval(SPI);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},350)}},120);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&(!ES||ES.readyState===2))live()});
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 
@@ -963,7 +993,7 @@ function fmt(t){if(!/^\d\d:\d\d$/.test(t||""))return"--:--";var h=+t.slice(0,2);
 function okg(g){return!!(g&&g.la!=null&&g.ln!=null&&isFinite(+g.la)&&isFinite(+g.ln))}
 function gl(g){if(!isA())return"";return okg(g)?' <a class="gp" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+(+g.la)+','+(+g.ln)+'">'+I("pin",13)+'Map</a>':' <span class="ng">No GPS</span>'}
 var RP=0;
-function cs(){$("sh").className="sh";if(SHO){SHO=0;try{history.replaceState({v:V},"")}catch(e){}}if(RP){RP=0;setTimeout(render,30)}}
+function cs(){try{camStop()}catch(e){}if(window.VDR){VDR=0;vdClear()}$("sh").className="sh";if(SHO){SHO=0;try{history.replaceState({v:V},"")}catch(e){}}if(RP){RP=0;setTimeout(render,30)}}
 
 /* ===== v11: GPS verification ===== */
 function hv(a,b){var t=Math.PI/180,x=(b.la-a.la)*t,y=(b.ln-a.ln)*t,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a.la*t)*Math.cos(b.la*t)*Math.sin(y/2)*Math.sin(y/2);return 12742000*Math.asin(Math.min(1,Math.sqrt(h)))}
@@ -1021,7 +1051,7 @@ function visit(pre){if(fuGate(pre))return;if(dayGate(pre))return;PHT={};PHG={};p
  var op=[["nc","New client visit"],["oc","Old client visit"],["br","Branch visit"],["so","Shop order (client came to shop)"]].concat(otypes().map(function(k){return[k,WT[k][0]]}));
  sheet('<h3>Add work</h3><label>Type of work</label><select id="vk" onchange="vform()">'+op.map(function(x){return'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>'}).join("")+'</select><div id="vf"></div><div id="vph"></div><div id="vgs" class="mu" style="text-align:left;padding:10px 0 0;display:flex;gap:6px;align-items:center"></div><button class="btn" onclick="saveV()">Save</button>');
  if(pre.ty&&op.some(function(x){return x[0]==pre.ty}))$("vk").value=pre.ty;else if(pre.ty)$("vk").value="dw";
- vform(pre);vloc()}
+ vform(pre);vloc();VDR=1;if(!pre.ty&&!pre.c)vdApply()}
 function vform(pre){pre=pre||{};var k=$("vk").value,h="",cli=k=="nc"||k=="oc",tn=wtg(k)[0];
  if(k=="nc")h='<label>Client name</label><input id="vc" placeholder="Shop / client name" value="'+esc(pre.c||"")+'"><label>Mobile number</label><input id="vp" type="tel" inputmode="tel" placeholder="05X XXX XXXX"><label>Preference</label><select id="vq">'+opt(pal())+'</select>'+adrF("v","","")+'';
  else if(k=="oc")h='<label>Client name</label><div class="ac"><input id="vc" autocomplete="off" autocapitalize="words" placeholder="Type the client name or phone" oninput="acf()" onfocus="acf()" onblur="setTimeout(ach,180)"><div id="acl" class="acl" role="listbox"></div></div><div id="acn" class="acn"></div><label>Reason for visit</label><select id="vr">'+opt(rsl())+'</select>';
@@ -1035,14 +1065,14 @@ function vform(pre){pre=pre||{};var k=$("vk").value,h="",cli=k=="nc"||k=="oc",tn
  if(k=="br"&&pre.c){var b=brByName(pre.c);if(b){$("vb").value=b.n;$("vb0").style.display="none"}else $("vbn").value=pre.c}
  phUI()}
 function phUI(){var e=$("vph");if(!e)return;var k=$("vk")?$("vk").value:"nc",cli=k=="nc"||k=="oc",sl2=cli?[["s","Shop photo"]]:[["s","Photo"]],h;delete PHT.i;
- h='<label>'+(cli?"Photos":"Photo")+(k=="nc"&&S.cfg.ph!==0?' · shop photo required':' (optional)')+'</label><div class="two">';
- sl2.forEach(function(x){var t=x[0];h+=PHT[t]?'<div class="pt"><img src="'+PHT[t]+'" alt=""><button type="button" class="px" aria-label="Remove photo" onclick="phDel(\''+t+'\')">'+I("x",14)+'</button><span>'+x[1]+(PHG[t]?" · Gallery":"")+'</span></div>':'<div><button type="button" class="btn s pa" onclick="$(\'pf_'+t+'\').click()">'+I("cam",22)+'Take '+x[1]+'</button><input id="pf_'+t+'" type="file" accept="image/*" capture="environment" hidden onchange="phPick(this,\''+t+'\')">'+(galOn()?'<button type="button" class="btn s pga" onclick="$(\'pg_'+t+'\').click()">'+I("gal",15)+'From Gallery</button><input id="pg_'+t+'" type="file" accept="image/*" hidden onchange="phPick(this,\''+t+'\',1)">':'')+'</div>'});e.innerHTML=h+'</div>'}
+ h='<label>'+(cli?"Photos":"Photo")+' (optional)'+'</label><div class="two">';
+ sl2.forEach(function(x){var t=x[0];h+=PHT[t]?'<div class="pt"><img src="'+PHT[t]+'" alt=""><button type="button" class="px" aria-label="Remove photo" onclick="phDel(\''+t+'\')">'+I("x",14)+'</button><span>'+x[1]+(PHG[t]?" · Gallery":"")+'</span></div>':'<div><button type="button" class="btn s pa" onclick="camOpen(\''+t+'\')">'+I("cam",22)+'Take '+x[1]+'</button><input id="pf_'+t+'" type="file" accept="image/*" capture="environment" hidden onchange="phPick(this,\''+t+'\')">'+(galOn()?'<button type="button" class="btn s pga" onclick="$(\'pg_'+t+'\').click()">'+I("gal",15)+'From Gallery</button><input id="pg_'+t+'" type="file" accept="image/*" hidden onchange="phPick(this,\''+t+'\',1)">':'')+'</div>'});e.innerHTML=h+'</div>'}
 function saveV(){var k=$("vk").value,cli=k=="nc"||k=="oc",Td=ds(new Date()),note=$("vn").value.trim(),v,ph="";
  if(cli){var c=$("vc")?$("vc").value.trim().replace(/\s+/g," "):"";if(!c){toast("Type the client name");return}
   if(k=="oc"){var cm=acMatch(c);if(cm&&!mine(cm)){toast(othMsg(cm));return}if(cm)c=cm.n}v={c:c,k:k=="nc"?"New":"Old",n:note,t:tm()};
   if(k=="nc"){ph=$("vp").value.trim();if(!ph){toast("Enter the mobile number");return}
    var d=dupC(c,ph);if(d){toast(dupMsg(d));return}
-   v.ph=ph;v.pa=$("vq").value;var ae=adrGet("v");if(ae.em)v.em=ae.em;if(ae.ad)v.ad=ae.ad;if(S.cfg.ph!==0&&!PHT.s){toast("Take a shop photo to save a new client");return}}
+   v.ph=ph;v.pa=$("vq").value;var ae=adrGet("v");if(ae.em)v.em=ae.em;if(ae.ad)v.ad=ae.ad;}
   else v.rs=$("vr").value}
  else{if(k=="so"&&!$("vc").value.trim()){toast("Type the client name");return}if(note.length<3){toast(k=="so"?"Write the order details":"Write what you did");return}var tn=wtg(k)[0],c2;
   if(k=="so"){c2=$("vc").value.trim().replace(/\s+/g," ");if(!c2){toast("Type the client name");return}var cm2=acMatch(c2);if(cm2&&!mine(cm2)){toast(othMsg(cm2));return}if(cm2)c2=cm2.n}else if(k=="br"){c2=($("vb")?$("vb").value:"").trim();if(!c2){toast(brList().length?"Select the branch":"No branches yet. Ask the admin to add them");return}}else c2=$("vt").value.trim().replace(/\s+/g," ")||tn;
@@ -1271,7 +1301,7 @@ VW.st=function(){var a=me(),A=isA(),sec=!!S.cfg.sec;wtR();
    +'<div class="sec">Places</div>'+brCard()
    +'<div class="sec">Working Day</div>'+dayCfgCard()+'<div class="sec">Rules</div><div class="cd"><div class="srow" style="margin:0;border:0;padding-top:0" onclick="rulesSheet()">'+I("gear",18)+'<span>Visit rules<small>'+rsum()+'</small></span>'+I("chev2",16)+'</div></div>'
    +'<div class="sec">Backup</div>'+bkCard()+'<div class="sec">Security &amp; sync</div>'+secCard()+'<div class="cd"><div class="sy" style="border:0;padding-top:0">'+sync+'</div>'+secLine()+'</div>'}
- return h+'<div class="sec">About</div><div class="cd abt"><div class="abl"></div><b class="abn">WINDMILL</b><div class="abs">Marketing Team App · Version 40</div><div class="abr"></div><div class="abd">Designed &amp; developed by</div><i class="sig big">Dinesh Hemachandra</i><div class="abc">© '+new Date().getFullYear()+' WINDMILL · All rights reserved</div></div></div>'};
+ return h+'<div class="sec">About</div><div class="cd abt"><div class="abl"></div><b class="abn">WINDMILL</b><div class="abs">Marketing Team App · Version 43</div><div class="abr"></div><div class="abd">Designed &amp; developed by</div><i class="sig big">Dinesh Hemachandra</i><div class="abc">© '+new Date().getFullYear()+' WINDMILL · All rights reserved</div></div></div>'};
 
 /* ===== Old client: type-ahead client search ===== */
 function acMatch(t){var q=nn(t),qd=String(t||"").replace(/\D/g,"");if(!q)return null;var c=clByName(t);if(c)return c;if(qd.length>=7)for(var i in S.cl){var x=S.cl[i];if(x&&npn(x.p)&&npn(x.p)==npn(qd))return x}return null}
@@ -1689,13 +1719,13 @@ function phClean(){var n=+S.cfg.pk;if(!n||!isA())return;var cut=ad(ds(new Date()
 
 /* ===== visit rules ===== */
 var PKO=[[0,"Keep forever"],[90,"Delete after 3 months"],[180,"Delete after 6 months"],[365,"Delete after 1 year"]];
-function rsum(){var pk=+S.cfg.pk;return"Shop radius "+dm(DR())+" · Shop photo for new clients "+(S.cfg.ph===0?"optional":"required")+" · Gallery photos "+(galOn()?"allowed":"off")+" · Photos "+(pk?"kept "+(pk>=365?"1 year":pk/30+" months"):"kept forever")+" · Visits always need GPS"}
+function rsum(){var pk=+S.cfg.pk;return"Shop radius "+dm(DR())+" · Gallery photos "+(galOn()?"allowed":"off")+" · Photos "+(pk?"kept "+(pk>=365?"1 year":pk/30+" months"):"kept forever")+" · Visits always need GPS"}
 function rulesSheet(){var c=S.cfg;sheet('<h3>Visit rules</h3><label>Shop radius (a visit further than this is flagged)</label><select id="rd">'+[30,50,100,200,300,500,1000].map(function(x){return'<option value="'+x+'"'+(x==DR()?" selected":"")+'>'+dm(x)+'</option>'}).join("")+'</select>'
- +'<label>Shop photo for new clients</label><select id="rp"><option value="1"'+(c.ph===0?"":" selected")+'>Required</option><option value="0"'+(c.ph===0?" selected":"")+'>Optional</option></select>'
+ 
  +'<label>Gallery photos</label><select id="rgl"><option value="1"'+(c.gal===0?"":" selected")+'>Allowed (marked as Gallery)</option><option value="0"'+(c.gal===0?" selected":"")+'>Camera only</option></select>'
  +'<label>Visit photos</label><select id="rk">'+PKO.map(function(x){return'<option value="'+x[0]+'"'+(x[0]==(+c.pk||0)?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select>'
  +'<div class="mu" style="text-align:left;padding:10px 0 0">Visits always need GPS. The shop pin is saved automatically on the first visit to each client. Deleting old photos frees database space; the visit, its GPS check and the report stay.</div><button class="btn" onclick="saveRules()">Save</button>')}
-function saveRules(){var c=S.cfg,pk=+$("rk").value,dr=+$("rd").value,ph=+$("rp").value,gl=+$("rgl").value;
+function saveRules(){var c=S.cfg,pk=+$("rk").value,dr=+$("rd").value,ph=0,gl=+$("rgl").value;
  function go2(){c.dr=dr;c.ph=ph;c.pk=pk;c.gal=gl;sv("cfg/dr",dr);sv("cfg/ph",ph);sv("cfg/pk",pk);sv("cfg/gal",gl);cs();toast("Rules saved");PCL=0;render()}
  if(pk&&pk!=(+c.pk||0))cfm("Visit photos older than "+(pk>=365?"1 year":pk/30+" months")+" will be deleted permanently. Continue?",go2);else go2()}
 
@@ -1771,6 +1801,40 @@ function fuAdm(us){var T=ds(new Date()),R=[],i,d;for(i=0;i<3;i++){d=ds(new Date(
 
 
 
+
+
+/* ===== in-app camera: the photo is taken inside the app, so the phone never closes it ===== */
+var CAM=null;
+function camStop(){if(CAM){try{CAM.s.getTracks().forEach(function(k){k.stop()})}catch(e){}CAM=null}var o=$("camv");if(o)o.remove()}
+function camFallback(t){camStop();var i=$("pf_"+t);if(i)i.click()}
+function camOpen(t){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||!window.isSecureContext){camFallback(t);return}
+ camStop();var o=document.createElement("div");o.id="camv";o.innerHTML='<video id="camvid" playsinline autoplay muted></video><div class="cmsg" id="cammsg">Opening camera…</div><div class="cbar"><button type="button" class="cx" onclick="camStop()">Cancel</button><button type="button" class="csh" id="camsh" aria-label="Take photo" onclick="camShot(\''+t+'\')" disabled><i></i></button><button type="button" class="cx" onclick="camFallback(\''+t+'\')">Phone Camera</button></div>';document.body.appendChild(o);
+ navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:960}}}).then(function(st){if(!$("camv")){st.getTracks().forEach(function(k){k.stop()});return}CAM={s:st,t:t};var v=$("camvid");v.srcObject=st;v.onloadedmetadata=function(){try{v.play()}catch(e){}$("cammsg").style.display="none";$("camsh").disabled=false}})
+ .catch(function(){var m=$("cammsg");if(m)m.innerHTML='Camera is blocked for this app.<br>Allow camera in the browser settings, or use the phone camera.'})}
+function camShot(t){var v=$("camvid");if(!v||!v.videoWidth)return;var M=900,w=v.videoWidth,h=v.videoHeight,k=Math.min(1,M/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+ hp(10);camStop();var g=VG,stx=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})+" "+fmt(tm())+(okg(g)?" · "+(+g.la).toFixed(5)+", "+(+g.ln).toFixed(5):"")+(me()?" · "+me().n:"");
+ var cx=c.getContext("2d"),bh=Math.max(22,Math.round(c.width*.045));cx.fillStyle="rgba(0,0,0,.55)";cx.fillRect(0,c.height-bh,c.width,bh);cx.fillStyle="#fff";cx.font="600 "+Math.round(bh*.48)+"px system-ui,-apple-system,sans-serif";cx.textBaseline="middle";cx.fillText(stx,Math.round(bh*.35),c.height-bh/2,c.width-bh*.7);
+ PHT[t]=c.toDataURL("image/jpeg",.6);c.width=c.height=1;delete PHG[t];phUI();vdSaveT()}
+document.addEventListener("visibilitychange",function(){if(document.hidden)camStop()});
+/* ===== phone storage: ask the browser to keep our data, warn when the phone is full ===== */
+var STF=0,STT=0;
+function stFull(){STF=1;if(Date.now()-STT>60000){STT=Date.now();toast("Phone storage is full. Free some space, then save again")}try{obar()}catch(e){}}
+function stChk(){try{if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){var free=(e.quota||0)-(e.usage||0);var was=STF;STF=e.quota?free<25*1048576:0;if(STF&&!was)stFull();else try{obar()}catch(x){}})}catch(e){}}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+setTimeout(stChk,3000);setInterval(stChk,600000);
+/* ===== unsaved entry draft (phone may close the app while the camera is open) ===== */
+var VDR=0,VDT=0;
+function vdClear(){try{localStorage.removeItem("wm_vd")}catch(e){}}
+function vdSaveT(){clearTimeout(VDT);VDT=setTimeout(vdSave,400)}
+function vdSave(){if(!VDR||!$("vk")||!U)return;var f={};[].forEach.call(document.querySelectorAll("#sh input[id],#sh select[id],#sh textarea[id]"),function(e){if(e.type!="file")f[e.id]=e.value});
+ var d={t:Date.now(),u:U,k:$("vk").value,f:f,ph:PHT,pg:PHG};try{localStorage.setItem("wm_vd",JSON.stringify(d))}catch(e){try{d.ph={};d.pg={};localStorage.setItem("wm_vd",JSON.stringify(d))}catch(x){}}}
+function vdGet(){var d;try{d=JSON.parse(localStorage.getItem("wm_vd")||"null")}catch(e){}if(!d||d.u!==U)return null;if(Date.now()-d.t>8*36e5){vdClear();return null}return d}
+function vdApply(){var d=vdGet();if(!d||!$("vk"))return;$("vk").value=d.k;vform();for(var id in d.f){var e=$(id);if(e&&id!="vk")e.value=d.f[id]}
+ PHT=d.ph||{};PHG=d.pg||{};phUI();VDR=1;toast("Your unsaved entry was brought back")}
+function vdRestore(){if(!me()||isA()||!vdGet())return;visit()}
+document.addEventListener("input",function(e){if(VDR&&e.target&&e.target.closest&&e.target.closest("#sh"))vdSaveT()},true);
+document.addEventListener("change",function(e){if(VDR&&e.target&&e.target.closest&&e.target.closest("#sh"))vdSaveT()},true);
+addEventListener("pagehide",function(){if(VDR)vdSave()});document.addEventListener("visibilitychange",function(){if(document.hidden&&VDR)vdSave()});
 /* ===== client address (optional) ===== */
 var EMIR=["Abu Dhabi","Dubai","Sharjah","Ajman","Umm Al Quwain","Ras Al Khaimah","Fujairah"];
 function adrF(p,em,ad){return'<label>Emirate (optional)</label><select id="'+p+'_em"><option value="">Not set</option>'+EMIR.map(function(x){return'<option'+(x==em?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select><label>Address (optional)</label><input id="'+p+'_ad" autocomplete="off" autocapitalize="words" placeholder="Area, street, building" value="'+esc(ad||"")+'">'}
@@ -1816,7 +1880,7 @@ function saveS(now){clearTimeout(SVT);if(!now){SVT=setTimeout(function(){saveS(1
  try{put(KEEPD)}catch(e){try{put(21)}catch(e2){try{put(7)}catch(e3){try{localStorage.removeItem("wm3")}catch(x){}}}}}
 addEventListener("pagehide",function(){saveS(1)});document.addEventListener("visibilitychange",function(){if(document.hidden)saveS(1)});
 function obar(){var b=$("obar");if(!b){b=document.createElement("div");b.id="obar";b.setAttribute("role","status");document.body.appendChild(b)}
- var n=Object.keys(Q).length+PHP,off=!navigator.onLine,t="";
+ var n=Object.keys(Q).length+PHP,off=!navigator.onLine,t="";if(window.STF){clearTimeout(SBT);b.className="off on";b.innerHTML='<b>'+I("x",13)+'Phone Storage Full</b><span>Free some space so work can be saved</span>';return}
  if(n==0)window.SBS=0;if(off){SBN=1;window.SBS=0}if(off)t='<b>'+I("x",13)+'Offline</b><span>'+(n?n+(n==1?" entry":" entries")+" waiting to send":"Work is saved on this phone")+'</span>';
  else if(n){if(!window.SBS){window.SBS=Date.now();setTimeout(obar,2700)}if(Date.now()-SBS>2500){t='<b>'+I("clock",13)+'Sending</b><span>'+n+(n==1?" entry":" entries")+" uploading…</span>";SBN=1}}
  else if(SBN){SBN=0;t='<b>'+I("check",13)+'All Saved</b><span>Everything is uploaded</span>';b.className="ok on";b.innerHTML=t;clearTimeout(SBT);SBT=setTimeout(function(){b.className="ok"},2600);return}
@@ -1837,7 +1901,7 @@ function errBox(e,w){var m=(e&&e.message)||String(e);try{(window.ERRL=window.ERR
  return'<div class="errb"><b>'+(w=="page"?"This page could not open":"This section could not load")+'</b>Please send a screenshot of this to the developer.<code>'+esc(w+" · "+m+(e&&e.stack?" · "+String(e.stack).split("\n").slice(1,3).join(" "):""))+'</code>'+(w=="page"?'<button class="mini" onclick="location.reload()">Reload App</button>':'')+'</div>'}
 ["ctlCard","execCard","mgTable","weekBoard","fuAdm","gChart","trendCard","lvBoard","upPlans","fuCard","dayCard","todayCard","plCard","lvRow","perfCard","mgCard","tally","wkPlanList"].forEach(function(n){var f=window[n];if(typeof f!="function")return;window[n]=function(){try{return f.apply(this,arguments)}catch(e){return errBox(e,n)}}});
 /* boot only after every part of the app is loaded */
-try{render()}catch(e){LRH="";try{$("main").innerHTML=errBox(e,"page")}catch(x){}}live();
+try{render()}catch(e){LRH="";try{$("main").innerHTML=errBox(e,"page")}catch(x){}}live();setTimeout(function(){try{vdRestore()}catch(e){}},900);
 </script>
 </body>
 </html>
