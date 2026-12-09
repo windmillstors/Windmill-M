@@ -94,6 +94,10 @@ html body #spl .bar{bottom:calc(104px + env(safe-area-inset-bottom,0px))!importa
 #main .cl,#main .ev{content-visibility:auto;contain-intrinsic-size:auto 78px}
 #spl *{animation-duration:.25s!important;animation-delay:0s!important}
 }
+.tapk{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}.tapk:active{transform:scale(.97)}.tapk:hover{border-color:rgba(176,138,66,.45)}
+.rtb{display:flex;gap:6px;margin:2px 0 10px;background:var(--gl2);padding:4px;border-radius:12px}.rtb button{flex:1;border:0;background:transparent;padding:9px 4px;border-radius:9px;font:600 13px var(--font);color:var(--mu)}.rtb button.on{background:var(--sf);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.rtn{margin:0 0 8px}.rtd label{display:block;font-size:12px;color:var(--mu)}.rtd input{margin-top:4px}
+.rtday{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--gb);cursor:pointer}.rtday>i{width:12px;height:12px;border-radius:50%;flex:none}.rtday>div{flex:1;min-width:0}.rtday b{display:block}.rtday small{color:var(--mu)}
 </style><style>
 :root{--bg:#ECE7DE;--sf:#F8F5EF;--gl:rgba(255,255,255,.56);--gl2:rgba(255,255,255,.42);--gl3:rgba(255,253,249,.84);--gb:rgba(255,255,255,.78);--sep:rgba(70,50,20,.09);--ln2:rgba(70,50,20,.16);
 --hl:inset 0 1px 0 rgba(255,255,255,.9);--blur:saturate(180%) blur(20px);
@@ -1123,11 +1127,11 @@ function route(u,d){var r=rec(u,d)||{v:[]},us=S.users[u],V=r.v||[],F=dfl(r),P=pi
  V.forEach(function(v,i){if(okg(v.g))pts.push({g:v.g,t:v.t||"",c:v.c,f:F[i],v:v});else nog++});
  wl(r).forEach(function(w){nw++;if(okg(w.g))pts.push({g:w.g,t:w.t||"",c:w.c,o:w,tn:wtg(w.ty,w.tn)[0]})});
  P.forEach(function(it){var o=ldn(it);if(o&&!pwork(d,it,u)){nw++;if(okg(o.g))pts.push({g:o.g,t:it.dn.t||"",c:it.c,o:o,tn:wtg(o.ty,it.tn)[0]})}});
- if(!V.length&&!nw){toast("Nothing added for this day");return}
+ if(!V.length&&!nw){rtR(u,d,d,"d");return}
  pts.sort(function(a,b){return a.t.localeCompare(b.t)});pts.forEach(function(p,n){p.l=String(n+1)});
  var list=pts.map(function(p){return'<div class="ev"><i style="font-weight:700;font-size:12px'+(p.o?';color:var(--bl)':'')+'">'+p.l+'</i><div><b>'+esc(p.c)+(p.o?(nn(p.c)!=nn(p.tn)?'<span class="tag Wk">'+esc(p.tn)+'</span>':''):tgk(p.v.k))+'</b>'+(p.o?chk(p.o):vch(p.f))+'</div><span>'+fmt(p.t)+'</span></div>'}).join("");
  var gu=pts.length>1?"https://www.google.com/maps/dir/"+pts.slice(0,10).map(function(p){return(+p.g.la)+","+(+p.g.ln)}).join("/"):"";
- sheet('<h3>Route · '+esc(us?us.n:"?")+'</h3><div class="mu" style="text-align:left;padding:0">'+esc(dl(d))+' · '+V.length+(V.length==1?" client visit":" client visits")+' · '+nw+' other work'+(nog?' · '+nog+' without GPS':'')+'</div><div id="rmap" class="rmap"><span class="mu">Loading map…</span></div>'+(gu?'<a class="btn s" style="margin-top:0" target="_blank" rel="noopener" href="'+gu+'">Open in Google Maps</a>':"")+'<div style="margin-top:8px">'+(list||'<div class="mu">No GPS points</div>')+'</div><div class="lgd"><span><i style="background:#7A5A2B"></i>Client visit</span><span><i style="background:#2E5B86"></i>Other work</span><span><i style="background:#BF3B32"></i>Flagged</span></div><button class="btn s" onclick="cs()">Close</button>');
+ sheet('<h3>Route · '+esc(us?us.n:"?")+'</h3>'+rtBar(u,d,d,"d")+'<div class="mu" style="text-align:left;padding:0">'+esc(dl(d))+' · '+V.length+(V.length==1?" client visit":" client visits")+' · '+nw+' other work'+(nog?' · '+nog+' without GPS':'')+'</div><div id="rmap" class="rmap"><span class="mu">Loading map…</span></div>'+(gu?'<a class="btn s" style="margin-top:0" target="_blank" rel="noopener" href="'+gu+'">Open in Google Maps</a>':"")+'<div style="margin-top:8px">'+(list||'<div class="mu">No GPS points</div>')+'</div><div class="lgd"><span><i style="background:#7A5A2B"></i>Client visit</span><span><i style="background:#2E5B86"></i>Other work</span><span><i style="background:#BF3B32"></i>Flagged</span></div><button class="btn s" onclick="cs()">Close</button>');
  if(!pts.length){$("rmap").innerHTML='<span class="mu">No GPS points for this day</span>';return}
  lfl().then(function(ok){var e=$("rmap");if(!e)return;if(!ok){e.innerHTML='<span class="mu">The map could not load. Use “Open in Google Maps”.</span>';return}
   e.innerHTML="";var m=L.map(e,{scrollWheelZoom:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
@@ -1301,7 +1305,7 @@ VW.st=function(){var a=me(),A=isA(),sec=!!S.cfg.sec;wtR();
    +'<div class="sec">Places</div>'+brCard()
    +'<div class="sec">Working Day</div>'+dayCfgCard()+'<div class="sec">Rules</div><div class="cd"><div class="srow" style="margin:0;border:0;padding-top:0" onclick="rulesSheet()">'+I("gear",18)+'<span>Visit rules<small>'+rsum()+'</small></span>'+I("chev2",16)+'</div></div>'
    +'<div class="sec">Backup</div>'+bkCard()+'<div class="sec">Security &amp; sync</div>'+secCard()+'<div class="cd"><div class="sy" style="border:0;padding-top:0">'+sync+'</div>'+secLine()+'</div>'}
- return h+'<div class="sec">About</div><div class="cd abt"><div class="abl"></div><b class="abn">WINDMILL</b><div class="abs">Marketing Team App · Version 43</div><div class="abr"></div><div class="abd">Designed &amp; developed by</div><i class="sig big">Dinesh Hemachandra</i><div class="abc">© '+new Date().getFullYear()+' WINDMILL · All rights reserved</div></div></div>'};
+ return h+'<div class="sec">About</div><div class="cd abt"><div class="abl"></div><b class="abn">WINDMILL</b><div class="abs">Marketing Team App · Version 45</div><div class="abr"></div><div class="abd">Designed &amp; developed by</div><i class="sig big">Dinesh Hemachandra</i><div class="abc">© '+new Date().getFullYear()+' WINDMILL · All rights reserved</div></div></div>'};
 
 /* ===== Old client: type-ahead client search ===== */
 function acMatch(t){var q=nn(t),qd=String(t||"").replace(/\D/g,"");if(!q)return null;var c=clByName(t);if(c)return c;if(qd.length>=7)for(var i in S.cl){var x=S.cl[i];if(x&&npn(x.p)&&npn(x.p)==npn(qd))return x}return null}
@@ -1521,9 +1525,9 @@ VW.mg=function(){var u=S.users[MGU],T=ds(new Date()),D=MGD||T;if(!u)return"";var
  return hd(u.n,"Sales Manager · @"+u.u)+'<div class="bd"><button class="bkl" onclick="go(MGF||\'ov\')">'+I("chev",16)+'Back</button>'
  +'<div class="cd"><div class="mn"><button aria-label="Previous day" onclick="mgDay(-1)">'+I("chev")+'</button><b>'+(D==T?"Today · ":"")+esc(fdt(D))+'</b><button aria-label="Next day" onclick="mgDay(1)">'+I("chev2")+'</button></div>'
  +'<div class="mu" style="padding:8px 0 0">'+(tt.length?'Working '+fmt(tt[0])+(tt.length>1?' – '+fmt(tt[tt.length-1]):''):'No work added this day')+(D!=T?' · <a href="#" onclick="mgDay(0);return false">Today</a>':'')+'</div>'
- +'<div class="two" style="margin-top:12px"><button class="btn s" style="margin:0" '+(X.length?'':'disabled ')+'onclick="route(\''+jq(u.id)+'\',\''+jq(D)+'\')">'+I("pin",16)+'Route Map</button><button class="btn s" style="margin:0" onclick="PUSR=\''+jq(u.id)+'\';PW=0;go(\'pl\')">'+I("cal",16)+'Week Plan</button></div></div>'
+ +'<div class="two" style="margin-top:12px"><button class="btn s" style="margin:0" onclick="route(\''+jq(u.id)+'\',\''+jq(D)+'\')">'+I("pin",16)+'Route Map</button><button class="btn s" style="margin:0" onclick="PUSR=\''+jq(u.id)+'\';PW=0;go(\'pl\')">'+I("cal",16)+'Week Plan</button></div></div>'
  +lvRow(u.id,D,1)+dayAdm(u.id,D)
- +'<div class="kp">'+kc("case",G,"",X.length,"Work entries")+kc("store",G,"",cv.length,"Client visits")+kc("plus",G,"",nN,"New clients")+kc("home",G,"",bv.length,"Branch visits")+kc("bag",G,"",so.length,"Shop orders")+kc("coffee",G,"",ow.length,"Other work")+kc("cal",G,"",pdn+"/"+P.length,"Plan done")+kc("bell",G,"",bad,"Flagged").replace('class="k"','class="k'+(bad?" bad":"")+'"')+'</div>'
+ +'<div class="kp">'+kcT("all",kc("case",G,"",X.length,"Work entries"))+kcT("cv",kc("store",G,"",cv.length,"Client visits"))+kcT("nc",kc("plus",G,"",nN,"New clients"))+kcT("br",kc("home",G,"",bv.length,"Branch visits"))+kcT("so",kc("bag",G,"",so.length,"Shop orders"))+kcT("ow",kc("coffee",G,"",ow.length,"Other work"))+kcT("pl",kc("cal",G,"",pdn+"/"+P.length,"Plan done"))+kcT("fl",kc("bell",G,"",bad,"Flagged").replace('class="k"','class="k'+(bad?" bad":"")+'"'))+'</div>'
  +(X.length?'':'<div class="cd em"><div class="mu">'+(onLeave(u.id,D)?'On leave this day.':'Nothing added this day.')+'</div></div>')
  +mgSec("Client Visits","store",cv,r)+mgSec("Branch Visits","home",bv,r)+mgSec("Shop Orders","bag",so,r)+mgSec("Other Work","coffee",ow,r)
  +'<div class="cd"><h3><span>'+I("cal",18)+' Work Plan · '+esc(fdt(D,0))+'</span><span class="hm">'+pdn+'/'+P.length+' done</span></h3>'+(P.length?P.map(function(i){return prow(D,i,{u:u.id})}).join(""):'<div class="mu" style="text-align:left;padding:2px 0 8px">Nothing planned.</div>')
@@ -1835,6 +1839,52 @@ function vdRestore(){if(!me()||isA()||!vdGet())return;visit()}
 document.addEventListener("input",function(e){if(VDR&&e.target&&e.target.closest&&e.target.closest("#sh"))vdSaveT()},true);
 document.addEventListener("change",function(e){if(VDR&&e.target&&e.target.closest&&e.target.closest("#sh"))vdSaveT()},true);
 addEventListener("pagehide",function(){if(VDR)vdSave()});document.addEventListener("visibilitychange",function(){if(document.hidden&&VDR)vdSave()});
+
+
+/* ===== route over a week / month / any dates (admin) ===== */
+var RTC=["#7A5A2B","#2E5B86","#1D7A4C","#8E3B8F","#C26A1B","#0F7C82","#A33A3A","#5B6B2E"];
+function rtWeek(d){var x=pd(d);x.setDate(x.getDate()-((x.getDay()+6)%7));var a=ds(x);return[a,ad(a,6)]}
+function rtMonth(d){var x=pd(d),a=ds(new Date(x.getFullYear(),x.getMonth(),1,12)),b=ds(new Date(x.getFullYear(),x.getMonth()+1,0,12));return[a,b]}
+function rtGo(u,m,a,dir){var r;if(m=="d"){var d=ad(a,dir||0);route(u,d);return}
+ if(m=="w")r=rtWeek(ad(a,7*(dir||0)));else if(m=="m"){var x=pd(a);x.setMonth(x.getMonth()+(dir||0),1);r=rtMonth(ds(x))}else r=[a,a];rtR(u,r[0],r[1],m)}
+function rtBar(u,a,b,m){var q='\''+jq(u)+'\',',T=ds(new Date());
+ return'<div class="rtb">'+[["d","Day"],["w","Week"],["m","Month"],["c","Dates"]].map(function(x){return'<button type="button" class="'+(m==x[0]?"on":"")+'" onclick="'+(x[0]=="c"?'rtR('+q+'\''+jq(a)+'\',\''+jq(b)+'\',\'c\')':'rtGo('+q+'\''+x[0]+'\',\''+jq(m=="d"||x[0]=="d"?a:a)+'\',0)')+'">'+x[1]+'</button>'}).join("")+'</div>'
+ +(m=="c"?'<div class="two rtd"><label>From<input type="date" id="rta" value="'+esc(a)+'" max="'+T+'"></label><label>To<input type="date" id="rtb" value="'+esc(b)+'" max="'+T+'"></label></div><button class="btn s" style="margin-top:0" onclick="rtCustom(\''+jq(u)+'\')">Show Route</button>'
+  :'<div class="mn rtn"><button aria-label="Previous" onclick="rtGo('+q+'\''+m+'\',\''+jq(a)+'\',-1)">'+I("chev")+'</button><b>'+esc(m=="d"?dl(a):m=="m"?pd(a).toLocaleDateString("en",{month:"long",year:"numeric"}):fdt(a,0)+" – "+fdt(b,0))+'</b><button aria-label="Next" '+(b>=T?'disabled ':'')+'onclick="rtGo('+q+'\''+m+'\',\''+jq(a)+'\',1)">'+I("chev2")+'</button></div>')}
+function rtCustom(u){var a=$("rta").value,b=$("rtb").value;if(!a||!b){toast("Pick both dates");return}if(a>b){var t=a;a=b;b=t}
+ if((pd(b)-pd(a))/864e5>92){toast("Pick up to 3 months");return}rtR(u,a,b,"c2")}
+function rtR(u,a,b,m){var us=S.users[u];if(!us)return;var days=[],tot={v:0,w:0,km:0,nog:0},dd;
+ for(dd=a;dd<=b;dd=ad(dd,1)){var r=rec(u,dd);if(!r)continue;var F=dfl(r),pts=[];
+  (r.v||[]).forEach(function(v,i){tot.v++;if(okg(v.g))pts.push({g:v.g,t:v.t||"",c:v.c,f:F[i],v:v});else tot.nog++});
+  wl(r).forEach(function(w){tot.w++;if(okg(w.g))pts.push({g:w.g,t:w.t||"",c:w.c,o:w,tn:wtg(w.ty,w.tn)[0]})});
+  if(!pts.length)continue;pts.sort(function(x,y){return x.t.localeCompare(y.t)});var km=0;for(var i=1;i<pts.length;i++)km+=hv(pts[i-1].g,pts[i].g);km/=1000;tot.km+=km;
+  days.push({d:dd,p:pts,km:km,col:RTC[days.length%RTC.length]})}
+ var mm=m=="c2"?"c":m,lbl=m=="c2"?fdt(a,0)+" – "+fdt(b,0):"";
+ var list=days.slice().reverse().map(function(x){return'<div class="rtday" onclick="route(\''+jq(u)+'\',\''+jq(x.d)+'\')"><i style="background:'+x.col+'"></i><div><b>'+esc(dl(x.d))+'</b><small>'+x.p.length+(x.p.length==1?' stop':' stops')+' · ~'+x.km.toFixed(1)+' km · '+fmt(x.p[0].t)+(x.p.length>1?' – '+fmt(x.p[x.p.length-1].t):'')+'</small></div>'+I("chev2",16)+'</div>'}).join("");
+ sheet('<h3>Route · '+esc(us.n)+'</h3>'+rtBar(u,a,b,mm)+(lbl?'<div class="mn rtn"><b>'+esc(lbl)+'</b></div>':'')
+  +'<div class="mu" style="text-align:left;padding:0">'+days.length+(days.length==1?' working day':' working days')+' · '+tot.v+' client visits · '+tot.w+' other work · ~'+tot.km.toFixed(1)+' km between stops'+(tot.nog?' · '+tot.nog+' without GPS':'')+'</div>'
+  +'<div id="rmap" class="rmap"><span class="mu">'+(days.length?'Loading map…':'No work with GPS in these dates')+'</span></div>'
+  +(days.length?'<div class="mu" style="text-align:left;padding:0 0 4px">Tap a day to see its full route.</div>'+list:'')+'<button class="btn s" onclick="cs()">Close</button>');
+ if(!days.length)return;
+ lfl().then(function(ok){var e=$("rmap");if(!e)return;if(!ok){e.innerHTML='<span class="mu">The map could not load.</span>';return}
+  e.innerHTML="";var mp=L.map(e,{scrollWheelZoom:false,preferCanvas:true});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(mp);var ll=[];
+  days.forEach(function(x){var line=[];x.p.forEach(function(p,n){var la=[+p.g.la,+p.g.ln],bad=p.f?(p.f.far||p.f.same||p.f.fast):false;ll.push(la);line.push(la);
+   L.circleMarker(la,{radius:bad?8:7,color:bad?"#BF3B32":"#fff",weight:bad?3:2,fillColor:x.col,fillOpacity:1}).addTo(mp).bindPopup('<b>'+esc(p.c)+'</b><br>'+esc(dl(x.d))+' · '+fmt(p.t)+(p.o?'<br>'+esc(p.tn):'')+(bad?'<br><span style="color:#BF3B32">Flagged</span>':''))});
+   if(line.length>1)L.polyline(line,{color:x.col,weight:3,opacity:.7}).addTo(mp)});
+  function fit(){if(ll.length==1)mp.setView(ll[0],15);else mp.fitBounds(ll,{padding:[36,36],maxZoom:16})}fit();setTimeout(function(){mp.invalidateSize();fit()},350)})}
+/* ===== admin: tap a number on a manager's day to see those entries ===== */
+function kcT(k,h){return h.replace('<div class="k','<div role="button" tabindex="0" onclick="mgOpen(\''+k+'\')" onkeydown="if(event.key==\'Enter\')mgOpen(\''+k+'\')" class="tapk k')}
+function mgRows(L,r){return L.map(function(e){return e.v?'<div class="ev"><i>'+I("store",16)+'</i><div><b>'+esc(e.v.c)+tgk(e.v.k)+'</b><small>'+esc(vd(e.v))+gv(e.v,r)+'</small></div><span>'+fmt(e.v.t)+'</span></div>':wrow(e.w,r)}).join("")}
+function mgOpen(k){var u=S.users[MGU],T=ds(new Date()),D=MGD||T;if(!u)return;var r=rec(u.id,D),X=acts(r),F=r?dfl(r):[];
+ var srt=function(L){return L.sort(function(a,b){return((a.v||a.w).t||"")<((b.v||b.w).t||"")?-1:1})},
+  M={all:["Work Entries",function(){return true}],cv:["Client Visits",function(e){return e.v}],nc:["New Clients",function(e){return e.v&&e.v.k=="New"}],br:["Branch Visits",function(e){return e.w&&e.w.ty=="br"}],
+   so:["Shop Orders",function(e){return e.w&&e.w.ty=="so"}],ow:["Other Work",function(e){return e.w&&e.w.ty!="br"&&e.w.ty!="so"}],
+   fl:["Flagged",function(e){if(!e.v||!r)return false;var i=(r.v||[]).indexOf(e.v),f=F[i];return!!(f&&(f.nog||f.far||f.same||f.fast))}]},h;
+ if(k=="pl"){var P=pitems(D,u.id),dn=P.filter(function(i){return pdone(D,i,u.id)}).length;
+  h='<h3>Work Plan · '+esc(u.n.split(" ")[0])+'</h3><div class="mu" style="text-align:left;margin:-4px 0 10px">'+esc(fdt(D))+' · '+dn+'/'+P.length+' done</div>'+(P.length?P.map(function(i){return prow(D,i,{u:u.id})}).join(""):'<div class="mu" style="text-align:left">Nothing planned this day.</div>')}
+ else{var m=M[k]||M.all,L=srt(X.filter(m[1]));
+  h='<h3>'+m[0]+' · '+esc(u.n.split(" ")[0])+'</h3><div class="mu" style="text-align:left;margin:-4px 0 10px">'+esc(fdt(D))+' · '+L.length+(L.length==1?' entry':' entries')+'</div>'+(L.length?'<div class="mgl">'+mgRows(L,r)+'</div>':'<div class="mu" style="text-align:left">Nothing here for this day.</div>')}
+ sheet(h+'<button class="btn s" onclick="cs()">Close</button>')}
 /* ===== client address (optional) ===== */
 var EMIR=["Abu Dhabi","Dubai","Sharjah","Ajman","Umm Al Quwain","Ras Al Khaimah","Fujairah"];
 function adrF(p,em,ad){return'<label>Emirate (optional)</label><select id="'+p+'_em"><option value="">Not set</option>'+EMIR.map(function(x){return'<option'+(x==em?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select><label>Address (optional)</label><input id="'+p+'_ad" autocomplete="off" autocapitalize="words" placeholder="Area, street, building" value="'+esc(ad||"")+'">'}
