@@ -1,5 +1,5 @@
 /* WINDMILL Marketing Team app: opens instantly from the phone, updates quietly in the background */
-const C = "windmill-v45";
+const C = "windmill-v48";
 const F = "windmill-fonts-1";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
